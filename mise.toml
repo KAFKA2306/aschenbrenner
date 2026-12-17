@@ -19,17 +19,5 @@ run = "uv run tools/lint_research.py"
 description = "Retrieve bounded research metadata and evidence from Git snapshots"
 run = "uv run tools/knowledge.py"
 
-[tasks.index]
-run = "uv run tools/knowledge.py map"
-
-[tasks.find]
-run = "uv run tools/knowledge.py find"
-
-[tasks.get]
-run = "uv run tools/knowledge.py open"
-
-[tasks.related]
-run = "uv run tools/knowledge.py related"
-
 [tasks.render]
 run = "python tools/render_knowledge.py"
