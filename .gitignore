@@ -4,3 +4,5 @@ dbt_packages/
 .user.yml
 
 .research-cache/
+.knowledge.sqlite*
+__pycache__/

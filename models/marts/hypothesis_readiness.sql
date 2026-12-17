@@ -7,6 +7,9 @@ select
     a.source_uri,
     h.required_observation,
     h.falsifier,
+    a.confirmed_and_missing,
+    a.next_document,
+    a.flip_condition,
     case
         when a.observation_status = 'available' then 'requires_evaluation'
         else 'hold'
