@@ -12,3 +12,5 @@ description: 産業横断メカニズムと市場価格から比較判断を検�
 
 * [因果の実例](mechanisms/index.md) - 増産の遅れと追加拠点での学習。
 * [案件の追加手順](templates/causal-case.md) - 4層を重複させずに使う。
+
+* [構造化知識](generated/index.md) - 構造化入力から生成した閲覧用ノート。

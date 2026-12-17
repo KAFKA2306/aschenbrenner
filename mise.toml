@@ -7,6 +7,7 @@ run = [
   "lean Judgment.lean",
   "lean Causal.lean",
   "mise run lint",
+  "python tools/render_knowledge.py --check",
   "uvx --from dbt-core==1.10.15 --with dbt-duckdb==1.10.0 dbt build --profiles-dir .",
 ]
 
@@ -29,3 +30,6 @@ run = "uv run tools/knowledge.py open"
 
 [tasks.related]
 run = "uv run tools/knowledge.py related"
+
+[tasks.render]
+run = "python tools/render_knowledge.py"
