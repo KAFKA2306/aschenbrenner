@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,9 +13,14 @@ def rows(name, key):
 
 def render():
     output = {}
+
+    def reserve(key):
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", key) or key == "index" or key + ".md" in output:
+            raise ValueError(f"Invalid or duplicate generated ID: {key}")
     index = ["# 構造化知識", ""]
     for row in rows("causal_hypotheses.csv", "hypothesis_id"):
         key = row["hypothesis_id"]
+        reserve(key)
         title = row["mechanism"]
         output[key + ".md"] = (
             "---\ntype: Mechanism\ndescription: " + json.dumps(title, ensure_ascii=False)
@@ -26,6 +32,7 @@ def render():
         index.append(f"* [{title}]({key}.md) - 因果仮説")
     for row in rows("constraint_nodes.csv", "constraint_node_id"):
         key = row["constraint_node_id"]
+        reserve(key)
         title = row["description"]
         output[key + ".md"] = (
             "---\ntype: Constraint\ndescription: " + json.dumps(title, ensure_ascii=False)
@@ -54,8 +61,10 @@ def main():
             raise SystemExit(f"Stale generated view: {name}")
         directory.mkdir(exist_ok=True)
         path.write_bytes(data)
-    if stale:
+    if stale and args.check:
         raise SystemExit(f"Obsolete generated views require removal: {sorted(stale)}")
+    for name in sorted(stale):
+        (directory / name).unlink()
 
 if __name__ == "__main__":
     main()
