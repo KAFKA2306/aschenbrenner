@@ -1,6 +1,6 @@
 # Aschenbrenner | アッシェンブレナー投資研究
 
-投資家が何を根拠に判断したのかを一次開示からたどり、同じ問いを別の企業に使える形で残す。
+市場価格が織り込む期待と一次開示が示す現実を比較し、判断の根拠と反証条件を別の企業にも使える形で残す。
 
 [MISSION｜研究の目的・不変条件・完了基準](MISSION.md)  
 [初回研究ノート｜Letter 5のNVIDIA・メモリ比較とSymbotic](research/cash-before-obsolescence.md)
