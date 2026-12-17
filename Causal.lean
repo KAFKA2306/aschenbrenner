@@ -31,12 +31,14 @@ def gap {ctx : Context} (v : Valuation ctx) : Int :=
   v.modeledEquityValue - v.equityValue
 
 def dominates {ctx : Context} (a b : Valuation ctx) : Prop :=
-  0 < gap a ∧ gap b < gap a
+  0 < a.equityValue ∧ 0 < b.equityValue ∧ 0 < gap a ∧
+    gap b * a.equityValue < gap a * b.equityValue
 
 theorem noDominanceWithoutPositiveGap {ctx : Context} (a b : Valuation ctx)
     (h : gap a ≤ 0) : ¬ dominates a b := by
   intro hd
-  exact (Int.not_lt_of_ge h) hd.1
+  have hPositive := hd.2.2.1
+  omega
 
 #print axioms boundedBySupply
 #print axioms boundedByErosion
