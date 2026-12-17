@@ -13,3 +13,9 @@ run = [
 [tasks.lint]
 description = "Validate research metadata and decision-time evidence with Lean"
 run = "uv run tools/lint_research.py"
+
+[tasks.index]
+run = "python tools/knowledge.py index"
+
+[tasks.find]
+run = "python tools/knowledge.py find"

@@ -1,5 +1,11 @@
 # BIBLES
 
+## DOGMA
+
+[Leopold Aschenbrenner — Letter 5, 2026-11-24](https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf) を研究方法の最上位原典とする。因果鎖と比較方法を抽出し、個別予測や銘柄判断は独立に反証する。原典本文の取得・照合は別途必要。
+
+## 補助原典
+
 | 原典 | 借りるものと限界 |
 | --- | --- |
 | [Expectations Investing — Mauboussin & Rappaport](https://www.expectationsinvesting.com/) | 現在価格を出発点に期待を逆算する。価格だけで複数の前提は識別できない。 |
