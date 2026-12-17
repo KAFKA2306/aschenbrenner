@@ -1,19 +1,54 @@
+---
+type: Research
+title: NVIDIAとメモリの比較研究
+description: NVIDIAとメモリの相対判断を一次開示と価格から検討し、Symboticへ転用する。
+status: draft
+sources:
+  - id: source-1
+    resource: "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=113"
+    title: "gwern.net"
+  - id: source-2
+    resource: "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=90"
+    title: "gwern.net"
+  - id: source-3
+    resource: "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+    title: "nvidianews.nvidia.com"
+  - id: source-4
+    resource: "https://www.anthropic.com/news/google-broadcom-partnership-compute"
+    title: "www.anthropic.com"
+  - id: source-5
+    resource: "https://www.anthropic.com/news/higher-limits-spacex"
+    title: "www.anthropic.com"
+  - id: source-6
+    resource: "https://news.skhynix.com/en/q3-2026-business-results/"
+    title: "news.skhynix.com"
+  - id: source-7
+    resource: "https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx"
+    title: "investor.nvidia.com"
+  - id: source-8
+    resource: "https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/0001837240-26-000049-index.htm"
+    title: "www.sec.gov"
+  - id: source-9
+    resource: "https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm"
+    title: "www.sec.gov"
+---
+
 # NVIDIAの販売増と、メモリを選ぶ判断は両立するか
 
 **販売増とメモリ優先は両立し得る。ただし、SK hynixがNVIDIAや見送りより有利だったかは判定保留。** 2026年11月24日付のレターを、前日までに公表された資料で再構成する。レター執筆時の厳密な判断時刻は不明のため、価格は11月23日各市場の通常取引終値を比較基準とし、同時刻の価格とはみなさない。
 
 ## 著者の見立て
 
-- [Letter 5 pp. 112–113](https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=113)：NVIDIAの短期販売は当時の市場予想より強くても、AIがチップ設計・移植を容易にすると、高い利益率が続く年数は市場想定より短いという見通し。短期に大幅な値上げができればNVIDIAの株主リターンも成立し得ると留保する。
-- [Letter 5 pp. 89–94](https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=90)：推論・強化学習の拡大でメモリ需要が増え、増産が間に合わないため、値上げ余地が大きいと見る。SK hynixの株価は同ファンドの2027年利益予想の約2倍という試算。実績利益倍率でも、市場の合意予測でもない。
+- [Letter 5 pp. 112–113](https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=113)[^source-1]：NVIDIAの短期販売は当時の市場予想より強くても、AIがチップ設計・移植を容易にすると、高い利益率が続く年数は市場想定より短いという見通し。短期に大幅な値上げができればNVIDIAの株主リターンも成立し得ると留保する。
+- [Letter 5 pp. 89–94](https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=90)[^source-2]：推論・強化学習の拡大でメモリ需要が増え、増産が間に合わないため、値上げ余地が大きいと見る。SK hynixの株価は同ファンドの2027年利益予想の約2倍という試算。実績利益倍率でも、市場の合意予測でもない。
 
 ## 書簡より前の一次開示で確かめる
 
 | 枝 | 当時確認できた事実 | そこからは言えないこと |
 | --- | --- | --- |
-| NVIDIAの当期の販売と現金 | [11月17日公表、10月25日終了四半期の決算](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027)：全社売上1,158億ドル、前年同期比103%増。GAAP粗利率74.8%。全社営業CF482.53億ドルから有形・無形資産取得44.22億ドルを引くと438.31億ドル。 | 全社の単四半期値。GPU単体の現金でも、将来の市場予想超過や高採算の持続を示す値でもない。 |
-| 代替チップによる利益率低下 | Anthropicは[4月6日にTPUの追加調達を発表](https://www.anthropic.com/news/google-broadcom-partnership-compute)。一方、[5月6日にSpaceXから計算力を確保](https://www.anthropic.com/news/higher-limits-spacex)し、NVIDIAも11月17日にAnthropicへのクラウド経由での自社チップ供給拡大を発表。 | 代替チップの採用とNVIDIAへの需要増は同時に起こる。調達契約だけでは稼働量、同一ワークロードの移行率、NVIDIAの実現単価は分からない。 |
-| SK hynixが値上げを利益に残せるか | [10月28日公表の2026年Q3速報](https://news.skhynix.com/en/q3-2026-business-results/)：営業利益83.3338兆ウォン。2027～2028年生産能力の半分超に相当する長期契約を確保し、合意した価格範囲内で市況を反映する仕組みを開示。 | **数量の確保は値上がり益の取り込みを保証しない。** レターが述べる「一部契約には上限がない」と対象集合が同じか不明なので、矛盾とも裏付けとも断定しない。営業利益や期末現金は、製品別の投資後キャッシュフローではない。 |
+| NVIDIAの当期の販売と現金 | [11月17日公表、10月25日終了四半期の決算](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027)[^source-3]：全社売上1,158億ドル、前年同期比103%増。GAAP粗利率74.8%。全社営業CF482.53億ドルから有形・無形資産取得44.22億ドルを引くと438.31億ドル。 | 全社の単四半期値。GPU単体の現金でも、将来の市場予想超過や高採算の持続を示す値でもない。 |
+| 代替チップによる利益率低下 | Anthropicは[4月6日にTPUの追加調達を発表](https://www.anthropic.com/news/google-broadcom-partnership-compute)[^source-4]。一方、[5月6日にSpaceXから計算力を確保](https://www.anthropic.com/news/higher-limits-spacex)[^source-5]し、NVIDIAも11月17日にAnthropicへのクラウド経由での自社チップ供給拡大を発表。 | 代替チップの採用とNVIDIAへの需要増は同時に起こる。調達契約だけでは稼働量、同一ワークロードの移行率、NVIDIAの実現単価は分からない。 |
+| SK hynixが値上げを利益に残せるか | [10月28日公表の2026年Q3速報](https://news.skhynix.com/en/q3-2026-business-results/)[^source-6]：営業利益83.3338兆ウォン。2027～2028年生産能力の半分超に相当する長期契約を確保し、合意した価格範囲内で市況を反映する仕組みを開示。 | **数量の確保は値上がり益の取り込みを保証しない。** レターが述べる「一部契約には上限がない」と対象集合が同じか不明なので、矛盾とも裏付けとも断定しない。営業利益や期末現金は、製品別の投資後キャッシュフローではない。 |
 
 ## 何が出たら見直すか
 
@@ -25,7 +60,7 @@
 
 ## 価格の枝はどこで止まったか
 
-[NVIDIAの公式株価履歴](https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx)で11月23日終値165.05ドルを確認。SK hynixの韓国普通株は同日の取引所または発行体の履歴で終値を確認できていない。レターの約2倍はファンド予想利益を分母にした倍率であり、市場が要求する利益はそこから特定できない。
+[NVIDIAの公式株価履歴](https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx)[^source-7]で11月23日終値165.05ドルを確認。SK hynixの韓国普通株は同日の取引所または発行体の履歴で終値を確認できていない。レターの約2倍はファンド予想利益を分母にした倍率であり、市場が要求する利益はそこから特定できない。
 
 - **不足**：SK hynixの確定終値、同時点の株式数と独立した将来キャッシュフローの範囲、製品別の価格・契約条件。NVIDIAの当期連結CFから単一の長期成長率を逆算することもできない。
 - **次に見る資料**：KRXの日次履歴、同日までに公開された両社の株式数・資本支出の開示、メモリ製品別の価格・投資回収に関する公式資料。
@@ -33,6 +68,16 @@
 
 ## 倉庫ロボットで同じ問いを試す
 
-Symboticでは「ロボットが賢くなる」から「株主に現金が残る」までの間に、現地導入の手間と顧客の支払条件がある。[2026年9月26日終了年度の10-K（11月23日提出）](https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/0001837240-26-000049-index.htm) の [Item 7](https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm) では、導入中のシステムは50→84、保守契約下の稼働済みシステムは48→59。全社営業CFは8億6,690万ドルから6億8,020万ドルへ減った。当期の運転資本の内訳には、顧客からの入金に伴う繰延収益4億9,880万ドルのプラス寄与がある。この額を全社営業CFから引いても稼働後の拠点CFにはならない。
+Symboticでは「ロボットが賢くなる」から「株主に現金が残る」までの間に、現地導入の手間と顧客の支払条件がある。[2026年9月26日終了年度の10-K（11月23日提出）](https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/0001837240-26-000049-index.htm)[^source-8] の [Item 7](https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm)[^source-9] では、導入中のシステムは50→84、保守契約下の稼働済みシステムは48→59。全社営業CFは8億6,690万ドルから6億8,020万ドルへ減った。当期の運転資本の内訳には、顧客からの入金に伴う繰延収益4億9,880万ドルのプラス寄与がある。この額を全社営業CFから引いても稼働後の拠点CFにはならない。
 
 **転用する観測**：同じ顧客の初回拠点と後続拠点を、複雑さを揃えて比較する。稼働までの工数が落ち、稼働後に維持費を差し引いた採算が改善するなら、導入側に利益が残る仮説を支持する。導入件数と前受金だけが増えるなら保留。この10-Kだけではその比較はできない。
+
+[^source-1]: https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=113
+[^source-2]: https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=90
+[^source-3]: https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027
+[^source-4]: https://www.anthropic.com/news/google-broadcom-partnership-compute
+[^source-5]: https://www.anthropic.com/news/higher-limits-spacex
+[^source-6]: https://news.skhynix.com/en/q3-2026-business-results/
+[^source-7]: https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx
+[^source-8]: https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/0001837240-26-000049-index.htm
+[^source-9]: https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm
