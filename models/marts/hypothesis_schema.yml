@@ -26,3 +26,8 @@ models:
     columns:
       - name: application_id
         data_tests: [unique, not_null]
+      - name: readiness
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['hold', 'requires_evaluation']

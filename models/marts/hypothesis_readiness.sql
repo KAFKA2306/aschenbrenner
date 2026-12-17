@@ -8,6 +8,7 @@ select
     h.required_observation,
     h.falsifier,
     a.confirmed_and_missing,
+    a.observation_status,
     a.next_document,
     a.flip_condition,
     case
