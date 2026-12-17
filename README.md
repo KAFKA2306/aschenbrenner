@@ -5,6 +5,16 @@
 [MISSION｜研究の目的・不変条件・完了基準](MISSION.md)  
 [初回研究ノート｜Letter 5のNVIDIA・メモリ比較とSymbotic](research/cash-before-obsolescence.md)
 
+## 研究Vault
+
+Obsidianの「フォルダを保管庫として開く」で、このリポジトリを開きます。[研究の入口](index.md) から同じノートをGitHubでも読めます。Obsidianでは[比較一覧](research/comparisons.base)も使えます。研究ノートは `research/` に置き、 [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md) を使います。Vault用の複製やプラグインは不要です。
+
+```sh
+mise run check   # mise と Lean 4（elan＋lean-toolchain）が必要
+```
+
+lintはローカルの出典ID・URL・証拠区分・日付を確認します。Leanの規則は、日付しか分からない証拠を判断当日以降に採用しないことだけを扱います。出典の内容、価格の正しさ、主張の妥当性を証明するものではありません。OKFノートとdbt入力を問いIDで結び、判断日（排他的）と採用可能な最終日（包含）のずれをlintで止めます。[dbtモデル](models/marts/comparison_readiness.sql) は価格欠測を `hold` にします。半導体の共通事実の正本は[既存のデータ基盤](https://github.com/KAFKA2306/semiconductor-earnings-model/blob/main/docs/data-sources.md)のままです。
+
 初版の進捗：[原典再現 #5](https://github.com/KAFKA2306/aschenbrenner/issues/5) · [反証と異常系 #6](https://github.com/KAFKA2306/aschenbrenner/issues/6) · [未論及企業への移植 #7](https://github.com/KAFKA2306/aschenbrenner/issues/7)
 
 公開資料を使う非公式の独立研究です。レオポルド・アッシェンブレナー本人およびSituational Awareness LPとの関係はありません。

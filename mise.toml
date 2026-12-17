@@ -5,5 +5,10 @@ uv = 'latest'
 [tasks.check]
 run = [
   "lean Judgment.lean",
-  "uvx --from dbt-duckdb==1.10.0 dbt build --profiles-dir .",
+  "mise run lint",
+  "uvx --from dbt-core==1.10.15 --with dbt-duckdb==1.10.0 dbt build --profiles-dir .",
 ]
+
+[tasks.lint]
+description = "Validate research metadata and decision-time evidence with Lean"
+run = "uv run tools/lint_research.py"

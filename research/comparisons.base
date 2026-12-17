@@ -1,0 +1,13 @@
+filters:
+  and:
+    - 'file.inFolder("research")'
+    - 'file.ext == "md"'
+    - 'type == "Research"'
+views:
+  - type: table
+    name: 比較判断
+    order:
+      - file.name
+      - note.status
+      - note.x-aschenbrenner-question-id
+      - note.x-aschenbrenner-cutoff-date

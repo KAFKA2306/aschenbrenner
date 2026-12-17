@@ -3,32 +3,52 @@ type: Research
 title: NVIDIAとメモリの比較研究
 description: NVIDIAとメモリの相対判断を一次開示と価格から検討し、Symboticへ転用する。
 status: draft
+x-aschenbrenner-question-id: cash-before-obsolescence
+x-aschenbrenner-cutoff-date: "2026-11-24"
 sources:
   - id: source-1
+    x-aschenbrenner-role: thesis
+    x-aschenbrenner-publication-date: "2026-11-24"
     resource: "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=113"
     title: "gwern.net"
   - id: source-2
+    x-aschenbrenner-role: thesis
+    x-aschenbrenner-publication-date: "2026-11-24"
     resource: "https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=90"
     title: "gwern.net"
   - id: source-3
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2026-11-17"
     resource: "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
     title: "nvidianews.nvidia.com"
   - id: source-4
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2026-04-06"
     resource: "https://www.anthropic.com/news/google-broadcom-partnership-compute"
     title: "www.anthropic.com"
   - id: source-5
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2026-05-06"
     resource: "https://www.anthropic.com/news/higher-limits-spacex"
     title: "www.anthropic.com"
   - id: source-6
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2026-10-28"
     resource: "https://news.skhynix.com/en/q3-2026-business-results/"
     title: "news.skhynix.com"
   - id: source-7
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2026-11-23"
     resource: "https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx"
     title: "investor.nvidia.com"
   - id: source-8
+    x-aschenbrenner-role: transfer
+    x-aschenbrenner-publication-date: "2026-11-23"
     resource: "https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/0001837240-26-000049-index.htm"
     title: "www.sec.gov"
   - id: source-9
+    x-aschenbrenner-role: transfer
+    x-aschenbrenner-publication-date: "2026-11-23"
     resource: "https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm"
     title: "www.sec.gov"
 ---
@@ -60,7 +80,7 @@ sources:
 
 ## 価格の枝はどこで止まったか
 
-[NVIDIAの公式株価履歴](https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx)[^source-7]で11月23日終値165.05ドルを確認。SK hynixの韓国普通株は同日の取引所または発行体の履歴で終値を確認できていない。レターの約2倍はファンド予想利益を分母にした倍率であり、市場が要求する利益はそこから特定できない。
+[NVIDIAの公式株価履歴](https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx)[^source-7]で11月23日の終値を確認し、数値は[比較入力](../seeds/comparison_inputs.csv) に置く。SK hynixの韓国普通株は同日の取引所または発行体の履歴で終値を確認できていない。レターの約2倍はファンド予想利益を分母にした倍率であり、市場が要求する利益はそこから特定できない。
 
 - **不足**：SK hynixの確定終値、同時点の株式数と独立した将来キャッシュフローの範囲、製品別の価格・契約条件。NVIDIAの当期連結CFから単一の長期成長率を逆算することもできない。
 - **次に見る資料**：KRXの日次履歴、同日までに公開された両社の株式数・資本支出の開示、メモリ製品別の価格・投資回収に関する公式資料。
