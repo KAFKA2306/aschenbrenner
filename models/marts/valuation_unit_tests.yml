@@ -8,4 +8,16 @@ unit_tests:
           - {entity_id: synthetic, scenario_id: test, as_of_date: '2026-11-23', currency: USD, discount_bps: 0, equity_value: 100, baseline_equity_pv: 40, supply_months: 12, erosion_months: 6, contract_months: 24, annual_excess_fcfe: 120, exit_cost_pv: 10, required_excess_pv: 60, effective_months: 6}
     expect:
       rows:
-        - {entity_id: synthetic, modeled_excess_pv: 50, valuation_gap: -10, readiness: requires_comparison}
+        - {entity_id: synthetic, required_annual_excess_fcfe: 140, modeled_excess_pv: 50, valuation_gap: -10, readiness: requires_comparison}
+
+  - name: zero_duration_or_missing_exit_cost_cannot_be_inverted
+    model: valuation_gap
+    given:
+      - input: ref('int_market_implied_hurdle')
+        rows:
+          - {entity_id: no_window, scenario_id: test, discount_bps: 0, annual_excess_fcfe: 120, exit_cost_pv: 10, required_excess_pv: 60, effective_months: 0}
+          - {entity_id: no_exit_cost, scenario_id: test, discount_bps: 0, annual_excess_fcfe: 120, exit_cost_pv: null, required_excess_pv: 60, effective_months: 6}
+    expect:
+      rows:
+        - {entity_id: no_window, required_annual_excess_fcfe: null, modeled_excess_pv: -10}
+        - {entity_id: no_exit_cost, required_annual_excess_fcfe: null, modeled_excess_pv: null}
