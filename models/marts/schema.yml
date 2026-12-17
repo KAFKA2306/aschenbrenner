@@ -1,0 +1,11 @@
+version: 2
+models:
+  - name: comparison_readiness
+    columns:
+      - name: question_id
+        data_tests: [not_null, unique]
+      - name: readiness
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['hold', 'requires_valuation']

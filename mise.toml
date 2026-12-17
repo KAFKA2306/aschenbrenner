@@ -1,0 +1,6 @@
+[tools]
+python = '3.12'
+uv = 'latest'
+
+[tasks.check]
+run = 'uvx --from dbt-duckdb==1.10.0 dbt build --profiles-dir .'
