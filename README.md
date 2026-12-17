@@ -1,11 +1,10 @@
 # Aschenbrenner | アッシェンブレナー投資研究
 
-AIで産業の利益がどこへ移るかを、決算や公開論考から辿れる企業研究にする。根拠が訂正されたら、どの前提と結論が変わるかまで残す。
+投資家が何を根拠に判断したのかを一次開示からたどり、同じ問いを別の企業に使える形で残す。
 
-最初は、Letter 5の「NVIDIAの販売が伸びても、なぜメモリを選ぶのか」を再構成し、その考え方が倉庫ロボット企業Symboticにも通用するかを調べる。
+[MISSION｜研究の目的・不変条件・完了基準](MISSION.md)  
+[初回研究ノート｜Letter 5のNVIDIA・メモリ比較とSymbotic](research/cash-before-obsolescence.md)
 
-[MISSION｜投資研究の目的と合格条件](MISSION.md)
-
-[最初の企業研究｜NVIDIA・メモリからSymboticへ](research/cash-before-obsolescence.md)
+初版の進捗：[原典再現 #2](../../issues/2) · [反証と異常系 #3](../../issues/3) · [未論及企業への移植 #4](../../issues/4)
 
 公開資料を使う非公式の独立研究です。レオポルド・アッシェンブレナー本人およびSituational Awareness LPとの関係はありません。
