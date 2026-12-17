@@ -19,3 +19,9 @@ run = "python tools/knowledge.py index"
 
 [tasks.find]
 run = "python tools/knowledge.py find"
+
+[tasks.get]
+run = "python tools/knowledge.py get"
+
+[tasks.related]
+run = "python tools/knowledge.py related"
