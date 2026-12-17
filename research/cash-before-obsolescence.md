@@ -51,6 +51,11 @@ sources:
     x-aschenbrenner-publication-date: "2026-11-23"
     resource: "https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm"
     title: "www.sec.gov"
+  - id: source-10
+    x-aschenbrenner-role: transfer
+    x-aschenbrenner-publication-date: "2026-01-16"
+    resource: "https://www.sec.gov/Archives/edgar/data/1837240/000119312526015381/sym-20260116.htm"
+    title: "www.sec.gov"
 ---
 
 # NVIDIAの販売増と、メモリを選ぶ判断は両立するか
@@ -92,7 +97,13 @@ Symboticでは「ロボットが賢くなる」から「株主に現金が残る
 
 **「稼働済み」が示すのは仮受入まで。** [10-Kの定義と支払条件](https://ir.symbotic.com/static-files/84f81582-e836-4c1c-8e21-b9cfc9f21065#page=52)[^source-9]では、稼働済み（Operational）は仮受入に達した状態を指す。一方、システム代金の支払条件は契約開始から最終受入までの各節目に分かれる。稼働済みの件数を、最終受入や代金回収が済んだ件数としては扱わない。
 
-**転用する観測**：同じ顧客の初回拠点と後続拠点を、複雑さと受入段階を揃えて比較する。導入工数が減り、実入金から稼働後の維持費と投資を引いた拠点別の現金が改善するなら、導入側に利益が残る仮説を支持する。次回の10-Q・10-Kでその内訳を探す。この10-Kには比較できる拠点別工数と入出金が揃っていないため、判定は保留する。
+## 同じ顧客でも契約条件を揃える
+
+[Symboticの2026年1月委任状（p. 54）](https://www.sec.gov/Archives/edgar/data/1837240/000119312526015381/sym-20260116.htm)[^source-10]によると、Walmartの米国契約では、導入費に所定の利益額を加えて支払う（一部は費用上限あり）。仮受入後の保守料は最低15年分の契約だが、運用受託料は初期4拠点と、後続の依頼がある場合で条件が異なる。これは契約上の支払条件で、実入金の確認ではない。
+
+**比較する条件**：同じ顧客でも、費用上限・運用受託の有無・複雑さ・受入段階を揃える。費用実額に所定利益を加える契約では、工数が減っても請求額が下がるだけで、導入利益が増えないことがある。初期拠点の運用収入も、後続にそのまま見込まない。
+
+**判定保留**：比較できる拠点別工数と入出金は未確認。次の10-Q・10-Kで、工数と、実入金から稼働後の維持費・投資を引いた現金を同条件で確認する。両方が改善すれば、導入側に利益が残る仮説を支持する。
 
 [^source-1]: https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=113
 [^source-2]: https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=90
@@ -103,3 +114,4 @@ Symboticでは「ロボットが賢くなる」から「株主に現金が残る
 [^source-7]: https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx
 [^source-8]: https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/0001837240-26-000049-index.htm
 [^source-9]: https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm
+[^source-10]: https://www.sec.gov/Archives/edgar/data/1837240/000119312526015381/sym-20260116.htm
