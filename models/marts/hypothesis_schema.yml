@@ -1,0 +1,28 @@
+version: 2
+seeds:
+  - name: causal_hypotheses
+    columns:
+      - name: hypothesis_id
+        data_tests: [unique, not_null]
+  - name: hypothesis_applications
+    columns:
+      - name: application_id
+        data_tests: [unique, not_null]
+      - name: hypothesis_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('causal_hypotheses')
+                field: hypothesis_id
+      - name: observation_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['missing', 'available']
+models:
+  - name: hypothesis_readiness
+    columns:
+      - name: application_id
+        data_tests: [unique, not_null]

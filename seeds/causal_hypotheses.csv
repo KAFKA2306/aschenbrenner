@@ -1,0 +1,3 @@
+hypothesis_id,mechanism,required_observation,falsifier
+capture-scarcity,Scarcity raises retained cash flow,Comparable contract price and investment-adjusted cash flow,Supply expansion or contract caps eliminate retained gains
+capture-productivity,Productivity raises retained cash flow,Comparable deployment labor and site cash flow,Cost savings accrue to customers or are offset by maintenance

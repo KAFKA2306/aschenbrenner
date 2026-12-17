@@ -1,0 +1,3 @@
+application_id,hypothesis_id,subject,alternative,information_cutoff,source_uri,observation_status
+memory-capture,capture-scarcity,SK hynix,NVIDIA,2026-11-23,https://news.skhynix.com/en/q3-2026-business-results/,missing
+robotics-capture,capture-productivity,Symbotic,No action,2026-11-23,https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm,missing
