@@ -1,0 +1,11 @@
+version: 2
+unit_tests:
+  - name: zero_discount_moat_and_exit_cost
+    model: valuation_gap
+    given:
+      - input: ref('int_market_implied_hurdle')
+        rows:
+          - {entity_id: synthetic, scenario_id: test, as_of_date: '2026-11-23', currency: USD, discount_bps: 0, equity_value: 100, baseline_equity_pv: 40, supply_months: 12, erosion_months: 6, contract_months: 24, annual_excess_fcfe: 120, exit_cost_pv: 10, required_excess_pv: 60, effective_months: 6}
+    expect:
+      rows:
+        - {entity_id: synthetic, modeled_excess_pv: 50, valuation_gap: -10, readiness: requires_comparison}

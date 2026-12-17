@@ -1,0 +1,3 @@
+entity_id,scenario_id,as_of_date,currency,discount_bps,equity_value,baseline_equity_pv,supply_months,erosion_months,contract_months,annual_excess_fcfe,exit_cost_pv
+SK hynix,base,2026-11-23,KRW,1000,,,,,,,
+Symbotic,base,2026-11-23,USD,1000,,,,,,,
