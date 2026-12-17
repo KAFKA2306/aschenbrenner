@@ -91,3 +91,19 @@ unit_tests:
         - {"question_id":"same_context","regimes_present":3,"candidate_regimes":3,"verdict":"robust_candidate_requires_evidence"}
         - {"question_id":"changes_discount","regimes_present":3,"candidate_regimes":3,"verdict":"hold"}
         - {"question_id":"changes_currency","regimes_present":3,"candidate_regimes":3,"verdict":"hold"}
+
+  - name: both_prices_must_be_positive
+    model: comparison_readiness
+    given:
+      - input: ref('comparison_inputs')
+        rows:
+          - {question_id: valid, subject_price: 1.25, alternative_price: 2.50}
+          - {question_id: missing, subject_price: null, alternative_price: 2.50}
+          - {question_id: zero_subject, subject_price: 0, alternative_price: 2.50}
+          - {question_id: negative_alternative, subject_price: 1.25, alternative_price: -2.50}
+    expect:
+      rows:
+        - {question_id: valid, readiness: requires_valuation}
+        - {question_id: missing, readiness: hold}
+        - {question_id: zero_subject, readiness: hold}
+        - {question_id: negative_alternative, readiness: hold}
