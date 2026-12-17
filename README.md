@@ -5,6 +5,12 @@
 [MISSION｜研究の目的・不変条件・完了基準](MISSION.md)  
 [初回研究ノート｜Letter 5のNVIDIA・メモリ比較とSymbotic](research/cash-before-obsolescence.md)
 
+## 新しい対象の研究
+
+[9軸の契約](contract.md)を確認し、[4層のテンプレート](templates/index.md)を使う。既存メカニズムと制約を先に照合し、企業固有の条件だけを追加する。
+
+定量結果は [valuation_gap](models/marts/valuation_gap.sql) を参照する。評価余裕は時価総額で正規化する。現状は一定の超過FCFEを仮定する部分モデルであり、需給の動学と相対判断は未完成である。
+
 ## 研究Vault
 
 Obsidianの「フォルダを保管庫として開く」で、このリポジトリを開きます。[研究の入口](index.md) から同じノートをGitHubでも読めます。Obsidianでは[比較一覧](research/comparisons.base)も使えます。研究ノートは `research/` に置き、 [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md) を使います。Vault用の複製やプラグインは不要です。

@@ -18,6 +18,8 @@ select
     entity_id, scenario_id, as_of_date, currency, discount_bps,
     effective_months, required_excess_pv, modeled_excess_pv,
     modeled_excess_pv - required_excess_pv as valuation_gap,
+    (modeled_excess_pv - required_excess_pv) / nullif(equity_value, 0) as gap_per_invested_unit,
     case when modeled_excess_pv is null or required_excess_pv is null
+        or equity_value is null or equity_value <= 0
         then 'hold' else 'requires_comparison' end as readiness
 from valued
