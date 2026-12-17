@@ -61,6 +61,23 @@ def section_bounds(raw, first):
             for n, (slug, title, start) in enumerate(starts)]
 
 
+def section_text(raw, start, end):
+    lines = raw.splitlines()[start - 1:end]
+    footer = len(lines)
+    for pos in range(len(lines) - 1, -1, -1):
+        line = lines[pos]
+        if not line.strip():
+            continue
+        if not re.fullmatch(r"\[\^[^\]]+\]:[ \t]+https?://\S+[ \t]*", line):
+            break
+        footer = pos
+    if footer < len(lines):
+        lines = lines[:footer]
+        while lines and not lines[-1].strip():
+            lines.pop()
+    return "\n".join(lines), start + len(lines) - 1
+
+
 def source_date(source):
     value = source.get("published_at") or source.get(PREFIX + "publication-date")
     return str(value)[:10] if value else None
@@ -249,7 +266,7 @@ def main():
                     if not section:
                         ap.error("unknown heading; use open without # to list headings")
                     _, title, start, end = section
-                    body = "\n".join(raw_note(head, doc["path"]).splitlines()[start - 1:end])
+                    body, end = section_text(raw_note(head, doc["path"]), start, end)
                     ids = set(re.findall(r"\[\^([^\]]+)\]", body))
                     sources = [json.loads(payload) for key, payload in
                                db.execute("SELECT id,metadata FROM sources WHERE path=? ORDER BY id", [doc["path"]]).fetchall()
