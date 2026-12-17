@@ -24,3 +24,20 @@
 - 実行入口は mise に統一する。lint と dbt のテストを既存 CI から実行し、形式証明が必要で通常の型・制約・テストでは足りない不変条件に限り Lean 4 を採用する。空のディレクトリや未使用の基盤は作らない。
 - 最初の縦断実装は既存の NVIDIA・メモリ比較を対象とし、価格不足による保留を維持したまま証拠から判断まで再現する。反証・訂正・取消・欠損・無差分再実行を確認してから別対象へ展開する。実装の進捗は既存 Issue #5〜#7 に集約する。
 - 共通設計・運用規約は [Kafstyler](https://github.com/KAFKA2306/kafstyler/blob/main/AGENTS.md) を参照し、案件固有の契約だけをここに残す。
+
+## 判断の型と不変条件
+
+設計根拠は [Kafstyler 聖典](https://github.com/KAFKA2306/kafstyler/blob/main/BIBLES.md) の「知識とデータ」「ドメイン・型・境界」「根拠と判断」「減算による解決」とする。
+
+| 型 | 粒度・必須情報 |
+| --- | --- |
+| Question | 一つの比較問題。対象、代替案（見送りを含む）、評価期限、情報締切、評価尺度。 |
+| Hypothesis | 一つの検証可能な因果仮説。問いへの参照、成立条件、反証条件、観測期限。 |
+| Evidence | 一つの観測または外部主張の一版。出典、引用箇所、公表時点、対象期間、単位、事実・主張・推定の区別。 |
+| Estimate | 一つの規則版・前提集合による推定。入力参照、計算規則、単位、適用範囲。 |
+| Judgment | 一つの問い・情報締切・規則版・入力集合による比較結果。支持・反証・保留、根拠参照、次の観測条件。 |
+
+- [Ontology Development 101](https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html) と [DDD Reference](https://www.domainlanguage.com/ddd/reference/) に従い、型と関係を業務上の問いから定義する。Markdown は説明、構造化データは計算入力を所有し、同じ事実を二重管理しない。
+- [Kimball Grain](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/) に従い、粒度の異なる値を無条件に結合しない。[PROV-O](https://www.w3.org/TR/prov-o/) に従い、根拠、計算、実行主体を区別する。
+- [Parse, don't validate](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/) と [Design by Contract](https://doi.org/10.1109/2.161279) に従い、境界で必須情報・単位・時点・参照を検査する。欠測はゼロに変換せず保留する。訂正・取消後の有効な根拠のみで判断する。
+- [YAGNI](https://martinfowler.com/bliki/Yagni.html) に従い、上記の型を使う実案件が生じた順に実装する。抽象基底クラス、独立したオントロジーサーバー、重複した検証基盤は導入しない。
