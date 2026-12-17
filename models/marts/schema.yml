@@ -1,5 +1,13 @@
 version: 2
 models:
+  - name: int_evidence_events_as_of
+    columns:
+      - name: event_id
+        data_tests: [not_null, unique]
+      - name: logical_event_id
+        data_tests: [not_null]
+      - name: source_unit
+        data_tests: [not_null]
   - name: comparison_readiness
     columns:
       - name: question_id

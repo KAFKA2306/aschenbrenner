@@ -1,0 +1,6 @@
+event_id,logical_event_id,event_type,source_uri,source_unit,scope,valid_time,known_time,version,corrects_event_id,cancels_event_id,value,scenario
+memory-price-2026-10,memory-price-2026-10,observation,fixture://memory-price,USD/GB,DRAM contract price,2026-10-01,2026-10-05T00:00:00Z,1,,,10,actual
+memory-price-2026-10-correction,memory-price-2026-10,correction,fixture://memory-price,USD/GB,DRAM contract price,2026-10-01,2026-11-01T00:00:00Z,2,memory-price-2026-10,,8,actual
+memory-price-2026-11-cancel,memory-price-2026-11,cancellation,fixture://memory-price,USD/GB,DRAM contract price,2026-11-01,2026-11-15T00:00:00Z,1,,memory-price-2026-11,,actual
+memory-price-2026-11,memory-price-2026-11,observation,fixture://memory-price,USD/GB,DRAM contract price,2026-11-01,2026-11-05T00:00:00Z,1,,,9,actual
+memory-price-2026-12-counterfactual,memory-price-2026-12,observation,fixture://scenario,USD/GB,DRAM contract price,2026-12-01,2026-11-20T00:00:00Z,1,,,6,counterfactual
