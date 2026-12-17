@@ -51,9 +51,10 @@ unit_tests:
   - name: failed_target_never_auto_reverses_and_currencies_must_match
     model: relative_decision
     given:
-      - input: ref('comparison_inputs')
+      - input: ref('comparison_readiness')
         rows:
-          - {"question_id":"synthetic_q","subject":"synthetic_target","alternative":"synthetic_alt","information_cutoff":"2026-11-23","subject_price":50,"alternative_price":30,"rule_version":"v1"}
+          - {"question_id":"synthetic_q","subject":"synthetic_target","alternative":"synthetic_alt","information_cutoff":"2026-11-23","readiness":"requires_valuation"}
+          - {"question_id":"synthetic_missing_price","subject":"synthetic_target","alternative":"synthetic_alt","information_cutoff":"2026-11-23","readiness":"hold"}
       - input: ref('valuation_gap')
         rows:
           - {"entity_id":"synthetic_target","scenario_id":"base","as_of_date":"2026-11-23","currency":"USD","discount_bps":0,"gap_per_invested_unit":1.1,"readiness":"requires_comparison"}
@@ -67,3 +68,6 @@ unit_tests:
         - {"question_id":"synthetic_q","scenario_id":"base","target_gap":1.1,"alternative_gap":0.4,"verdict":"candidate_requires_evidence"}
         - {"question_id":"synthetic_q","scenario_id":"low","target_gap":-0.1,"alternative_gap":0.4,"verdict":"hold"}
         - {"question_id":"synthetic_q","scenario_id":"high","target_gap":1.1,"alternative_gap":null,"verdict":"hold"}
+        - {"question_id":"synthetic_missing_price","scenario_id":"base","target_gap":1.1,"alternative_gap":0.4,"verdict":"hold"}
+        - {"question_id":"synthetic_missing_price","scenario_id":"low","target_gap":-0.1,"alternative_gap":0.4,"verdict":"hold"}
+        - {"question_id":"synthetic_missing_price","scenario_id":"high","target_gap":1.1,"alternative_gap":null,"verdict":"hold"}
