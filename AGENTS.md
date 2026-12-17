@@ -41,3 +41,11 @@
 - [Kimball Grain](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/) に従い、粒度の異なる値を無条件に結合しない。[PROV-O](https://www.w3.org/TR/prov-o/) に従い、根拠、計算、実行主体を区別する。
 - [Parse, don't validate](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/) と [Design by Contract](https://doi.org/10.1109/2.161279) に従い、境界で必須情報・単位・時点・参照を検査する。欠測はゼロに変換せず保留する。訂正・取消後の有効な根拠のみで判断する。
 - [YAGNI](https://martinfowler.com/bliki/Yagni.html) に従い、上記の型を使う実案件が生じた順に実装する。抽象基底クラス、独立したオントロジーサーバー、重複した検証基盤は導入しない。
+
+## 産業横断の因果研究
+
+技術進歩 → 用途別需要 → 供給制約 → 価格決定力 → 利益の帰属 → 競争優位の寿命 → 投資後キャッシュフロー → 市場価格との比較、を検証候補の因果鎖とする。根拠は [Situational Awareness](https://situational-awareness.ai/) と [Letter 5](https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf) にある仮説であり、普遍的な法則として扱わない。
+
+各因果関係は対象企業から独立した識別子、適用条件、観測量、反証条件を持つ。企業別の観測値と契約条件はその関係への入力とする。需要増を利益増と同一視せず、増産、代替、契約上限、資本支出、競争優位の消失を検討する。独立した仮説や非AI産業にも同じ比較手順を適用し、不要な因果枝を強制しない。
+
+最初の再利用対象は、供給制約が企業の投資後キャッシュフローへ残る条件と、Symboticの導入工数低下が拠点採算へ残る条件である。共通するのは技術・需要の改善が企業の現金に帰属するかという問いであり、両者の物理的制約を同一視しない。価格・比較先・観測値が不足する場合は保留し、優位を自動判定しない。
