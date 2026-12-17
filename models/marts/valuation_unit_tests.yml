@@ -71,3 +71,23 @@ unit_tests:
         - {"question_id":"synthetic_missing_price","scenario_id":"base","target_gap":1.1,"alternative_gap":0.4,"verdict":"hold"}
         - {"question_id":"synthetic_missing_price","scenario_id":"low","target_gap":-0.1,"alternative_gap":0.4,"verdict":"hold"}
         - {"question_id":"synthetic_missing_price","scenario_id":"high","target_gap":1.1,"alternative_gap":null,"verdict":"hold"}
+
+  - name: robustness_varies_only_the_scenario
+    model: regime_robustness
+    given:
+      - input: ref('relative_decision')
+        rows:
+          - {"question_id":"same_context","scenario_id":"low","currency":"USD","discount_bps":1000,"verdict":"candidate_requires_evidence"}
+          - {"question_id":"same_context","scenario_id":"base","currency":"USD","discount_bps":1000,"verdict":"candidate_requires_evidence"}
+          - {"question_id":"same_context","scenario_id":"high","currency":"USD","discount_bps":1000,"verdict":"candidate_requires_evidence"}
+          - {"question_id":"changes_discount","scenario_id":"low","currency":"USD","discount_bps":1000,"verdict":"candidate_requires_evidence"}
+          - {"question_id":"changes_discount","scenario_id":"base","currency":"USD","discount_bps":1000,"verdict":"candidate_requires_evidence"}
+          - {"question_id":"changes_discount","scenario_id":"high","currency":"USD","discount_bps":1200,"verdict":"candidate_requires_evidence"}
+          - {"question_id":"changes_currency","scenario_id":"low","currency":"USD","discount_bps":1000,"verdict":"candidate_requires_evidence"}
+          - {"question_id":"changes_currency","scenario_id":"base","currency":"USD","discount_bps":1000,"verdict":"candidate_requires_evidence"}
+          - {"question_id":"changes_currency","scenario_id":"high","currency":"EUR","discount_bps":1000,"verdict":"candidate_requires_evidence"}
+    expect:
+      rows:
+        - {"question_id":"same_context","regimes_present":3,"candidate_regimes":3,"verdict":"robust_candidate_requires_evidence"}
+        - {"question_id":"changes_discount","regimes_present":3,"candidate_regimes":3,"verdict":"hold"}
+        - {"question_id":"changes_currency","regimes_present":3,"candidate_regimes":3,"verdict":"hold"}
