@@ -1,0 +1,4 @@
+constraint_node_id,hypothesis_id,description
+hbm-capacity,capture-scarcity,HBM qualified production capacity
+transformer-capacity,capture-scarcity,High voltage transformer production capacity
+warehouse-deployment,capture-productivity,Onsite warehouse deployment labor

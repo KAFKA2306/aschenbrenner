@@ -5,6 +5,7 @@ uv = 'latest'
 [tasks.check]
 run = [
   "lean Judgment.lean",
+  "lean Causal.lean",
   "mise run lint",
   "uvx --from dbt-core==1.10.15 --with dbt-duckdb==1.10.0 dbt build --profiles-dir .",
 ]
