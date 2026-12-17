@@ -14,14 +14,18 @@ run = [
 description = "Validate research metadata and decision-time evidence with Lean"
 run = "uv run tools/lint_research.py"
 
+[tasks.ctx]
+description = "Retrieve bounded research metadata and evidence from Git snapshots"
+run = "uv run tools/knowledge.py"
+
 [tasks.index]
-run = "python tools/knowledge.py index"
+run = "uv run tools/knowledge.py map"
 
 [tasks.find]
-run = "python tools/knowledge.py find"
+run = "uv run tools/knowledge.py find"
 
 [tasks.get]
-run = "python tools/knowledge.py get"
+run = "uv run tools/knowledge.py open"
 
 [tasks.related]
-run = "python tools/knowledge.py related"
+run = "uv run tools/knowledge.py related"

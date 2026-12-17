@@ -11,6 +11,18 @@
 
 定量結果は [valuation_gap](models/marts/valuation_gap.sql) を参照する。評価余裕は時価総額で正規化する。現状は一定の超過FCFEを仮定する部分モデルであり、需給の動学と相対判断は未完成である。
 
+## 知識を必要な分だけ引く
+
+```sh
+mise run ctx -- map
+mise run ctx -- find '増産' --limit 3 --budget 1500
+mise run ctx -- open mechanisms/lead-time-bottleneck.md
+mise run ctx -- related mechanisms/lead-time-bottleneck.md --hops 2
+mise run ctx -- evidence source-3 --doc research/cash-before-obsolescence.md
+```
+
+まず本文なしで候補を絞り、`open <path>#<slug>` で見出し1つだけ読みます。出力上限はUTF-8バイト数。留保や出典を切り落とす代わりに、収まらない項目は丸ごと省きます。過去検索には `--ref` と `--as-of` を併用し、判断日より前のコミットと日時が確認できる出典に絞ります。索引はGitから再生成できるDuckDBファイル。定常時にノートを読み直さず、検索や索引でモデルを使いません。旧 `find` もこの経路に接続します。本文の語句は索引せず、ID・別名・見出しの手前で使うタイトルや要約から探します。定量結果を自動で添える `pack` は未実装です。
+
 ## 研究Vault
 
 Obsidianの「フォルダを保管庫として開く」で、このリポジトリを開きます。[研究の入口](index.md) から同じノートをGitHubでも読めます。Obsidianでは[比較一覧](research/comparisons.base)も使えます。研究ノートは `research/` に置き、 [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md) を使います。Vault用の複製やプラグインは不要です。

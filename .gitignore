@@ -3,4 +3,4 @@ logs/
 dbt_packages/
 .user.yml
 
-.knowledge.sqlite*
+.research-cache/
