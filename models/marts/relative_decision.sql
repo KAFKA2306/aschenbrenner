@@ -1,10 +1,12 @@
-with comparisons as (
+with regimes as (
+    select unnest(['low', 'base', 'high']) as scenario_id
+), comparisons as (
     select
         c.question_id,
         c.subject,
         c.alternative,
-        t.scenario_id,
-        t.as_of_date,
+        r.scenario_id,
+        c.information_cutoff as as_of_date,
         t.currency,
         t.discount_bps,
         t.gap_per_invested_unit as target_gap,
@@ -12,8 +14,10 @@ with comparisons as (
         t.readiness as target_readiness,
         a.readiness as alternative_readiness
     from {{ ref('comparison_inputs') }} c
+    cross join regimes r
     left join {{ ref('valuation_gap') }} t
         on c.subject = t.entity_id and c.information_cutoff = t.as_of_date
+        and r.scenario_id = t.scenario_id
     left join {{ ref('valuation_gap') }} a
         on c.alternative = a.entity_id
         and t.scenario_id = a.scenario_id
@@ -21,7 +25,7 @@ with comparisons as (
         and t.currency = a.currency
         and t.discount_bps = a.discount_bps
 )
-select *,
+select *, 0.0 as cash_gap,
     case
         when target_readiness = 'requires_comparison'
             and alternative_readiness = 'requires_comparison'

@@ -1,0 +1,8 @@
+select question_id,
+    count(distinct scenario_id) as regimes_present,
+    count(*) filter (where verdict = 'candidate_requires_evidence') as candidate_regimes,
+    case when count(*) = 3 and count(distinct scenario_id) = 3
+        and count(*) filter (where verdict = 'candidate_requires_evidence') = 3
+        then 'robust_candidate_requires_evidence' else 'hold' end as verdict
+from {{ ref('relative_decision') }}
+group by question_id
