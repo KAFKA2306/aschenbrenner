@@ -56,6 +56,11 @@ sources:
     x-aschenbrenner-publication-date: "2026-01-16"
     resource: "https://www.sec.gov/Archives/edgar/data/1837240/000119312526015381/sym-20260116.htm"
     title: "www.sec.gov"
+  - id: source-11
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2026-11-16"
+    resource: "https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm"
+    title: "www.sec.gov"
 ---
 
 # NVIDIAの販売増と、メモリを選ぶ判断は両立するか
@@ -87,8 +92,10 @@ sources:
 
 [NVIDIAの公式株価履歴](https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx)[^source-7]で11月23日の終値を確認し、数値は[比較入力](../seeds/comparison_inputs.csv) に置く。SK hynixの韓国普通株は同日の取引所または発行体の履歴で終値を確認できていない。レターの約2倍はファンド予想利益を分母にした倍率であり、市場が要求する利益はそこから特定できない。
 
-- **不足**：SK hynixの確定終値、同時点の株式数と独立した将来キャッシュフローの範囲、製品別の価格・契約条件。NVIDIAの当期連結CFから単一の長期成長率を逆算することもできない。
-- **次に見る資料**：KRXの日次履歴、同日までに公開された両社の株式数・資本支出の開示、メモリ製品別の価格・投資回収に関する公式資料。
+[SK hynixの11月16日提出の6-K（pp. 3–4、47）](https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm)[^source-11]は、11月5日の自己株式23,693,272株の消却後、発行済み株式が706,799,093株になったと報告している。これは自己株式控除前の発行済み株式数。別掲の711,116,596株は9月30日時点の自己株式控除後の数で、比較日の株式数には使わない。
+
+- **不足**：SK hynixの確定終値、比較日時点の自己株式控除後の株式数と独立した将来キャッシュフローの範囲、製品別の価格・契約条件。NVIDIAの当期連結CFから単一の長期成長率を逆算することもできない。
+- **次に見る資料**：KRXの日次履歴、同日までに公開された両社の自己株式・発行株式数・資本支出の開示、メモリ製品別の価格・投資回収に関する公式資料。
 - **判断を動かす条件**：終値を起点に割引率と投資負担を同じ基準で固定し、両社それぞれの価格と整合する高採算期間の範囲を求める。メモリが短期回収だけで価格に届き、NVIDIAが高採算の長期継続を必要とし、その条件が契約・供給能力とも整合するときに、メモリ優位を支持できる。届かなければ優位を付けず、見送りを比較先に残す。
 
 ## 倉庫ロボットで同じ問いを試す
@@ -115,3 +122,4 @@ Symboticでは「ロボットが賢くなる」から「株主に現金が残る
 [^source-8]: https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/0001837240-26-000049-index.htm
 [^source-9]: https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm
 [^source-10]: https://www.sec.gov/Archives/edgar/data/1837240/000119312526015381/sym-20260116.htm
+[^source-11]: https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm
