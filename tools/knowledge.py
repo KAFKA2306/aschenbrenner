@@ -16,7 +16,7 @@ import duckdb
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SCOPES = ("mechanisms", "constraints", "entities", "decisions", "research")
+SCOPES = ("mechanisms", "constraints", "entities", "decisions", "research", "generated")
 PREFIX = "x-aschenbrenner-"
 
 
@@ -187,7 +187,7 @@ def main():
         filters.append("watermark < ? AND (stale IS NULL OR stale > ?)")
         params.extend([args.as_of, args.as_of])
     eligible = " AND ".join(filters)
-    dbfile = str(cache / "ctx-v2.duckdb")
+    dbfile = str(cache / "ctx-v3.duckdb")
     unchanged = False
     if Path(dbfile).exists():
         with duckdb.connect(dbfile, read_only=True) as probe:
