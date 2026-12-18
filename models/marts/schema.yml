@@ -1,5 +1,14 @@
 version: 2
 seeds:
+  - name: ai_scaling_regimes
+    columns:
+      - name: scenario_id
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['low', 'base', 'high']
   - name: causal_hypotheses
     columns:
       - name: hypothesis_id
@@ -15,6 +24,39 @@ seeds:
               arguments:
                 to: ref('causal_hypotheses')
                 field: hypothesis_id
+  - name: constraint_node_economics
+    columns:
+      - name: constraint_node_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('constraint_nodes')
+                field: constraint_node_id
+  - name: entity_constraints
+    columns:
+      - name: entity_id
+        data_tests: [not_null]
+      - name: constraint_node_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('constraint_nodes')
+                field: constraint_node_id
+      - name: role
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['beneficiary', 'payer', 'substitute']
+      - name: pricing_mechanism
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['market_spot', 'capped_range', 'cost_plus', 'fixed_price']
   - name: hypothesis_applications
     columns:
       - name: application_id
@@ -32,6 +74,26 @@ seeds:
           - accepted_values:
               arguments:
                 values: ['missing', 'available']
+  - name: defeaters
+    columns:
+      - name: defeater_id
+        data_tests: [unique, not_null]
+      - name: defeater_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['open', 'triggered_refuted', 'resolved_cleared']
+  - name: review_lifecycles
+    columns:
+      - name: question_id
+        data_tests: [unique, not_null]
+      - name: review_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['active', 'closed']
 models:
   - name: comparison_readiness
     columns:
@@ -58,4 +120,34 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ['hold', 'requires_evaluation']
+                values: ['hold', 'requires_evaluation', 'refuted']
+  - name: valuation_gap
+    columns:
+      - name: valuation_basis
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['equity_fcfe', 'ev_fcff']
+      - name: readiness
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['hold', 'requires_comparison']
+  - name: relative_decision
+    columns:
+      - name: verdict
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['hold', 'candidate_requires_evidence', 'refuted']
+  - name: regime_robustness
+    columns:
+      - name: verdict
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['hold', 'robust_candidate_requires_evidence', 'refuted']

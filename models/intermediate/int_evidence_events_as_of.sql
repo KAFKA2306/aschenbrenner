@@ -1,7 +1,7 @@
 {{ config(materialized='table') }}
 
 -- Event-sourced facts: known_time controls historical availability relative to
--- each question's information_cutoff; valid_time controls the period described.
+-- each question's information_cutoff; polarity separates support/refute from background.
 with question_cutoffs as (
     select
         question_id,
@@ -38,8 +38,22 @@ active as (
             and c.cancels_event_id = e.event_id
       )
 )
-select event_id, question_id, logical_event_id, source_uri, source_unit, scope,
-       cast(valid_time as date) as valid_time,
-       known_time, version, value, scenario
+select
+    event_id,
+    question_id,
+    hypothesis_id,
+    entity_id,
+    logical_event_id,
+    polarity,
+    polarity = 'refute' as is_refuting_evidence,
+    polarity in ('support', 'extend') as is_supporting_evidence,
+    source_uri,
+    source_unit,
+    scope,
+    cast(valid_time as date) as valid_time,
+    known_time,
+    version,
+    value,
+    scenario
 from active
 where event_type in ('observation', 'correction')

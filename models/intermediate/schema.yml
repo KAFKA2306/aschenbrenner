@@ -8,7 +8,19 @@ models:
         data_tests: [not_null]
       - name: logical_event_id
         data_tests: [not_null]
+      - name: polarity
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['support', 'extend', 'qualify', 'refute', 'background']
       - name: source_unit
+        data_tests: [not_null]
+  - name: int_constraint_supply_dynamics
+    columns:
+      - name: constraint_node_id
+        data_tests: [not_null]
+      - name: scenario_id
         data_tests: [not_null]
 
 unit_tests:
@@ -20,14 +32,51 @@ unit_tests:
           - {question_id: q-test, subject: SK hynix, alternative: NVIDIA, information_cutoff: '2026-11-30', subject_price: 1085000, alternative_price: 165.05, rule_version: v1}
       - input: ref('evidence_events')
         rows:
-          - {event_id: memory-price-2026-10, question_id: q-test, logical_event_id: memory-price-2026-10, event_type: observation, source_uri: 'https://example.com/memory', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-10-01', known_time: '2026-10-05T00:00:00Z', version: 1, corrects_event_id: null, cancels_event_id: null, value: 10, scenario: actual}
-          - {event_id: memory-price-2026-10-correction, question_id: q-test, logical_event_id: memory-price-2026-10, event_type: correction, source_uri: 'https://example.com/memory', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-10-01', known_time: '2026-11-01T00:00:00Z', version: 2, corrects_event_id: memory-price-2026-10, cancels_event_id: null, value: 8, scenario: actual}
-          - {event_id: memory-price-2026-11, question_id: q-test, logical_event_id: memory-price-2026-11, event_type: observation, source_uri: 'https://example.com/memory', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-11-01', known_time: '2026-11-05T00:00:00Z', version: 1, corrects_event_id: null, cancels_event_id: null, value: 9, scenario: actual}
-          - {event_id: memory-price-2026-11-cancel, question_id: q-test, logical_event_id: memory-price-2026-11, event_type: cancellation, source_uri: 'https://example.com/memory', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-11-01', known_time: '2026-11-15T00:00:00Z', version: 1, corrects_event_id: null, cancels_event_id: memory-price-2026-11, value: null, scenario: actual}
-          - {event_id: memory-price-2026-12-counterfactual, question_id: q-test, logical_event_id: memory-price-2026-12, event_type: observation, source_uri: 'https://example.com/scenario', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-12-01', known_time: '2026-11-20T00:00:00Z', version: 1, corrects_event_id: null, cancels_event_id: null, value: 6, scenario: counterfactual}
-          - {event_id: offset-before-cutoff, question_id: q-test, logical_event_id: offset-before-cutoff, event_type: observation, source_uri: 'https://example.com/cutoff', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-11-01', known_time: '2026-12-01T00:59:59.500+01:00', version: 1, corrects_event_id: null, cancels_event_id: null, value: 8, scenario: actual}
-          - {event_id: offset-after-cutoff, question_id: q-test, logical_event_id: offset-after-cutoff, event_type: observation, source_uri: 'https://example.com/cutoff', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-11-01', known_time: '2026-11-30T23:00:00-01:00', version: 1, corrects_event_id: null, cancels_event_id: null, value: 9, scenario: actual}
+          - {event_id: memory-price-2026-10, question_id: q-test, hypothesis_id: lead-time-bottleneck, entity_id: SK hynix, logical_event_id: memory-price-2026-10, event_type: observation, polarity: support, source_uri: 'https://example.com/memory', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-10-01', known_time: '2026-10-05T00:00:00Z', version: 1, corrects_event_id: null, cancels_event_id: null, value: 10, scenario: actual}
+          - {event_id: memory-price-2026-10-correction, question_id: q-test, hypothesis_id: lead-time-bottleneck, entity_id: SK hynix, logical_event_id: memory-price-2026-10, event_type: correction, polarity: refute, source_uri: 'https://example.com/memory', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-10-01', known_time: '2026-11-01T00:00:00Z', version: 2, corrects_event_id: memory-price-2026-10, cancels_event_id: null, value: 8, scenario: actual}
+          - {event_id: memory-price-2026-11, question_id: q-test, hypothesis_id: lead-time-bottleneck, entity_id: SK hynix, logical_event_id: memory-price-2026-11, event_type: observation, polarity: support, source_uri: 'https://example.com/memory', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-11-01', known_time: '2026-11-05T00:00:00Z', version: 1, corrects_event_id: null, cancels_event_id: null, value: 9, scenario: actual}
+          - {event_id: memory-price-2026-11-cancel, question_id: q-test, hypothesis_id: lead-time-bottleneck, entity_id: SK hynix, logical_event_id: memory-price-2026-11, event_type: cancellation, polarity: qualify, source_uri: 'https://example.com/memory', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-11-01', known_time: '2026-11-15T00:00:00Z', version: 1, corrects_event_id: null, cancels_event_id: memory-price-2026-11, value: null, scenario: actual}
+          - {event_id: memory-price-2026-12-counterfactual, question_id: q-test, hypothesis_id: lead-time-bottleneck, entity_id: SK hynix, logical_event_id: memory-price-2026-12, event_type: observation, polarity: support, source_uri: 'https://example.com/scenario', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-12-01', known_time: '2026-11-20T00:00:00Z', version: 1, corrects_event_id: null, cancels_event_id: null, value: 6, scenario: counterfactual}
+          - {event_id: offset-before-cutoff, question_id: q-test, hypothesis_id: lead-time-bottleneck, entity_id: SK hynix, logical_event_id: offset-before-cutoff, event_type: observation, polarity: background, source_uri: 'https://example.com/cutoff', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-11-01', known_time: '2026-12-01T00:59:59.500+01:00', version: 1, corrects_event_id: null, cancels_event_id: null, value: 8, scenario: actual}
+          - {event_id: offset-after-cutoff, question_id: q-test, hypothesis_id: lead-time-bottleneck, entity_id: SK hynix, logical_event_id: offset-after-cutoff, event_type: observation, polarity: support, source_uri: 'https://example.com/cutoff', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-11-01', known_time: '2026-11-30T23:00:00-01:00', version: 1, corrects_event_id: null, cancels_event_id: null, value: 9, scenario: actual}
     expect:
       rows:
-        - {event_id: memory-price-2026-10-correction, question_id: q-test, logical_event_id: memory-price-2026-10, version: 2, value: 8, scenario: actual}
-        - {event_id: offset-before-cutoff, question_id: q-test, logical_event_id: offset-before-cutoff, version: 1, value: 8, scenario: actual}
+        - {event_id: memory-price-2026-10-correction, question_id: q-test, logical_event_id: memory-price-2026-10, polarity: refute, is_refuting_evidence: true, is_supporting_evidence: false, version: 2, value: 8, scenario: actual}
+        - {event_id: offset-before-cutoff, question_id: q-test, logical_event_id: offset-before-cutoff, polarity: background, is_refuting_evidence: false, is_supporting_evidence: false, version: 1, value: 8, scenario: actual}
+
+  - name: supply_dynamics_derives_catchup_months_with_lead_time_and_price_response
+    model: int_constraint_supply_dynamics
+    given:
+      - input: ref('ai_scaling_regimes')
+        rows:
+          - {scenario_id: base, compute_oom_per_year: 1.0, inference_rl_share: 0.4, demand_growth_multiplier: 1.0, ai_design_erosion_multiplier: 1.0}
+          - {scenario_id: high, compute_oom_per_year: 1.5, inference_rl_share: 0.65, demand_growth_multiplier: 1.5, ai_design_erosion_multiplier: 1.5}
+      - input: ref('constraint_nodes')
+        rows:
+          - {constraint_node_id: hbm-capacity, hypothesis_id: lead-time-bottleneck, description: HBM}
+      - input: ref('constraint_node_economics')
+        rows:
+          - {constraint_node_id: hbm-capacity, unit: GB, demand_intensity_per_ai_unit: 10.0, baseline_ai_demand_units: 100.0, current_qualified_capacity: 800.0, planned_quarterly_addition: 80.0, expansion_lead_months: 6, price_response_elasticity: 0.25, as_of_date: '2026-11-23'}
+    expect:
+      rows:
+        - {constraint_node_id: hbm-capacity, scenario_id: base, projected_demand: 1000.0, initial_deficit: 200.0, effective_quarterly_addition: 100.0, months_to_close_after_lead: 6.0, derived_supply_months: 12}
+        - {constraint_node_id: hbm-capacity, scenario_id: high, projected_demand: 1500.0, initial_deficit: 700.0, effective_quarterly_addition: 100.0, months_to_close_after_lead: 21.0, derived_supply_months: 27}
+
+  - name: ev_fcff_and_ai_erosion_and_fixed_price_capture
+    model: int_market_implied_hurdle
+    given:
+      - input: ref('valuation_inputs')
+        rows:
+          - {entity_id: synth_ev, scenario_id: high, as_of_date: '2026-11-23', currency: USD, discount_bps: 0, valuation_basis: ev_fcff, enterprise_value: 200, baseline_ev_pv: 120, constraint_node_id: tx-node, supply_months: 24, erosion_months: 27, contract_months: 36, annual_excess_fcfe: 50, exit_cost_pv: 10}
+      - input: ref('ai_scaling_regimes')
+        rows:
+          - {scenario_id: high, compute_oom_per_year: 1.5, inference_rl_share: 0.65, demand_growth_multiplier: 1.4, ai_design_erosion_multiplier: 1.5}
+      - input: ref('entity_constraints')
+        rows:
+          - {entity_id: synth_ev, constraint_node_id: tx-node, role: beneficiary, pricing_mechanism: fixed_price, capture_share: 1.0, contract_cap_months: 24}
+      - input: ref('int_constraint_supply_dynamics')
+        rows:
+          - {constraint_node_id: tx-node, scenario_id: high, as_of_date: '2026-11-23', derived_supply_months: 20}
+    expect:
+      rows:
+        - {entity_id: synth_ev, required_excess_pv: 80.0, capture_factor: 0.0, effective_supply_months: 20, effective_erosion_months: 18, effective_contract_months: 24, effective_months: 18}

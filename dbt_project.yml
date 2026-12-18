@@ -7,8 +7,69 @@ seed-paths: ['seeds']
 test-paths: ['tests']
 seeds:
   aschenbrenner:
+    ai_scaling_regimes:
+      +column_types:
+        compute_oom_per_year: double
+        inference_rl_share: double
+        demand_growth_multiplier: double
+        ai_design_erosion_multiplier: double
+    constraint_node_economics:
+      +column_types:
+        demand_intensity_per_ai_unit: double
+        baseline_ai_demand_units: double
+        current_qualified_capacity: double
+        planned_quarterly_addition: double
+        expansion_lead_months: integer
+        price_response_elasticity: double
+    entity_constraints:
+      +column_types:
+        capture_share: double
+        contract_cap_months: integer
+    valuation_inputs:
+      +column_types:
+        valuation_basis: varchar
+        equity_value: double
+        baseline_equity_pv: double
+        enterprise_value: double
+        baseline_ev_pv: double
+        constraint_node_id: varchar
+        supply_months: integer
+        erosion_months: integer
+        contract_months: integer
+        annual_excess_fcfe: double
+        exit_cost_pv: double
+    entity_cashflow_schedule:
+      +column_types:
+        entity_id: varchar
+        scenario_id: varchar
+        as_of_date: date
+        period_index: integer
+        period_months_start: integer
+        period_months_end: integer
+        operating_excess_cf: double
+        growth_capex: double
+        net_wc_and_deferred_rev_cf: double
+        exit_and_maintenance_cost: double
+        evidence_kind: varchar
+        source_uri: varchar
     evidence_events:
       +column_types:
+        question_id: varchar
+        hypothesis_id: varchar
+        entity_id: varchar
+        polarity: varchar
         known_time: varchar
         corrects_event_id: varchar
         cancels_event_id: varchar
+    defeaters:
+      +column_types:
+        linked_event_id: varchar
+    review_lifecycles:
+      +column_types:
+        material_impact: boolean
+        uncertainty_open: boolean
+        new_evidence_expected: boolean
+        sustainable_cadence: boolean
+        started_at: date
+        closed_at: date
+        close_reason: varchar

@@ -1,0 +1,4 @@
+scenario_id,compute_oom_per_year,inference_rl_share,demand_growth_multiplier,ai_design_erosion_multiplier,description,evidence_kind,source_uri
+low,0.5,0.20,0.80,0.75,Slower AI compute scaling and moderate design portability,estimate,https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf
+base,1.0,0.40,1.00,1.00,Baseline OOM scaling with rising RL/inference intensity and chip portability,estimate,https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf
+high,1.5,0.65,1.40,1.35,Rapid scaling and test-time compute surge paired with faster AI-driven design substitution,estimate,https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf

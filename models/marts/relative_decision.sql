@@ -1,6 +1,33 @@
 with regimes as (
-    select unnest(['low', 'base', 'high']) as scenario_id
-), comparisons as (
+    select scenario_id from {{ ref('ai_scaling_regimes') }}
+),
+defeater_flags as (
+    select
+        question_id,
+        bool_or(defeater_status = 'triggered_refuted') as defeater_refuted
+    from {{ ref('defeaters') }}
+    group by question_id
+),
+event_flags as (
+    select
+        question_id,
+        bool_or(is_refuting_evidence) as event_refuted
+    from {{ ref('int_evidence_events_as_of') }}
+    group by question_id
+),
+reviews as (
+    select
+        question_id,
+        review_status,
+        close_reason,
+        (review_status = 'active'
+            and material_impact
+            and uncertainty_open
+            and new_evidence_expected
+            and sustainable_cadence) as review_is_active
+    from {{ ref('review_lifecycles') }}
+),
+comparisons as (
     select
         c.question_id,
         c.subject,
@@ -10,12 +37,26 @@ with regimes as (
         c.readiness as price_readiness,
         t.currency,
         t.discount_bps,
+        t.valuation_basis,
+        t.effective_months as target_effective_months,
+        t.implied_moat_months as target_implied_moat_months,
+        t.moat_surplus_months as target_moat_surplus_months,
         t.gap_per_invested_unit as target_gap,
         a.gap_per_invested_unit as alternative_gap,
         t.readiness as target_readiness,
-        a.readiness as alternative_readiness
+        a.readiness as alternative_readiness,
+        coalesce(df.defeater_refuted, false) or coalesce(ef.event_refuted, false) as is_refuted,
+        coalesce(rv.review_status, 'active') as review_status,
+        rv.close_reason,
+        coalesce(rv.review_is_active, true) as review_is_active
     from {{ ref('comparison_readiness') }} c
     cross join regimes r
+    left join defeater_flags df
+        on c.question_id = df.question_id
+    left join event_flags ef
+        on c.question_id = ef.question_id
+    left join reviews rv
+        on c.question_id = rv.question_id
     left join {{ ref('valuation_gap') }} t
         on c.subject = t.entity_id and c.information_cutoff = t.as_of_date
         and r.scenario_id = t.scenario_id
@@ -26,8 +67,12 @@ with regimes as (
         and t.currency = a.currency
         and t.discount_bps = a.discount_bps
 )
-select * exclude (price_readiness), 0.0 as cash_gap,
+select
+    * exclude (price_readiness),
+    0.0 as cash_gap,
     case
+        when is_refuted then 'refuted'
+        when not review_is_active then 'hold'
         when price_readiness = 'requires_valuation'
             and target_readiness = 'requires_comparison'
             and alternative_readiness = 'requires_comparison'

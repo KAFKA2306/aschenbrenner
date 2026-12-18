@@ -6,9 +6,11 @@ unit_tests:
       - input: ref('int_market_implied_hurdle')
         rows:
           - {entity_id: synthetic, scenario_id: test, as_of_date: '2026-11-23', currency: USD, discount_bps: 0, equity_value: 100, baseline_equity_pv: 40, supply_months: 12, erosion_months: 6, contract_months: 24, annual_excess_fcfe: 120, exit_cost_pv: 10, required_excess_pv: 60, effective_months: 6}
+      - input: ref('entity_cashflow_schedule')
+        rows: []
     expect:
       rows:
-        - {entity_id: synthetic, required_annual_excess_fcfe: 140, modeled_excess_pv: 50, valuation_gap: -10, readiness: requires_comparison}
+        - {entity_id: synthetic, required_annual_excess_fcfe: 140, modeled_excess_pv: 50, valuation_gap: -10, implied_moat_months: 7.0, moat_surplus_months: -1.0, readiness: requires_comparison}
 
   - name: nonfinite_valuations_do_not_enter_comparison
     model: valuation_gap
@@ -18,13 +20,17 @@ unit_tests:
         rows: |
           select entity_id, 'test' as scenario_id, date '2026-11-23' as as_of_date,
             'USD' as currency, 0 as discount_bps, 6 as effective_months,
-            equity_value, 60.0::double as required_excess_pv,
+            equity_value, equity_value as capital_base, 'equity_fcfe' as resolved_valuation_basis,
+            cast(null as varchar) as constraint_node_id, 1.0::double as capture_factor,
+            60.0::double as required_excess_pv,
             annual_excess_fcfe, 10.0::double as exit_cost_pv
           from (values
             ('valid', 100.0::double, 120.0::double),
             ('nan_cash', 100.0, 'NaN'::double),
             ('infinite_equity', 'Infinity'::double, 120.0)
           ) as fixture(entity_id, equity_value, annual_excess_fcfe)
+      - input: ref('entity_cashflow_schedule')
+        rows: []
     expect:
       rows:
         - {entity_id: valid, gap_per_invested_unit: -0.1, readiness: requires_comparison}
@@ -38,6 +44,8 @@ unit_tests:
         rows:
           - {entity_id: no_window, scenario_id: test, discount_bps: 0, annual_excess_fcfe: 120, exit_cost_pv: 10, required_excess_pv: 60, effective_months: 0}
           - {entity_id: no_exit_cost, scenario_id: test, discount_bps: 0, annual_excess_fcfe: 120, exit_cost_pv: null, required_excess_pv: 60, effective_months: 6}
+      - input: ref('entity_cashflow_schedule')
+        rows: []
     expect:
       rows:
         - {entity_id: no_window, required_annual_excess_fcfe: null, modeled_excess_pv: -10}
@@ -51,6 +59,12 @@ unit_tests:
           - {"entity_id":"synthetic_late","scenario_id":"base","as_of_date":"2026-11-23","currency":"USD","discount_bps":0,"equity_value":100,"baseline_equity_pv":40,"supply_months":18,"erosion_months":24,"contract_months":24,"annual_excess_fcfe":120,"exit_cost_pv":10}
           - {"entity_id":"synthetic_early","scenario_id":"base","as_of_date":"2026-11-23","currency":"USD","discount_bps":0,"equity_value":100,"baseline_equity_pv":40,"supply_months":6,"erosion_months":24,"contract_months":24,"annual_excess_fcfe":120,"exit_cost_pv":10}
           - {"entity_id":"synthetic_unknown","scenario_id":"base","as_of_date":"2026-11-23","currency":"USD","discount_bps":0,"equity_value":100,"baseline_equity_pv":40,"supply_months":null,"erosion_months":24,"contract_months":24,"annual_excess_fcfe":120,"exit_cost_pv":10}
+      - input: ref('ai_scaling_regimes')
+        rows: []
+      - input: ref('entity_constraints')
+        rows: []
+      - input: ref('int_constraint_supply_dynamics')
+        rows: []
     expect:
       rows:
         - {"entity_id":"synthetic_late","required_excess_pv":60,"effective_months":18}
@@ -64,10 +78,26 @@ unit_tests:
         rows:
           - {"entity_id":"synthetic_late","scenario_id":"base","as_of_date":"2026-11-23","currency":"USD","discount_bps":0,"equity_value":100,"baseline_equity_pv":40,"supply_months":18,"erosion_months":24,"contract_months":24,"annual_excess_fcfe":120,"exit_cost_pv":10,"required_excess_pv":60,"effective_months":18}
           - {"entity_id":"synthetic_early","scenario_id":"base","as_of_date":"2026-11-23","currency":"USD","discount_bps":0,"equity_value":100,"baseline_equity_pv":40,"supply_months":6,"erosion_months":24,"contract_months":24,"annual_excess_fcfe":120,"exit_cost_pv":10,"required_excess_pv":60,"effective_months":6}
+      - input: ref('entity_cashflow_schedule')
+        rows: []
     expect:
       rows:
         - {"entity_id":"synthetic_late","modeled_excess_pv":170,"valuation_gap":110,"gap_per_invested_unit":1.1}
         - {"entity_id":"synthetic_early","modeled_excess_pv":50,"valuation_gap":-10,"gap_per_invested_unit":-0.1}
+
+  - name: period_schedule_excludes_post_moat_profits_but_keeps_exit_costs_and_ev_basis
+    model: valuation_gap
+    given:
+      - input: ref('int_market_implied_hurdle')
+        rows:
+          - {entity_id: sched_ev, scenario_id: base, as_of_date: '2026-11-23', currency: USD, discount_bps: 0, resolved_valuation_basis: ev_fcff, capital_base: 200, constraint_node_id: hbm-capacity, capture_factor: 0.5, required_excess_pv: 40, effective_months: 12}
+      - input: ref('entity_cashflow_schedule')
+        rows:
+          - {entity_id: sched_ev, scenario_id: base, as_of_date: '2026-11-23', period_index: 1, period_months_start: 0, period_months_end: 12, operating_excess_cf: 160, growth_capex: 20, net_wc_and_deferred_rev_cf: -10, exit_and_maintenance_cost: 0}
+          - {entity_id: sched_ev, scenario_id: base, as_of_date: '2026-11-23', period_index: 2, period_months_start: 12, period_months_end: 24, operating_excess_cf: 200, growth_capex: 0, net_wc_and_deferred_rev_cf: 0, exit_and_maintenance_cost: 10}
+    expect:
+      rows:
+        - {entity_id: sched_ev, valuation_basis: ev_fcff, modeled_excess_pv: 40.0, valuation_gap: 0.0, implied_moat_months: 12.0, moat_surplus_months: 0.0, readiness: requires_comparison}
 
   - name: failed_target_never_auto_reverses_and_currencies_must_match
     model: relative_decision
@@ -84,6 +114,17 @@ unit_tests:
           - {"entity_id":"synthetic_alt","scenario_id":"low","as_of_date":"2026-11-23","currency":"USD","discount_bps":0,"gap_per_invested_unit":0.4,"readiness":"requires_comparison"}
           - {"entity_id":"synthetic_target","scenario_id":"high","as_of_date":"2026-11-23","currency":"USD","discount_bps":0,"gap_per_invested_unit":1.1,"readiness":"requires_comparison"}
           - {"entity_id":"synthetic_alt","scenario_id":"high","as_of_date":"2026-11-23","currency":"EUR","discount_bps":0,"gap_per_invested_unit":0.4,"readiness":"requires_comparison"}
+      - input: ref('ai_scaling_regimes')
+        rows:
+          - {scenario_id: low}
+          - {scenario_id: base}
+          - {scenario_id: high}
+      - input: ref('defeaters')
+        rows: []
+      - input: ref('int_evidence_events_as_of')
+        rows: []
+      - input: ref('review_lifecycles')
+        rows: []
     expect:
       rows:
         - {"question_id":"synthetic_q","scenario_id":"base","target_gap":1.1,"alternative_gap":0.4,"verdict":"candidate_requires_evidence"}
@@ -92,6 +133,39 @@ unit_tests:
         - {"question_id":"synthetic_missing_price","scenario_id":"base","target_gap":1.1,"alternative_gap":0.4,"verdict":"hold"}
         - {"question_id":"synthetic_missing_price","scenario_id":"low","target_gap":-0.1,"alternative_gap":0.4,"verdict":"hold"}
         - {"question_id":"synthetic_missing_price","scenario_id":"high","target_gap":1.1,"alternative_gap":null,"verdict":"hold"}
+
+  - name: refutation_and_closed_review_override_candidate_without_reversal
+    model: relative_decision
+    given:
+      - input: ref('comparison_readiness')
+        rows:
+          - {question_id: q_refuted, subject: t_good, alternative: a_ok, information_cutoff: '2026-11-23', readiness: requires_valuation}
+          - {question_id: q_closed, subject: t_good, alternative: a_ok, information_cutoff: '2026-11-23', readiness: requires_valuation}
+      - input: ref('valuation_gap')
+        rows:
+          - {entity_id: t_good, scenario_id: base, as_of_date: '2026-11-23', currency: USD, discount_bps: 0, gap_per_invested_unit: 0.9, readiness: requires_comparison}
+          - {entity_id: a_ok, scenario_id: base, as_of_date: '2026-11-23', currency: USD, discount_bps: 0, gap_per_invested_unit: 0.2, readiness: requires_comparison}
+      - input: ref('ai_scaling_regimes')
+        rows:
+          - {scenario_id: low}
+          - {scenario_id: base}
+          - {scenario_id: high}
+      - input: ref('defeaters')
+        rows:
+          - {defeater_id: d1, question_id: q_refuted, defeater_status: triggered_refuted}
+      - input: ref('int_evidence_events_as_of')
+        rows: []
+      - input: ref('review_lifecycles')
+        rows:
+          - {question_id: q_closed, material_impact: true, uncertainty_open: false, new_evidence_expected: false, sustainable_cadence: true, review_status: closed, close_reason: Thesis settled}
+    expect:
+      rows:
+        - {question_id: q_refuted, scenario_id: low, review_status: active, verdict: refuted}
+        - {question_id: q_refuted, scenario_id: base, review_status: active, verdict: refuted}
+        - {question_id: q_refuted, scenario_id: high, review_status: active, verdict: refuted}
+        - {question_id: q_closed, scenario_id: low, review_status: closed, verdict: hold}
+        - {question_id: q_closed, scenario_id: base, review_status: closed, verdict: hold}
+        - {question_id: q_closed, scenario_id: high, review_status: closed, verdict: hold}
 
   - name: robustness_varies_only_the_scenario
     model: regime_robustness
