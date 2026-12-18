@@ -1,4 +1,6 @@
-select question_id, scenario_id
-from {{ ref('relative_decision') }}
-group by question_id, scenario_id
-having count(*) <> 1
+-- A comparison must return one row for each of the three regimes, even on hold.
+select c.question_id
+from {{ ref('comparison_readiness') }} c
+left join {{ ref('relative_decision') }} d using (question_id)
+group by c.question_id
+having count(d.question_id) <> 3 or count(distinct d.scenario_id) <> 3
