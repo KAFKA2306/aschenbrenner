@@ -10,7 +10,8 @@ with actual_events as (
 eligible as (
     select *
     from actual_events
-    where known_time <= timestamptz '2026-11-30T23:59:59Z'
+    -- Use the exclusive start of the next UTC day, including fractional seconds.
+    where known_time < timestamptz '2026-12-01T00:00:00Z'
 ),
 latest_version as (
     select *, row_number() over (
