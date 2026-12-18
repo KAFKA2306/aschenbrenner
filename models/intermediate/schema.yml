@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: int_evidence_events_as_of
+    columns:
+      - name: event_id
+        data_tests: [not_null, unique]
+      - name: question_id
+        data_tests: [not_null]
+      - name: logical_event_id
+        data_tests: [not_null]
+      - name: source_unit
+        data_tests: [not_null]
+
+unit_tests:
+  - name: event_history_respects_dynamic_cutoff_corrections_cancellations_and_utc_offsets
+    model: int_evidence_events_as_of
+    given:
+      - input: ref('comparison_inputs')
+        rows:
+          - {question_id: q-test, subject: SK hynix, alternative: NVIDIA, information_cutoff: '2026-11-30', subject_price: 1085000, alternative_price: 165.05, rule_version: v1}
+      - input: ref('evidence_events')
+        rows:
+          - {event_id: memory-price-2026-10, question_id: q-test, logical_event_id: memory-price-2026-10, event_type: observation, source_uri: 'https://example.com/memory', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-10-01', known_time: '2026-10-05T00:00:00Z', version: 1, corrects_event_id: null, cancels_event_id: null, value: 10, scenario: actual}
+          - {event_id: memory-price-2026-10-correction, question_id: q-test, logical_event_id: memory-price-2026-10, event_type: correction, source_uri: 'https://example.com/memory', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-10-01', known_time: '2026-11-01T00:00:00Z', version: 2, corrects_event_id: memory-price-2026-10, cancels_event_id: null, value: 8, scenario: actual}
+          - {event_id: memory-price-2026-11, question_id: q-test, logical_event_id: memory-price-2026-11, event_type: observation, source_uri: 'https://example.com/memory', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-11-01', known_time: '2026-11-05T00:00:00Z', version: 1, corrects_event_id: null, cancels_event_id: null, value: 9, scenario: actual}
+          - {event_id: memory-price-2026-11-cancel, question_id: q-test, logical_event_id: memory-price-2026-11, event_type: cancellation, source_uri: 'https://example.com/memory', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-11-01', known_time: '2026-11-15T00:00:00Z', version: 1, corrects_event_id: null, cancels_event_id: memory-price-2026-11, value: null, scenario: actual}
+          - {event_id: memory-price-2026-12-counterfactual, question_id: q-test, logical_event_id: memory-price-2026-12, event_type: observation, source_uri: 'https://example.com/scenario', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-12-01', known_time: '2026-11-20T00:00:00Z', version: 1, corrects_event_id: null, cancels_event_id: null, value: 6, scenario: counterfactual}
+          - {event_id: offset-before-cutoff, question_id: q-test, logical_event_id: offset-before-cutoff, event_type: observation, source_uri: 'https://example.com/cutoff', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-11-01', known_time: '2026-12-01T00:59:59.500+01:00', version: 1, corrects_event_id: null, cancels_event_id: null, value: 8, scenario: actual}
+          - {event_id: offset-after-cutoff, question_id: q-test, logical_event_id: offset-after-cutoff, event_type: observation, source_uri: 'https://example.com/cutoff', source_unit: USD/GB, scope: DRAM contract price, valid_time: '2026-11-01', known_time: '2026-11-30T23:00:00-01:00', version: 1, corrects_event_id: null, cancels_event_id: null, value: 9, scenario: actual}
+    expect:
+      rows:
+        - {event_id: memory-price-2026-10-correction, question_id: q-test, logical_event_id: memory-price-2026-10, version: 2, value: 8, scenario: actual}
+        - {event_id: offset-before-cutoff, question_id: q-test, logical_event_id: offset-before-cutoff, version: 1, value: 8, scenario: actual}

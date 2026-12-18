@@ -1,3 +1,3 @@
-hypothesis_id,mechanism,required_observation,falsifier,evidence_kind,status
-capture-scarcity,Scarcity raises retained cash flow,Comparable contract price and investment-adjusted cash flow,Supply expansion or contract caps eliminate retained gains,inference,draft
-capture-productivity,Productivity raises retained cash flow,Comparable deployment labor and site cash flow,Cost savings accrue to customers or are offset by maintenance,inference,draft
+hypothesis_id,mechanism,summary_rule,when_to_apply,feedback_and_failure,required_observation,falsifier,evidence_kind,status
+deployment-learning-curve,追加拠点での導入学習と回収,同じ顧客と似た条件の追加拠点で作業が標準化されれば導入工数が減り回収が早まる可能性がある。工数の節減が値引きとして顧客に渡るか提供側の採算に残るかは契約で決まる。,初回・追加の対象範囲と運用条件を揃え検収までの工数・稼働後の保守費・入出金を分ける。入金が先にあっても稼働後の採算を確認できたことにはならない。,追加拠点の複雑さで学習効果が相殺される、単価がそれ以上に下がる、または維持費が増える。工数・拠点採算が開示されなければ案件数を代入せず保留する。,同一条件の拠点別導入工数・稼働後保守費・前受けを除く実入出金,導入工数の節減が顧客値引きに吸収されるか保守費増で相殺される,inference,draft
+lead-time-bottleneck,増産の遅れと価格決定力,同じ仕様の供給をすぐに増やせないとき超過需要は単価を押し上げる可能性がある。増産は発注日ではなく受注・工事・立上げ・顧客認定を終えて使える供給になった時点で効く。,製品と地域を揃えた上で納期・認定済み能力・実現単価・契約の価格改定条件を分けて確認する。需要→価格→設備投資→将来供給→価格を月順に追う。,値上がりは増産・節約・代替を誘う。代替・在庫放出・増産認定が先に来るか契約上限や調達費上昇で超過現金が残らない場合に崩れる。期限の欠測は無期限としない。,同製品区分の契約単価・認定済み能力・増産投資後の超過キャッシュフロー,増産認定や代替が先行するか契約上限で値上げ益が顧客に流れる,inference,draft

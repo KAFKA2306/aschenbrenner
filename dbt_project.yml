@@ -10,3 +10,5 @@ seeds:
     evidence_events:
       +column_types:
         known_time: varchar
+        corrects_event_id: varchar
+        cancels_event_id: varchar

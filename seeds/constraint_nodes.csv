@@ -1,4 +1,4 @@
 constraint_node_id,hypothesis_id,description
-hbm-capacity,capture-scarcity,HBM qualified production capacity
-transformer-capacity,capture-scarcity,High voltage transformer production capacity
-warehouse-deployment,capture-productivity,Onsite warehouse deployment labor
+hbm-capacity,lead-time-bottleneck,HBM認定済み生産能力（HBM qualified production capacity）
+transformer-capacity,lead-time-bottleneck,高圧変圧器生産能力（High voltage transformer production capacity）
+warehouse-deployment,deployment-learning-curve,現地倉庫ロボット導入工数（Onsite warehouse deployment labor）

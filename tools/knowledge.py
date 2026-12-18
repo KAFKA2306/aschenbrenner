@@ -16,7 +16,7 @@ import duckdb
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SCOPES = ("mechanisms", "constraints", "entities", "decisions", "research", "generated")
+SCOPES = ("procedures", "research", "generated")
 PREFIX = "x-aschenbrenner-"
 INDEX_RULES_VERSION = "utc1:"
 

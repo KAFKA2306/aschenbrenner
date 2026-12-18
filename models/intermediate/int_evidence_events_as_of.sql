@@ -1,21 +1,27 @@
 {{ config(materialized='table') }}
 
--- Event-sourced facts: known_time controls historical availability; valid_time
--- controls the period the fact describes. Scenario rows stay separate from actuals.
-with actual_events as (
+-- Event-sourced facts: known_time controls historical availability relative to
+-- each question's information_cutoff; valid_time controls the period described.
+with question_cutoffs as (
+    select
+        question_id,
+        ((cast(information_cutoff as date) + interval '1 day')::timestamp at time zone 'UTC') as cutoff_exclusive_utc
+    from {{ ref('comparison_inputs') }}
+),
+actual_events as (
     select * replace (cast(known_time as timestamptz) as known_time)
     from {{ ref('evidence_events') }}
     where scenario = 'actual'
 ),
 eligible as (
-    select *
-    from actual_events
-    -- Use the exclusive start of the next UTC day, including fractional seconds.
-    where known_time < timestamptz '2026-12-01T00:00:00Z'
+    select e.*, c.cutoff_exclusive_utc
+    from actual_events e
+    join question_cutoffs c using (question_id)
+    where e.known_time < c.cutoff_exclusive_utc
 ),
 latest_version as (
     select *, row_number() over (
-        partition by logical_event_id
+        partition by question_id, logical_event_id
         order by version desc, known_time desc, event_id
     ) as version_rank
     from eligible
@@ -27,11 +33,12 @@ active as (
       and event_type <> 'cancellation'
       and not exists (
           select 1 from eligible c
-          where c.event_type = 'cancellation'
+          where c.question_id = e.question_id
+            and c.event_type = 'cancellation'
             and c.cancels_event_id = e.event_id
       )
 )
-select event_id, logical_event_id, source_uri, source_unit, scope,
+select event_id, question_id, logical_event_id, source_uri, source_unit, scope,
        cast(valid_time as date) as valid_time,
        known_time, version, value, scenario
 from active

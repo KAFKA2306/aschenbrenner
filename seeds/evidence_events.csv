@@ -1,8 +1,5 @@
-event_id,logical_event_id,event_type,source_uri,source_unit,scope,valid_time,known_time,version,corrects_event_id,cancels_event_id,value,scenario
-memory-price-2026-10,memory-price-2026-10,observation,fixture://memory-price,USD/GB,DRAM contract price,2026-10-01,2026-10-05T00:00:00Z,1,,,10,actual
-memory-price-2026-10-correction,memory-price-2026-10,correction,fixture://memory-price,USD/GB,DRAM contract price,2026-10-01,2026-11-01T00:00:00Z,2,memory-price-2026-10,,8,actual
-memory-price-2026-11-cancel,memory-price-2026-11,cancellation,fixture://memory-price,USD/GB,DRAM contract price,2026-11-01,2026-11-15T00:00:00Z,1,,memory-price-2026-11,,actual
-memory-price-2026-11,memory-price-2026-11,observation,fixture://memory-price,USD/GB,DRAM contract price,2026-11-01,2026-11-05T00:00:00Z,1,,,9,actual
-memory-price-2026-12-counterfactual,memory-price-2026-12,observation,fixture://scenario,USD/GB,DRAM contract price,2026-12-01,2026-11-20T00:00:00Z,1,,,6,counterfactual
-offset-before-cutoff,offset-before-cutoff,observation,fixture://cutoff,USD/GB,DRAM contract price,2026-11-01,2026-12-01T00:59:59.500+01:00,1,,,8,actual
-offset-after-cutoff,offset-after-cutoff,observation,fixture://cutoff,USD/GB,DRAM contract price,2026-11-01,2026-11-30T23:00:00-01:00,1,,,9,actual
+event_id,question_id,logical_event_id,event_type,source_uri,source_unit,scope,valid_time,known_time,version,corrects_event_id,cancels_event_id,value,scenario
+nvda-q3fy27-rev,cash-before-obsolescence,nvda-q3fy27-rev,observation,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027,USD_billions,NVIDIA Q3 FY27 consolidated revenue,2026-10-25,2026-11-17T21:20:00Z,1,,,115.8,actual
+nvda-q3fy27-fcf-proxy,cash-before-obsolescence,nvda-q3fy27-fcf-proxy,observation,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027,USD_billions,NVIDIA Q3 FY27 consolidated operating CF minus capex,2026-10-25,2026-11-17T21:20:00Z,1,,,43.831,actual
+skh-q3-2026-op-profit,cash-before-obsolescence,skh-q3-2026-op-profit,observation,https://news.skhynix.com/en/q3-2026-business-results/,KRW_trillions,SK hynix Q3 2026 consolidated operating profit,2026-09-30,2026-10-28T00:00:00Z,1,,,83.3338,actual
+sym-fy26-ocf,cash-before-obsolescence,sym-fy26-ocf,observation,https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm,USD_millions,Symbotic FY26 consolidated operating cash flow,2026-09-26,2026-11-23T00:00:00Z,1,,,680.2,actual

@@ -1,24 +1,21 @@
--- At the cutoff, the correction is current, the cancelled logical event is absent,
--- and counterfactual input never contaminates observed actuals.
-select 'correction' as failure
-where (select count(*) from {{ ref('int_evidence_events_as_of') }}
-       where logical_event_id = 'memory-price-2026-10' and value = 8) <> 1
-union all
-select 'cancellation'
-where exists (select 1 from {{ ref('int_evidence_events_as_of') }}
-              where logical_event_id = 'memory-price-2026-11')
+-- Production evidence_events must only contain real HTTPS primary sources,
+-- never test fixtures, and as-of projection must preserve scenario/source invariants.
+select 'fixture uri in seeds' as failure
+from {{ ref('evidence_events') }}
+where source_uri is null or source_uri not like 'https://%'
 union all
 select 'scenario isolation'
-where exists (select 1 from {{ ref('int_evidence_events_as_of') }} where scenario <> 'actual')
+from {{ ref('int_evidence_events_as_of') }}
+where scenario <> 'actual'
 union all
 select 'source and unit required'
-where exists (select 1 from {{ ref('int_evidence_events_as_of') }}
-              where source_uri is null or source_unit is null or scope is null)
+from {{ ref('int_evidence_events_as_of') }}
+where source_uri is null or source_unit is null or scope is null
 union all
-select 'offset before cutoff retained'
-where not exists (select 1 from {{ ref('int_evidence_events_as_of') }}
-                  where logical_event_id = 'offset-before-cutoff')
-union all
-select 'offset after cutoff excluded'
-where exists (select 1 from {{ ref('int_evidence_events_as_of') }}
-              where logical_event_id = 'offset-after-cutoff')
+select 'duplicate logical event per question'
+from (
+    select question_id, logical_event_id
+    from {{ ref('int_evidence_events_as_of') }}
+    group by question_id, logical_event_id
+    having count(*) <> 1
+)

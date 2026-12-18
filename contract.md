@@ -12,4 +12,12 @@
 | 比較 | 共通シナリオ・割引率 | 投資額当たり余裕 | 欠損・非正の余裕 |
 | 反証 | 独立証拠・分離fixture | 破綻する枝 | 自動反転 |
 
+## 証拠グラフと継続追跡の契約
+
+| 要素 | 記録単位 | 不変条件 |
+| --- | --- | --- |
+| 事実イベント | 論理イベントID・操作（observation/correction/cancellation）・`valid_time`・`known_time`・版・`scenario`・極性（`support/extend/qualify/refute/background`） | 背景情報を支持証拠とみなさず、取消は対象イベントを明示して二重計上しない |
+| 成立条件・反証要因 | 仮説ID・適用ID・問いID・成立条件（side-claim）・反証条件（defeater）・状態（`open/triggered_refuted/resolved_cleared`）・残余疑念 | 反証確定時は `refuted` へ遷移し、対立候補を自動反転しない |
+| 継続追跡（reviews） | 問いID・4条件（影響・未確定・新証拠見込・更新可否）・状態（`active/closed`）・開始日・終了日・終了理由 | 4条件を欠く問いは閉じ、履歴と事実は消さずに残す |
+
 定量の正本はdbt。証拠は公表時点と対象期間を持つ。未実装の軸は判定不能とし、計算済みと表示しない。

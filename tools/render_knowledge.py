@@ -45,7 +45,8 @@ def note(key, kind, title, status, body, **metadata):
 
 def render(root):
     hypotheses = rows(root, "causal_hypotheses.csv",
-                      "hypothesis_id mechanism required_observation falsifier evidence_kind status")
+                      "hypothesis_id mechanism summary_rule when_to_apply feedback_and_failure "
+                      "required_observation falsifier evidence_kind status")
     nodes = rows(root, "constraint_nodes.csv", "constraint_node_id hypothesis_id description")
     gap_fields = ("confirmed_and_missing", "next_document", "flip_condition")
     cases = rows(root, "hypothesis_applications.csv",
@@ -63,6 +64,9 @@ def render(root):
         title = row["mechanism"]
         output[f"{key}.md"] = note(
             key, "Mechanism", title, status,
+            f'{escape(row["summary_rule"])}\n\n'
+            f'**使うとき**: {escape(row["when_to_apply"])}\n\n'
+            f'**崩れるとき**: {escape(row["feedback_and_failure"])}\n\n'
             f'## 必要な観測\n\n{escape(row["required_observation"])}\n\n'
             f'## 反証条件\n\n{escape(row["falsifier"])}\n\n'
             "[構造化入力](../seeds/causal_hypotheses.csv)",

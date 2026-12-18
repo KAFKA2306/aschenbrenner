@@ -15,7 +15,7 @@ indeterminate_reason: {"confirmed_and_missing": "10-Kで導入中システム数
 
 証拠の採用期限: 2026-11-23（公表日そのものではありません）
 
-[因果仮説と反証条件](capture-productivity.md) · [確認候補の資料](<https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm>)
+[因果仮説と反証条件](deployment-learning-curve.md) · [確認候補の資料](<https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm>)
 
 ## 判定を動かす証拠
 

@@ -12,12 +12,12 @@
 ```sh
 mise run ctx -- map
 mise run ctx -- find '増産' --limit 3 --budget 1500
-mise run ctx -- open mechanisms/lead-time-bottleneck.md
-mise run ctx -- related mechanisms/lead-time-bottleneck.md --hops 2
+mise run ctx -- open generated/lead-time-bottleneck.md
+mise run ctx -- related generated/lead-time-bottleneck.md --hops 2
 mise run ctx -- evidence source-3 --doc research/cash-before-obsolescence.md
 ```
 
-まず本文なしで候補を絞り、`open <path>#<slug>` で見出し1つだけ読みます。出力上限はUTF-8バイト数。留保や出典を切り落とす代わりに、収まらない項目は丸ごと省きます。過去検索には `--ref` と `--as-of` を併用し、判断日より前のコミットと日時が確認できる出典に絞ります。索引はGitから再生成できるDuckDBファイル。定常時にノートを読み直さず、検索や索引でモデルを使いません。旧タスク `index`・`find`・`get`・`related` は、上記の `ctx` のサブコマンド（`map`・`find`・`open`・`related`）に統合しました。本文の語句は索引せず、ID・別名・見出しの手前で使うタイトルや要約から探します。定量結果を自動で添える `pack` は未実装です。
+まず本文なしで候補を絞り、`open <path>#<slug>` で見出し1つだけ読みます。出力上限はUTF-8バイト数。留保や出典を切り落とす代わりに、収まらない項目は丸ごと省きます。過去検索には `--ref` と `--as-of` を併用し、判断日より前のコミットと日時が確認できる出典に絞ります。索引はGitから再生成できるDuckDBファイル。定常時にノートを読み直さず、検索や索引でモデルを使いません。本文の語句は索引せず、ID・別名・見出しの手前で使うタイトルや要約から探します。
 
 ## 構造化知識の再生成
 
