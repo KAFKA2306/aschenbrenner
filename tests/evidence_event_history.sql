@@ -14,3 +14,11 @@ union all
 select 'source and unit required'
 where exists (select 1 from {{ ref('int_evidence_events_as_of') }}
               where source_uri is null or source_unit is null or scope is null)
+union all
+select 'offset before cutoff retained'
+where not exists (select 1 from {{ ref('int_evidence_events_as_of') }}
+                  where logical_event_id = 'offset-before-cutoff')
+union all
+select 'offset after cutoff excluded'
+where exists (select 1 from {{ ref('int_evidence_events_as_of') }}
+              where logical_event_id = 'offset-after-cutoff')

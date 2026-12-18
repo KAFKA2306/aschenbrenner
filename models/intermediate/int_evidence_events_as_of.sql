@@ -2,16 +2,20 @@
 
 -- Event-sourced facts: known_time controls historical availability; valid_time
 -- controls the period the fact describes. Scenario rows stay separate from actuals.
-with eligible as (
-    select *
+with actual_events as (
+    select * replace (cast(known_time as timestamptz) as known_time)
     from {{ ref('evidence_events') }}
-    where cast(known_time as timestamp) <= cast('2026-11-30T23:59:59Z' as timestamptz)
-      and scenario = 'actual'
+    where scenario = 'actual'
+),
+eligible as (
+    select *
+    from actual_events
+    where known_time <= timestamptz '2026-11-30T23:59:59Z'
 ),
 latest_version as (
     select *, row_number() over (
         partition by logical_event_id
-        order by version desc, cast(known_time as timestamp) desc, event_id
+        order by version desc, known_time desc, event_id
     ) as version_rank
     from eligible
 ),
@@ -28,7 +32,6 @@ active as (
 )
 select event_id, logical_event_id, source_uri, source_unit, scope,
        cast(valid_time as date) as valid_time,
-       cast(known_time as timestamptz) as known_time,
-       version, value, scenario
+       known_time, version, value, scenario
 from active
 where event_type in ('observation', 'correction')

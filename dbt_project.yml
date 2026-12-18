@@ -5,3 +5,8 @@ profile: aschenbrenner
 model-paths: ['models']
 seed-paths: ['seeds']
 test-paths: ['tests']
+seeds:
+  aschenbrenner:
+    evidence_events:
+      +column_types:
+        known_time: varchar
