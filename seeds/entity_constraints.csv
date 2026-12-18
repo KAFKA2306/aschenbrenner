@@ -1,4 +1,5 @@
 entity_id,constraint_node_id,role,pricing_mechanism,capture_share,customer_concentration_risk,contract_cap_months,source_uri
 SK hynix,hbm-capacity,beneficiary,capped_range,,high,,https://news.skhynix.com/en/q3-2026-business-results/
 NVIDIA,hbm-capacity,payer,market_spot,1.0,medium,,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027
+NVIDIA,accelerator-design-ip,beneficiary,market_spot,1.0,medium,,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027
 Symbotic,warehouse-deployment,beneficiary,cost_plus,,high,180,https://www.sec.gov/Archives/edgar/data/1837240/000119312526015381/sym-20260116.htm

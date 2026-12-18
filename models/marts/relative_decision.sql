@@ -69,7 +69,10 @@ comparisons as (
 )
 select
     * exclude (price_readiness),
-    0.0 as cash_gap,
+    case
+        when target_gap is not null and alternative_gap is not null
+        then target_gap - alternative_gap
+    end as cash_gap,
     case
         when is_refuted then 'refuted'
         when not review_is_active then 'hold'

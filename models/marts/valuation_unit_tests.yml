@@ -97,7 +97,20 @@ unit_tests:
           - {entity_id: sched_ev, scenario_id: base, as_of_date: '2026-11-23', period_index: 2, period_months_start: 12, period_months_end: 24, operating_excess_cf: 200, growth_capex: 0, net_wc_and_deferred_rev_cf: 0, exit_and_maintenance_cost: 10}
     expect:
       rows:
-        - {entity_id: sched_ev, valuation_basis: ev_fcff, modeled_excess_pv: 40.0, valuation_gap: 0.0, implied_moat_months: 12.0, moat_surplus_months: 0.0, readiness: requires_comparison}
+        - {entity_id: sched_ev, valuation_basis: ev_fcff, modeled_excess_pv: 40.0, valuation_gap: 0.0, implied_moat_months: 12.0, moat_surplus_months: 0.0, hurdle_payback_multiple: 1.0, readiness: requires_comparison}
+
+  - name: zero_duration_schedule_excludes_operating_cf_and_keeps_exit_cost
+    model: valuation_gap
+    given:
+      - input: ref('int_market_implied_hurdle')
+        rows:
+          - {entity_id: sched_zero, scenario_id: base, as_of_date: '2026-11-23', currency: USD, discount_bps: 0, resolved_valuation_basis: equity_fcfe, capital_base: 100, constraint_node_id: hbm-capacity, capture_factor: 1.0, required_excess_pv: 40, effective_months: 0}
+      - input: ref('entity_cashflow_schedule')
+        rows:
+          - {entity_id: sched_zero, scenario_id: base, as_of_date: '2026-11-23', period_index: 1, period_months_start: 0, period_months_end: 12, operating_excess_cf: 100, growth_capex: 20, net_wc_and_deferred_rev_cf: 10, exit_and_maintenance_cost: 15}
+    expect:
+      rows:
+        - {entity_id: sched_zero, modeled_excess_pv: -15.0, valuation_gap: -55.0, required_annual_excess_fcfe: null, implied_moat_months: null, readiness: requires_comparison}
 
   - name: failed_target_never_auto_reverses_and_currencies_must_match
     model: relative_decision
@@ -127,12 +140,12 @@ unit_tests:
         rows: []
     expect:
       rows:
-        - {"question_id":"synthetic_q","scenario_id":"base","target_gap":1.1,"alternative_gap":0.4,"verdict":"candidate_requires_evidence"}
-        - {"question_id":"synthetic_q","scenario_id":"low","target_gap":-0.1,"alternative_gap":0.4,"verdict":"hold"}
-        - {"question_id":"synthetic_q","scenario_id":"high","target_gap":1.1,"alternative_gap":null,"verdict":"hold"}
-        - {"question_id":"synthetic_missing_price","scenario_id":"base","target_gap":1.1,"alternative_gap":0.4,"verdict":"hold"}
-        - {"question_id":"synthetic_missing_price","scenario_id":"low","target_gap":-0.1,"alternative_gap":0.4,"verdict":"hold"}
-        - {"question_id":"synthetic_missing_price","scenario_id":"high","target_gap":1.1,"alternative_gap":null,"verdict":"hold"}
+        - {"question_id":"synthetic_q","scenario_id":"base","target_gap":1.1,"alternative_gap":0.4,"cash_gap":0.7000000000000001,"verdict":"candidate_requires_evidence"}
+        - {"question_id":"synthetic_q","scenario_id":"low","target_gap":-0.1,"alternative_gap":0.4,"cash_gap":-0.5,"verdict":"hold"}
+        - {"question_id":"synthetic_q","scenario_id":"high","target_gap":1.1,"alternative_gap":null,"cash_gap":null,"verdict":"hold"}
+        - {"question_id":"synthetic_missing_price","scenario_id":"base","target_gap":1.1,"alternative_gap":0.4,"cash_gap":0.7000000000000001,"verdict":"hold"}
+        - {"question_id":"synthetic_missing_price","scenario_id":"low","target_gap":-0.1,"alternative_gap":0.4,"cash_gap":-0.5,"verdict":"hold"}
+        - {"question_id":"synthetic_missing_price","scenario_id":"high","target_gap":1.1,"alternative_gap":null,"cash_gap":null,"verdict":"hold"}
 
   - name: refutation_and_closed_review_override_candidate_without_reversal
     model: relative_decision

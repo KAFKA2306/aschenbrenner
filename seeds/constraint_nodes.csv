@@ -1,4 +1,7 @@
 constraint_node_id,hypothesis_id,description
 hbm-capacity,lead-time-bottleneck,HBM認定済み生産能力（HBM qualified production capacity）
 transformer-capacity,lead-time-bottleneck,高圧変圧器生産能力（High voltage transformer production capacity）
+power-generation-capacity,supply-curve-substitution,発電・電力供給曲線上の代替能力（Power generation and fast-scaling fuel-cell capacity）
+spot-compute-capacity,lead-time-bottleneck,短期変動価格計算能力 $/kWh（Short-term floating-rate compute capacity）
+accelerator-design-ip,frontier-shift-obsolescence,AIアクセラレータ設計IP・ソフトウェア互換優位（Accelerator design IP and software stack moat）
 warehouse-deployment,deployment-learning-curve,現地倉庫ロボット導入工数（Onsite warehouse deployment labor）

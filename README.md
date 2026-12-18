@@ -5,7 +5,7 @@
 [MISSION｜研究の目的・不変条件・完了基準](MISSION.md)  
 [研究の入口｜原典再現・転用・研究の追加](index.md)
 
-定量結果は [valuation_gap](models/marts/valuation_gap.sql) を参照する。評価余裕は時価総額で正規化する。現状は一定の超過FCFEを仮定する部分モデルであり、需給の動学と相対判断は未完成である。
+定量結果は [valuation_gap](models/marts/valuation_gap.sql)、相対判定は [relative_decision](models/marts/relative_decision.sql) と [regime_robustness](models/marts/regime_robustness.sql) を参照する。評価余裕は評価基準（`equity_fcfe` の時価総額または `ev_fcff` の事業価値）で正規化する。期間別キャッシュフロー計画（`entity_cashflow_schedule`）と需給動学（`int_constraint_supply_dynamics`）および反証グラフの枠組みは実装済みだが、実在企業の価格比較に必要な事業基準価値・撤退費用・物理原単位の一次開示が未揃いのため、現行案件の判定は `hold` としている。
 
 ## 知識を必要な分だけ引く
 

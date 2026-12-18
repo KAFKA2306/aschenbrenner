@@ -28,6 +28,7 @@ resolved as (
         ec.contract_cap_months,
         case
             when v.constraint_node_id is null then 1.0
+            when ec.role = 'payer' then 0.0
             when ec.pricing_mechanism = 'fixed_price' then 0.0
             when ec.pricing_mechanism = 'market_spot' then coalesce(ec.capture_share, 1.0)
             when ec.pricing_mechanism in ('capped_range', 'cost_plus') then ec.capture_share

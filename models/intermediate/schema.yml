@@ -80,3 +80,25 @@ unit_tests:
     expect:
       rows:
         - {entity_id: synth_ev, required_excess_pv: 80.0, capture_factor: 0.0, effective_supply_months: 20, effective_erosion_months: 18, effective_contract_months: 24, effective_months: 18}
+
+  - name: payer_cannot_capture_bottleneck_rent_while_substitute_can
+    model: int_market_implied_hurdle
+    given:
+      - input: ref('valuation_inputs')
+        rows:
+          - {entity_id: synth_payer, scenario_id: base, as_of_date: '2026-11-23', currency: USD, discount_bps: 0, valuation_basis: ev_fcff, enterprise_value: 200, baseline_ev_pv: 100, constraint_node_id: hbm-node, supply_months: 12, erosion_months: 24, contract_months: 24, annual_excess_fcfe: 50, exit_cost_pv: 0}
+          - {entity_id: synth_sub, scenario_id: base, as_of_date: '2026-11-23', currency: USD, discount_bps: 0, valuation_basis: ev_fcff, enterprise_value: 200, baseline_ev_pv: 100, constraint_node_id: hbm-node, supply_months: 12, erosion_months: 24, contract_months: 24, annual_excess_fcfe: 50, exit_cost_pv: 0}
+      - input: ref('ai_scaling_regimes')
+        rows:
+          - {scenario_id: base, compute_oom_per_year: 1.5, inference_rl_share: 0.87, demand_growth_multiplier: 1.4, ai_design_erosion_multiplier: 1.0}
+      - input: ref('entity_constraints')
+        rows:
+          - {entity_id: synth_payer, constraint_node_id: hbm-node, role: payer, pricing_mechanism: market_spot, capture_share: 1.0, contract_cap_months: 24}
+          - {entity_id: synth_sub, constraint_node_id: hbm-node, role: substitute, pricing_mechanism: market_spot, capture_share: 1.0, contract_cap_months: 24}
+      - input: ref('int_constraint_supply_dynamics')
+        rows:
+          - {constraint_node_id: hbm-node, scenario_id: base, as_of_date: '2026-11-23', derived_supply_months: 12}
+    expect:
+      rows:
+        - {entity_id: synth_payer, constraint_role: payer, capture_factor: 0.0}
+        - {entity_id: synth_sub, constraint_role: substitute, capture_factor: 1.0}

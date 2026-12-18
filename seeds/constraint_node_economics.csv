@@ -1,4 +1,7 @@
 constraint_node_id,unit,demand_intensity_per_ai_unit,baseline_ai_demand_units,current_qualified_capacity,planned_quarterly_addition,expansion_lead_months,price_response_elasticity,as_of_date,evidence_kind,source_uri
 hbm-capacity,GB_HBM_per_system,,,,,,0.25,2026-11-23,unobservable,https://news.skhynix.com/en/q3-2026-business-results/
-transformer-capacity,MVA_per_MW,,,,,,0.20,2026-11-23,unobservable,https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf
+transformer-capacity,MVA_per_MW,,,,,,0.20,2026-11-23,unobservable,https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf#page=3
+power-generation-capacity,MW_per_cluster,,,,,,0.30,2026-11-23,unobservable,https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=154
+spot-compute-capacity,USD_per_kWh,,,,,,0.35,2026-11-23,unobservable,https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=98
+accelerator-design-ip,months_chip_bringup,,,,,,0.00,2026-11-23,unobservable,https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=113
 warehouse-deployment,hours_per_site,,,,,,0.10,2026-11-23,unobservable,https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm

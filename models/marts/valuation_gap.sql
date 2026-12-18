@@ -28,7 +28,7 @@ schedule_periods as (
         d.as_of_date,
         s.period_index,
         case
-            when d.effective_months is null or d.effective_months <= 0
+            when d.effective_months is null or d.effective_months < 0
                 or d.discount_bps is null or d.discount_bps < 0
                 or s.period_months_end <= s.period_months_start then null
             when s.period_months_start >= d.effective_months then 0.0
@@ -58,8 +58,8 @@ schedule_agg as (
         as_of_date,
         count(*) as schedule_period_count,
         sum((operating_excess_cf * effective_capture_factor * admitted_fraction
-            - case when admitted_fraction > 0 then growth_capex else 0.0 end
-            + case when admitted_fraction > 0 then net_wc_and_deferred_rev_cf else 0.0 end)
+            - growth_capex * admitted_fraction
+            + net_wc_and_deferred_rev_cf * admitted_fraction)
             * pv_factor) as scheduled_excess_pv,
         sum(exit_and_maintenance_cost * pv_factor) as scheduled_exit_cost_pv
     from schedule_periods
@@ -150,6 +150,11 @@ select
     required_excess_pv,
     required_annual_excess_fcfe,
     modeled_excess_pv,
+    case
+        when isfinite(required_excess_pv) and required_excess_pv > 0
+            and isfinite(modeled_excess_pv)
+        then modeled_excess_pv / required_excess_pv
+    end as hurdle_payback_multiple,
     valuation_gap,
     case when isfinite(raw_gap_per_invested_unit) then raw_gap_per_invested_unit end
         as gap_per_invested_unit,
