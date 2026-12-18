@@ -10,6 +10,27 @@ unit_tests:
       rows:
         - {entity_id: synthetic, required_annual_excess_fcfe: 140, modeled_excess_pv: 50, valuation_gap: -10, readiness: requires_comparison}
 
+  - name: nonfinite_valuations_do_not_enter_comparison
+    model: valuation_gap
+    given:
+      - input: ref('int_market_implied_hurdle')
+        format: sql
+        rows: |
+          select entity_id, 'test' as scenario_id, date '2026-11-23' as as_of_date,
+            'USD' as currency, 0 as discount_bps, 6 as effective_months,
+            equity_value, 60.0::double as required_excess_pv,
+            annual_excess_fcfe, 10.0::double as exit_cost_pv
+          from (values
+            ('valid', 100.0::double, 120.0::double),
+            ('nan_cash', 100.0, 'NaN'::double),
+            ('infinite_equity', 'Infinity'::double, 120.0)
+          ) as fixture(entity_id, equity_value, annual_excess_fcfe)
+    expect:
+      rows:
+        - {entity_id: valid, gap_per_invested_unit: -0.1, readiness: requires_comparison}
+        - {entity_id: nan_cash, gap_per_invested_unit: null, readiness: hold}
+        - {entity_id: infinite_equity, gap_per_invested_unit: null, readiness: hold}
+
   - name: zero_duration_or_missing_exit_cost_cannot_be_inverted
     model: valuation_gap
     given:
