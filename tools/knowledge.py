@@ -18,6 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SCOPES = ("mechanisms", "constraints", "entities", "decisions", "research", "generated")
 PREFIX = "x-aschenbrenner-"
+INDEX_RULES_VERSION = "utc1:"
 
 
 def git(*args):
@@ -80,7 +81,18 @@ def section_text(raw, start, end):
 
 def source_date(source):
     value = source.get("published_at") or source.get(PREFIX + "publication-date")
-    return str(value)[:10] if value else None
+    if not value:
+        return None
+    raw = str(value)
+    try:
+        if len(raw) == 10:
+            return date.fromisoformat(raw).isoformat()
+        timestamp = datetime.fromisoformat(raw[:-1] + "+00:00" if raw.endswith("Z") else raw)
+        if timestamp.tzinfo is not None:
+            return timestamp.astimezone(timezone.utc).date().isoformat()
+    except (ValueError, OverflowError):
+        pass
+    return None
 
 
 def replace_note(db, head, path):
@@ -129,14 +141,19 @@ def prepare(db, head):
     db.execute("CREATE TABLE IF NOT EXISTS sources(path VARCHAR,id VARCHAR,metadata JSON,PRIMARY KEY(path,id))")
     db.execute("CREATE TABLE IF NOT EXISTS edges(src VARCHAR,dst VARCHAR,PRIMARY KEY(src,dst))")
     previous = db.execute("SELECT head FROM checkpoint").fetchone()
-    if previous == (head,):
+    key = INDEX_RULES_VERSION + head
+    if previous == (key,):
         return 0
+    # Rebuild the disposable index when the interpretation of metadata changes.
+    previous = previous[0].removeprefix(INDEX_RULES_VERSION) if (
+        previous and previous[0].startswith(INDEX_RULES_VERSION)
+    ) else None
     if previous:
         try:
             changed = scope(git("diff", "--name-only", "--no-renames", "-z",
-                                previous[0], head, "--", *SCOPES).split("\0"))
+                                previous, head, "--", *SCOPES).split("\0"))
             deleted = set(git("diff", "--diff-filter=D", "--name-only", "--no-renames", "-z",
-                              previous[0], head, "--", *SCOPES).split("\0"))
+                              previous, head, "--", *SCOPES).split("\0"))
         except subprocess.CalledProcessError:
             previous = None
     if not previous:
@@ -150,7 +167,7 @@ def prepare(db, head):
         if path not in deleted:
             replace_note(db, head, path)
     db.execute("DELETE FROM checkpoint")
-    db.execute("INSERT INTO checkpoint VALUES (?)", [head])
+    db.execute("INSERT INTO checkpoint VALUES (?)", [key])
     return len(changed)
 
 
@@ -208,7 +225,7 @@ def main():
     unchanged = False
     if Path(dbfile).exists():
         with duckdb.connect(dbfile, read_only=True) as probe:
-            unchanged = probe.execute("SELECT head FROM checkpoint").fetchone() == (head,)
+            unchanged = probe.execute("SELECT head FROM checkpoint").fetchone() == (INDEX_RULES_VERSION + head,)
     with duckdb.connect(dbfile, read_only=unchanged) as db:
         changed = 0
         if not unchanged:
