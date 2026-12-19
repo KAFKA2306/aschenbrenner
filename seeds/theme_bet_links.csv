@@ -1,0 +1,10 @@
+link_id,theme_id,bet_id,claim_id,relation
+robot-link-bet-physical-rsi,robot-intelligence,asi-hard-bet,physical-rsi,"物理RSI・ロボット建屋の主戦場"
+robot-link-bet-obsolescence,robot-intelligence,asi-hard-bet,obsolescence-four-pillars,"物理資本を含む陳腐化4柱の影響"
+aird-link-bet-loop1-rsi,ai-rd-automation,asi-hard-bet,loop1-rsi,"Loop 1 RSIの中心メカニズム"
+mem-link-bet-new-scarcity,memory-and-inference-compute,asi-hard-bet,new-scarcity-migration,"新しい希少性（メモリ・推論計算のボトルネック）"
+mem-link-bet-infra-demand,memory-and-inference-compute,asi-hard-bet,ai-infrastructure-demand,"計算・メモリ需要の周辺一次証拠"
+power-link-bet-new-scarcity,power-and-substitution,asi-hard-bet,new-scarcity-migration,"新しい希少性（電力・供給曲線の代替）"
+power-link-bet-infra-demand,power-and-substitution,asi-hard-bet,ai-infrastructure-demand,"AI計算需要の周辺一次証拠"
+asi-link-bet-obsolescence,asi-obsolescence-and-new-scarcity,asi-hard-bet,obsolescence-four-pillars,"陳腐化4柱と実質割引率上昇の直接テーマ"
+asi-link-bet-new-scarcity,asi-obsolescence-and-new-scarcity,asi-hard-bet,new-scarcity-migration,"新しい希少性の探索"

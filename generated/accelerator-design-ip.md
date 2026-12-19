@@ -17,3 +17,4 @@ x-aschenbrenner-rules-version: "1"
 ## 関連テーマ（主層）
 
 * [AI研究開発の自動化（Loop 1 RSI）](theme-ai-rd-automation.md)
+* [ASIによる陳腐化と新しい希少性](theme-asi-obsolescence-and-new-scarcity.md)

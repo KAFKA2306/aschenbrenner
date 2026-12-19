@@ -96,6 +96,11 @@ x-aschenbrenner-research-note: "research/themes/power-and-substitution.md"
 * **未発動**（`power-f5-fixed-price-regulatory-cap`）: 固定価格・規制で上振れが取れず、電力契約が変動・高単価へ移らない。 — 観測: 電力契約$/kWh（本リポジトリの推論）
 * **未発動**（`power-f6-power-per-compute-falls`）: AIの効率化で計算量当たり電力が下がる。 — 観測: AI計算需要（本リポジトリの推論）
 
+## ASIへのハードベットとの接続
+
+* [AI計算・メモリ・電力インフラの需要と投資の拡大（周辺証拠）](asi-hard-bet.md) （`ai-infrastructure-demand` / 一部確認済み（一次）） — AI計算需要の周辺一次証拠
+* [新しい希少性・制約への利益移動](asi-hard-bet.md) （`new-scarcity-migration` / 本リポジトリの推論） — 新しい希少性（電力・供給曲線の代替）
+
 ## 関連する構造化知識（補助層）
 
 * 因果仮説（補助層）: [増産の遅れと価格決定力](lead-time-bottleneck.md) — 因果メカニズム（増産の遅れと価格決定力）

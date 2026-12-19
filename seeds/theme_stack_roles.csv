@@ -31,3 +31,11 @@ power-fuelcell-substitute,power-and-substitution,代替電源（燃料電池な�
 power-firm-power-beneficiary,power-and-substitution,firmな電力・系統接続,beneficiary,"系統接続済み電力、変動価格販売の事業者。規制料金・契約形態で取り分が変わる。本リポジトリの推論。",inference
 power-dc-payer,power-and-substitution,データセンター開発者・クラウド・大口買い手,payer,"電力・変圧器・タービン・計算容量を購入する側。固定長期契約と変動価格の整理、entity_constraintsの支払側。",inference
 power-commoditized,power-and-substitution,固定長期価格のガスタービン枠・納期遅れの従来電源,commoditized,"固定長期価格で売り切られたガスタービン枠の上振れ、納期遅れの従来電源が代替・コモディティ化する。",external_claim
+asi-beneficiary-frontier-cash,asi-obsolescence-and-new-scarcity,フロンティアモデル層（陳腐化前の短期現金）,beneficiary,"直近6か月のモデルが売上の大部分を生むラボ層は6か月先行の課金を取り得るが、優位期間は短く、陳腐化前の短期現金回収が基準になる。",external_claim
+asi-beneficiary-new-scarcity,asi-obsolescence-and-new-scarcity,新しい希少性（検証済み・実世界データ、設計IP、制度・信頼）,beneficiary,"代替しにくく検証・制度・物理制約に紐づくデータ・設計IP・制度/信頼は希少性と価格決定力を保ち得る。具体的な捕捉主体と単価は未確認。",inference
+asi-beneficiary-power-and-compute,asi-obsolescence-and-new-scarcity,計算・メモリ・電力の制約ノード,beneficiary,"新しい希少性のうち計算・メモリ・電力のボトルネックは供給制約が価格・契約・現金に現れ得る。既存一次事実は全社値・調達契約であり、製品別捕捉と持続は未確認。",inference
+asi-payer,asi-obsolescence-and-new-scarcity,AI導入企業・旧資産/スキル保有者・固定契約の買い手,payer,"AI導入企業、陳腐化する資産・スキルの保有者、固定価格・長期契約の買い手が支払い・減損・再調達負担を負う。節減が契約・競争で顧客へ渡る場合がある。",inference
+asi-substitute,asi-obsolescence-and-new-scarcity,代替（増産・代替技術・オープンウェイト・内製）,substitute,"希少性が価格・利益を呼ぶと、増産・NAND/HBF・光接続・燃料電池などの代替技術、オープンウェイト、内製が供給曲線に乗る。代替が効くと希少性プレミアムは縮む。",inference
+asi-commoditized-four-pillars,asi-obsolescence-and-new-scarcity,知的財産・人的資本・経営能力・物理資本,commoditized,"ASIが知的財産・人的資本・経営能力を先に陳腐化させ、ロボット建屋が進めば物理資本の再調達原価も崩す。優位終了後の超過利益を当てにできない。",external_claim
+asi-commoditized-static-ip,asi-obsolescence-and-new-scarcity,静的IP・人的R&D労働・旧世代モデル,commoditized,"フロンティア更新が6か月単位になると、静的IP・人的R&D労働・旧世代モデル・設計/移植の互換優位の価値が早く失われる。",external_claim
+asi-commoditized-contract-upside,asi-obsolescence-and-new-scarcity,固定価格・上限付き契約の上振れ,commoditized,"固定価格・上限付き契約の上振れは顧客に返り、長期固定の計算枠・設備は陳腐化前の超過回収を取り込めない。",inference

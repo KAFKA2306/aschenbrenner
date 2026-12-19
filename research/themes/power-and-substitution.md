@@ -39,6 +39,8 @@ sources:
 
 判断時点は 2026-11-24、一次証拠は 2026-11-23 までに公表されたものに限る。
 
+**ASIへのハードベットとの接続**：このテーマは [ASIへのハードベット](../asi-hard-bet.md) のクレーム `new-scarcity-migration`（新しい希少性・制約への利益移動）と `ai-infrastructure-demand`（AI計算・メモリ・電力インフラの需要と投資の拡大）に接続する。研究の流れ（拾う → テーマ化 → 反証可能 → 順位 → 企業で検証 → 更新）では、原典の電力ボトルネック連鎖を観測条件へ分解し、リポジトリ内の一次証拠が空白のため保留のまま次の開示を待つ位置にある。テーマの順位は賭けから自動決定せず、`seeds/themes.csv` の調査優先度と本ブリーフの一次証拠で決める。構造化ビューは [generated/theme-power-and-substitution.md](../../generated/theme-power-and-substitution.md)、賭けの構造化は [generated/asi-hard-bet.md](../../generated/asi-hard-bet.md)。
+
 ## 1. 何が変わるのか
 
 - **電力が上流の物理上限になる**：10GW〜100GW級クラスターへの競争で、送配電網と高圧変圧器がボトルネックになり得る（2024年原典 IIIa, pp. 3, 75–88）[^source-2]。既存研究 [HBM・電力・スポット計算量の供給制約整理](../hbm-and-power-bottlenecks.md) は、変圧器を `transformer-capacity` の制約ノードとして整理する。
@@ -93,7 +95,8 @@ sources:
 ## 関連ノート
 
 - [Big Theme Radar](../big-themes.md)
-- [ロボットのかしこさ](robot-intelligence.md) · [AI研究開発の自動化](ai-rd-automation.md) · [メモリ・推論計算の詰まり](memory-and-inference-compute.md)
+- [ASIへのハードベット](../asi-hard-bet.md)
+- [ロボットのかしこさ](robot-intelligence.md) · [AI研究開発の自動化](ai-rd-automation.md) · [メモリ・推論計算の詰まり](memory-and-inference-compute.md) · [ASIによる陳腐化と新しい希少性](asi-obsolescence-and-new-scarcity.md)
 - [HBM・電力・スポット計算量の供給制約整理](../hbm-and-power-bottlenecks.md)
 - [Letter 5の判断構造と原典外への適用](../cash-before-obsolescence.md)
 - [構造化テーマビュー（生成）](../../generated/theme-power-and-substitution.md) · [構造化テーマレーダー](../../generated/theme-radar.md)

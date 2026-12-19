@@ -114,6 +114,11 @@ x-aschenbrenner-research-note: "research/themes/robot-intelligence.md"
 * **未発動**（`robot-f5-pacing-stop`）: 安全ペーシング（約2倍減速）・全面停止（テール約10%）・重大事故・規制で能力進歩や導入が止まる。 — 観測: T6 ペーシング・停止（原典の主張）
 * **未発動**（`robot-f6-physical-rsi-absent`）: 2027年の第1ループ加速が観測されず、2028年以降の物理RSIが一次証拠で確認できない。 — 観測: T5 物理RSI（原典の主張）
 
+## ASIへのハードベットとの接続
+
+* [ASIによる陳腐化4柱と実質割引率上昇](asi-hard-bet.md) （`obsolescence-four-pillars` / 原典の主張） — 物理資本を含む陳腐化4柱の影響
+* [物理RSI（チップ設計・ロボット建屋）](asi-hard-bet.md) （`physical-rsi` / 原典の主張） — 物理RSI・ロボット建屋の主戦場
+
 ## 関連する構造化知識（補助層）
 
 * 因果仮説（補助層）: [追加拠点での導入学習と回収](deployment-learning-curve.md) — 因果メカニズム（導入学習と回収）

@@ -28,3 +28,4 @@ indeterminate_reason: {"confirmed_and_missing": "SK hynixの長期契約に価�
 ## 関連テーマ（主層）
 
 * [メモリ・推論計算の詰まり](theme-memory-and-inference-compute.md)
+* [ASIによる陳腐化と新しい希少性](theme-asi-obsolescence-and-new-scarcity.md)

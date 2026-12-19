@@ -44,6 +44,14 @@ READINESS_LABELS = {
     "refuted": "反証",
     "closed": "終了",
 }
+BET_STATUSES = {"方向仮説・未検証", "有力・未確認", "確認済み", "反証", "終了"}
+BET_READINESS_LABELS = {
+    "direction_hypothesis_hold": "方向仮説・保留（テーマと一次証拠で検証する）",
+    "confirmed_direction_hypothesis": "確認済みの方向仮説（個別テーマ・企業の確認は別途）",
+    "refuted": "反証",
+    "closed": "終了",
+}
+BET_TITLE = "ASIへのハードベット（AGIは通過点にすぎない）"
 GRADE_LABELS = {
     "primary_present": "直接の一次証拠あり",
     "partial_or_indirect_primary_only": "一部・間接の一次証拠のみ",
@@ -184,6 +192,127 @@ def load_theme_layer(root, hypotheses, nodes, cases):
     return themes, roles, observables, falsifiers, links
 
 
+def load_bet_layer(root, themes):
+    bets = rows(root, "asi_bet.csv",
+                "bet_id statement status decision_cutoff source_anchors "
+                "what_would_refute next_review_trigger research_note")
+    for key, row in bets.items():
+        if row["status"] not in BET_STATUSES:
+            raise ValueError(f"{key}: invalid bet status")
+        iso_date(row["decision_cutoff"], key)
+        path = root / row["research_note"]
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"{key}: missing bet research note {row['research_note']}")
+        text = " ".join(row[field] for field in (
+            "statement", "source_anchors", "what_would_refute", "next_review_trigger"))
+        if "%" in text or "確率" in text:
+            raise ValueError(f"{key}: bet metadata must not assert probabilities")
+
+    claims = rows(root, "asi_bet_claims.csv",
+                  "claim_id bet_id label claim evidence_status supporting_observations "
+                  "falsify_condition next_primary_source next_check")
+    for key, row in claims.items():
+        if row["bet_id"] not in bets:
+            raise ValueError(f"{key}: unknown bet {row['bet_id']}")
+        if row["evidence_status"] not in EVIDENCE_STATUSES:
+            raise ValueError(f"{key}: invalid evidence status")
+        if re.search(r"\d{4}-\d{2}-\d{2}", row["next_check"]):
+            raise ValueError(f"{key}: next_check must not pin an ISO arrival date")
+        text = " ".join(row[field] for field in (
+            "label", "claim", "supporting_observations", "falsify_condition",
+            "next_primary_source", "next_check"))
+        if "%" in text or "確率" in text:
+            provenance = row["supporting_observations"] + " " + row["falsify_condition"]
+            if "Letter 5" not in provenance and "原典" not in provenance and "一次開示" not in provenance:
+                raise ValueError(f"{key}: probability/percentage lacks source provenance")
+
+    falsifiers = rows(root, "asi_bet_falsifiers.csv",
+                      "falsifier_id bet_id linked_claim_id falsifier falsifier_status evidence_status")
+    for key, row in falsifiers.items():
+        if row["bet_id"] not in bets:
+            raise ValueError(f"{key}: unknown bet {row['bet_id']}")
+        linked = claims.get(row["linked_claim_id"])
+        if linked is None or linked["bet_id"] != row["bet_id"]:
+            raise ValueError(f"{key}: linked claim must belong to the same bet")
+        if row["falsifier_status"] not in FALSIFIER_STATUSES:
+            raise ValueError(f"{key}: invalid falsifier status")
+        if row["evidence_status"] not in EVIDENCE_STATUSES:
+            raise ValueError(f"{key}: invalid evidence status")
+        if ("%" in row["falsifier"] or "確率" in row["falsifier"]) and not (
+                "Letter 5" in row["falsifier"] or "原典" in row["falsifier"]
+                or "一次開示" in row["falsifier"]):
+            raise ValueError(f"{key}: probability/percentage lacks source provenance")
+
+    links = rows(root, "theme_bet_links.csv", "link_id theme_id bet_id claim_id relation")
+    seen_links = set()
+    for key, row in links.items():
+        if row["theme_id"] not in themes:
+            raise ValueError(f"{key}: unknown theme {row['theme_id']}")
+        if row["bet_id"] not in bets:
+            raise ValueError(f"{key}: unknown bet {row['bet_id']}")
+        claim = claims.get(row["claim_id"])
+        if claim is None or claim["bet_id"] != row["bet_id"]:
+            raise ValueError(f"{key}: linked claim must belong to the same bet")
+        triple = (row["theme_id"], row["bet_id"], row["claim_id"])
+        if triple in seen_links:
+            raise ValueError(f"{key}: duplicate theme bet link")
+        seen_links.add(triple)
+
+    for bet_id in bets:
+        if not any(row["bet_id"] == bet_id for row in claims.values()):
+            raise ValueError(f"{bet_id}: at least one claim is required")
+        if not any(row["bet_id"] == bet_id and row["falsifier_status"] == "open"
+                   for row in falsifiers.values()):
+            raise ValueError(f"{bet_id}: at least one open falsifier is required")
+        if not any(row["bet_id"] == bet_id for row in links.values()):
+            raise ValueError(f"{bet_id}: at least one theme link is required")
+    for claim_id in claims:
+        if not any(row["linked_claim_id"] == claim_id for row in falsifiers.values()):
+            raise ValueError(f"{claim_id}: at least one falsifier is required")
+    for theme_id in themes:
+        if not any(row["theme_id"] == theme_id for row in links.values()):
+            raise ValueError(f"{theme_id}: at least one ASI bet claim link is required")
+
+    return bets, claims, falsifiers, links
+
+
+def bet_summary(bet, claims, falsifiers):
+    counts = {status: 0 for status in EVIDENCE_STATUSES}
+    for row in claims:
+        counts[row["evidence_status"]] += 1
+    confirmed = counts["confirmed_primary"]
+    if confirmed > 0:
+        grade = "primary_present"
+    elif counts["partial_primary"] + counts["indirect_primary"] > 0:
+        grade = "partial_or_indirect_primary_only"
+    elif counts["external_claim"] > 0:
+        grade = "external_claim_only"
+    else:
+        grade = "unconfirmed_only"
+    ready = confirmed >= 1 and len(falsifiers) >= 1
+    if bet["status"] == "確認済み" and not ready:
+        raise ValueError(f'{bet["bet_id"]}: confirmed status lacks direct primary evidence')
+    if bet["status"] == "反証":
+        readiness = "refuted"
+    elif bet["status"] == "終了":
+        readiness = "closed"
+    elif bet["status"] == "確認済み" and ready:
+        readiness = "confirmed_direction_hypothesis"
+    else:
+        readiness = "direction_hypothesis_hold"
+    return {
+        "claim_counts": counts,
+        "claim_count": len(claims),
+        "confirmed_claims": confirmed,
+        "open_claims": len(claims) - confirmed,
+        "falsifier_count": len(falsifiers),
+        "open_falsifiers": sum(1 for row in falsifiers if row["falsifier_status"] == "open"),
+        "evidence_ready": ready,
+        "grade": grade,
+        "readiness": readiness,
+    }
+
+
 def theme_summary(theme, roles, observables):
     role_counts = {status: 0 for status in EVIDENCE_STATUSES}
     for row in roles:
@@ -236,13 +365,14 @@ def render(root):
                  "application_id hypothesis_id subject alternative information_cutoff source_uri observation_status "
                  + " ".join(gap_fields), optional=gap_fields)
     themes, roles, observables, falsifiers, links = load_theme_layer(root, hypotheses, nodes, cases)
+    bets, bet_claims, bet_falsifiers, bet_theme_links = load_bet_layer(root, themes)
 
     theme_keys = {theme_id: f"theme-{theme_id}" for theme_id in themes}
-    all_ids = [*themes, *hypotheses, *nodes, *cases,
+    all_ids = [*bets, *themes, *hypotheses, *nodes, *cases,
                *theme_keys.values(), "theme-radar"]
     if len(all_ids) != len(set(all_ids)):
         raise ValueError("Generated view IDs overlap")
-    if "index" in all_ids or "theme-radar" in {*themes, *hypotheses, *nodes, *cases}:
+    if "index" in all_ids or "theme-radar" in {*bets, *themes, *hypotheses, *nodes, *cases}:
         raise ValueError("Generated view IDs overlap")
 
     theme_order = sorted(themes.items(), key=lambda item: int(item[1]["rank"]))
@@ -343,10 +473,131 @@ def render(root):
     links_by_theme = {theme_id: [] for theme_id in themes}
     for row in links.values():
         links_by_theme[row["theme_id"]].append(row)
+    bet_claims_by_bet = {bet_id: [] for bet_id in bets}
+    for row in bet_claims.values():
+        bet_claims_by_bet[row["bet_id"]].append(row)
+    bet_falsifiers_by_bet = {bet_id: [] for bet_id in bets}
+    for row in bet_falsifiers.values():
+        bet_falsifiers_by_bet[row["bet_id"]].append(row)
+    bet_links_by_theme = {theme_id: [] for theme_id in themes}
+    for row in bet_theme_links.values():
+        bet_links_by_theme[row["theme_id"]].append(row)
 
     role_rank = {role: index for index, role in enumerate(ROLE_ORDER)}
     kind_rank = {kind: index for index, kind in enumerate(TARGET_KIND_ORDER)}
     summaries = {}
+    bet_summaries = {}
+
+    for bet_id, bet in bets.items():
+        b_claims = sorted(bet_claims_by_bet[bet_id], key=lambda row: row["claim_id"])
+        b_falsifiers = sorted(bet_falsifiers_by_bet[bet_id], key=lambda row: row["falsifier_id"])
+        summary = bet_summary(bet, b_claims, b_falsifiers)
+        bet_summaries[bet_id] = summary
+        claim_rows = []
+        claim_blocks = []
+        for row in b_claims:
+            c_falsifiers = sorted(
+                [f for f in b_falsifiers if f["linked_claim_id"] == row["claim_id"]],
+                key=lambda f: f["falsifier_id"],
+            )
+            open_count = sum(1 for f in c_falsifiers if f["falsifier_status"] == "open")
+            claim_rows.append(
+                f'| {escape(row["label"])} | {EVIDENCE_LABELS[row["evidence_status"]]} | '
+                f'{open_count}/{len(c_falsifiers)} | '
+                f'{escape(row["next_primary_source"])} / {escape(row["next_check"])} |'
+            )
+            linked_themes = sorted(
+                [(link, themes[link["theme_id"]]) for link in bet_theme_links.values()
+                 if link["claim_id"] == row["claim_id"]],
+                key=lambda item: (int(item[1]["rank"]), item[0]["theme_id"], item[0]["link_id"]),
+            )
+            linked_theme_text = " / ".join(
+                f'[{escape(theme["name"])}]({theme_keys[link["theme_id"]]}.md)'
+                f'（{int(theme["rank"])}位: {escape(link["relation"])}）'
+                for link, theme in linked_themes
+            ) or "なし"
+            falsifier_lines = "\n".join(
+                f'  * **{FALSIFIER_STATUS_LABELS[f["falsifier_status"]]}**（`{f["falsifier_id"]}`）: '
+                f'{escape(f["falsifier"])}（{EVIDENCE_LABELS[f["evidence_status"]]}）'
+                for f in c_falsifiers
+            ) or "  * なし"
+            claim_blocks.append(
+                f'### {escape(row["label"])}（`{row["claim_id"]}`）\n\n'
+                f'* **主張**: {escape(row["claim"])}\n'
+                f'* **証拠状態**: {EVIDENCE_LABELS[row["evidence_status"]]}\n'
+                f'* **支持・観測**: {escape(row["supporting_observations"])}\n'
+                f'* **反証条件**: {escape(row["falsify_condition"])}\n'
+                f'* **次の一次資料**: {escape(row["next_primary_source"])}\n'
+                f'* **確認時期**: {escape(row["next_check"])}\n'
+                f'* **紐づくテーマ**: {linked_theme_text}\n'
+                f'* **反証条件の状態**:\n{falsifier_lines}'
+            )
+        bet_link_lines = []
+        for row in sorted(
+            [link for link in bet_theme_links.values() if link["bet_id"] == bet_id],
+            key=lambda link: (
+                int(themes[link["theme_id"]]["rank"]), link["theme_id"],
+                link["claim_id"], link["link_id"]),
+        ):
+            theme = themes[row["theme_id"]]
+            claim = bet_claims[row["claim_id"]]
+            bet_link_lines.append(
+                f'* テーマ {int(theme["rank"])}位 '
+                f'[{escape(theme["name"])}]({theme_keys[row["theme_id"]]}.md) — '
+                f'`{row["claim_id"]}`（{escape(claim["label"])} / '
+                f'{EVIDENCE_LABELS[claim["evidence_status"]]}）: {escape(row["relation"])}'
+            )
+        falsifier_lines = "\n".join(
+            f'* **{FALSIFIER_STATUS_LABELS[row["falsifier_status"]]}**（`{row["falsifier_id"]}`）: '
+            f'{escape(row["falsifier"])} — クレーム: '
+            f'{escape(bet_claims[row["linked_claim_id"]]["label"])}'
+            f'（{EVIDENCE_LABELS[row["evidence_status"]]}）'
+            for row in b_falsifiers
+        )
+        count_line = '、'.join(
+            f'{EVIDENCE_LABELS[status]} {summary["claim_counts"][status]}件'
+            for status in EVIDENCE_STATUSES
+        )
+        body = (
+            f'**状態**: {bet["status"]} / **判断時点**: {bet["decision_cutoff"]}\n\n'
+            f'**主張（方向仮説）**: {escape(bet["statement"])}\n\n'
+            f'**原典・出典アンカー**: {escape(bet["source_anchors"])}\n\n'
+            f'**何が反証するか**: {escape(bet["what_would_refute"])}\n\n'
+            f'**次の見直しトリガー**: {escape(bet["next_review_trigger"])}\n\n'
+            f'**研究ノート**: [ASIへのハードベット研究ノート](../{bet["research_note"]}) · '
+            '[MISSION](../MISSION.md#方向仮説asiへのハードベットagiで止まらない) · '
+            '[Big Theme Radar](../research/big-themes.md)\n\n'
+            f'**調査上の判定**: {BET_READINESS_LABELS[summary["readiness"]]} / '
+            f'**証拠の状態**: {GRADE_LABELS[summary["grade"]]}\n\n'
+            'この賭けは検証前の方向仮説である。到来時期や確率を確認済み事実として扱わず、'
+            'テーマの順位・状態をこの賭けから自動決定しない。テーマの順位は '
+            '[themes.csv](../seeds/themes.csv) の調査優先度と各テーマの観測・反証条件で決める。\n\n'
+            '## 主張の分解（クレームと証拠状態）\n\n'
+            f'**クレーム数**: {summary["claim_count"]} / **証拠の内訳**: {count_line}\n\n'
+            '| クレーム | 証拠状態 | 開いている反証条件 | 次の一次資料 / 確認時期 |\n'
+            '| --- | --- | --- | --- |\n'
+            + '\n'.join(claim_rows)
+            + '\n\n' + '\n\n'.join(claim_blocks)
+            + '\n\n## 賭けを検証するテーマ（順位はテーマ層で決まる）\n\n'
+            + ('\n'.join(bet_link_lines) if bet_link_lines else '* なし')
+            + '\n\n## 反証条件一覧\n\n'
+            + (falsifier_lines if falsifier_lines else '* なし')
+            + f'\n\n**反証条件**: 未発動 {summary["open_falsifiers"]}件 / '
+              f'全{summary["falsifier_count"]}件\n\n'
+            '**構造化入力**: [asi_bet.csv](../seeds/asi_bet.csv) · '
+            '[asi_bet_claims.csv](../seeds/asi_bet_claims.csv) · '
+            '[asi_bet_falsifiers.csv](../seeds/asi_bet_falsifiers.csv) · '
+            '[theme_bet_links.csv](../seeds/theme_bet_links.csv)\n\n'
+            '**判定モデル**: [asi_bet_readiness.sql](../models/marts/asi_bet_readiness.sql) · '
+            '[asi_bet_claim_status.sql](../models/marts/asi_bet_claim_status.sql)'
+        )
+        output[f'{bet_id}.md'] = note(
+            bet_id, "AsiBet", BET_TITLE, "draft", body,
+            **{
+                "x-aschenbrenner-bet-status": bet["status"],
+                "x-aschenbrenner-cutoff-date": bet["decision_cutoff"],
+                "x-aschenbrenner-research-note": bet["research_note"],
+            })
 
     for theme_id, theme in theme_order:
         summary = theme_summary(theme, roles_by_theme[theme_id], observables_by_theme[theme_id])
@@ -390,6 +641,17 @@ def render(root):
             f'({row["target_id"]}.md) — {escape(row["relation"])}'
             for row in ordered_links
         )
+        bet_link_rows = sorted(
+            bet_links_by_theme[theme_id],
+            key=lambda row: (row["claim_id"], row["link_id"]),
+        )
+        bet_link_lines = "\n".join(
+            f'* [{escape(bet_claims[row["claim_id"]]["label"])}]({row["bet_id"]}.md) '
+            f'（`{row["claim_id"]}` / '
+            f'{EVIDENCE_LABELS[bet_claims[row["claim_id"]]["evidence_status"]]}） — '
+            f'{escape(row["relation"])}'
+            for row in bet_link_rows
+        )
         body = (
             f'**順位**: {int(theme["rank"])}位 / **状態**: {theme["status"]} / '
             f'**判断時点**: {theme["decision_cutoff"]}\n\n'
@@ -407,6 +669,8 @@ def render(root):
             f'{observable_lines}\n\n'
             '## テーマ反証条件\n\n'
             f'{falsifier_lines}\n\n'
+            '## ASIへのハードベットとの接続\n\n'
+            f'{bet_link_lines}\n\n'
             '## 関連する構造化知識（補助層）\n\n'
             f'{link_lines}\n\n'
             '**構造化入力**: [themes.csv](../seeds/themes.csv) · '
@@ -477,7 +741,9 @@ def render(root):
         cutoff_line
         + '順位は調査優先度であり投資確信度ではない。テーマは証拠で追加・再順位し、'
           '個別企業の評価はテーマ確認後の補助層で行い、'
-          '直接の一次証拠が揃わないテーマを確認済み・支持・買いとして扱わない。\n\n'
+          '直接の一次証拠が揃わないテーマを確認済み・支持・買いとして扱わない。'
+          'ASIへのハードベット（方向仮説）のクレーム・観測・反証条件は '
+          '[ASIへのハードベット（構造化）](asi-hard-bet.md) に置く。\n\n'
         + '## テーマ一覧（順位順）\n\n'
         + '| 順位 | テーマ | 状態 | 調査上の判定 | 証拠の状態 | 未確認・要確認の観測 | 開いている反証条件 | 読む |\n'
         + '| --- | --- | --- | --- | --- | --- | --- | --- |\n'
@@ -485,6 +751,7 @@ def render(root):
         + '\n\n## テーマ別サマリー\n\n'
         + '\n\n'.join(radar_sections)
         + '\n\n## 関連する構造化知識（補助層）\n\n'
+        + f'* [ASIへのハードベット（構造化）](asi-hard-bet.md)\n'
         + f'* [テーマ別構造化知識の入口](index.md)\n'
         + f'* [Big Theme Radar（研究ノート）](../research/big-themes.md)\n'
         + f'* [因果仮説一覧](index.md) / [制約ノード一覧](index.md) / [適用例一覧](index.md)\n\n'
@@ -502,14 +769,30 @@ def render(root):
         "theme-radar", "ThemeRadar", "ビッグテーマ・レーダー（構造化）", "draft",
         radar_body, **radar_metadata)
 
-    index = [INDEX_TITLE, "", MARKER, "", "## テーマ（主層）", "",
-             f"* [ビッグテーマ・レーダー（構造化）](theme-radar.md) - {len(themes)}テーマの比較・順位・証拠状態"]
+    index = [INDEX_TITLE, "", MARKER, "", "## ASIへのハードベット（方向仮説）", ""]
+    for bet_id, bet in bets.items():
+        summary = bet_summaries[bet_id]
+        index.append(
+            f'* [{escape(BET_TITLE)}]({bet_id}.md) - {bet["status"]} / '
+            f'クレーム {summary["claim_count"]}件 / 判断時点 {bet["decision_cutoff"]}'
+        )
+    index.extend(["", "## テーマ（主層）", "",
+                  f"* [ビッグテーマ・レーダー（構造化）](theme-radar.md) - {len(themes)}テーマの比較・順位・証拠状態"])
     for theme_id, theme in theme_order:
         if theme["status"] != "終了":
             index.append(
                 f'* [{escape(theme["name"])}]({theme_keys[theme_id]}.md) - '
                 f'テーマ {int(theme["rank"])}位 / {theme["status"]}'
             )
+    index.extend([
+        "", "## 原典の外の次テーマ（受け入れ口）", "",
+        "現在のテーマは出発点であり、天井ではない。Letter 5 が扱っていない産業・技術・制度の変化も"
+        "同じ手順で追加できる（テーマの件数・順位はコードやテストに固定しない）。",
+        "* [テーマブリーフのテンプレート](../templates/theme-brief.md) - 同じOKF構成・観測/反証・seeds行の雛形",
+        "* [テーマ契約：原典の外の次テーマの受け入れ](../contract.md#原典の外の次テーマの受け入れ) - "
+        "追加に必要なseeds・研究ノート・検証手順（コード変更不要）",
+        "* [Big Theme Radar（研究ノート）](../research/big-themes.md#原典の外の次テーマの受け入れ)",
+    ])
     index.extend(["", "## 補助層：因果仮説", ""])
     for key, row in hypotheses.items():
         kind, status = row["evidence_kind"], row["status"]

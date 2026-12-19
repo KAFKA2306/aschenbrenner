@@ -106,6 +106,10 @@ x-aschenbrenner-research-note: "research/themes/ai-rd-automation.md"
 * **未発動**（`aird-f5-supply-chain-margin-erodes`）: 供給網の粗利率が代替・過剰能力で崩れる、または設計・互換の堀が想定より長く維持される。 — 観測: 設計・移植優位の侵食（本リポジトリの推論）
 * **未発動**（`aird-f6-pacing-stop`）: 安全ペーシング（約2倍減速）・全面停止（テール約10%）・規制・重大事故で進歩・導入・投資が止まる。 — 観測: ペーシング・停止（原典の主張）
 
+## ASIへのハードベットとの接続
+
+* [Loop 1 RSI（AI研究開発の自動化）](asi-hard-bet.md) （`loop1-rsi` / 原典の主張） — Loop 1 RSIの中心メカニズム
+
 ## 関連する構造化知識（補助層）
 
 * 因果仮説（補助層）: [フロンティア更新による価値捕捉と技術・資産陳腐化](frontier-shift-obsolescence.md) — 因果メカニズム（フロンティア更新と陳腐化）

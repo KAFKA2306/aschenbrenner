@@ -44,6 +44,8 @@ sources:
 
 判断時点は 2026-11-24、一次証拠は 2026-11-23 までに公表されたものに限る。
 
+**ASIへのハードベットとの接続**：このテーマは [ASIへのハードベット](../asi-hard-bet.md) のクレーム `loop1-rsi`（AI研究開発の自動化による自己加速）に接続する。研究の流れ（拾う → テーマ化 → 反証可能 → 順位 → 企業で検証 → 更新）では、進歩率・計算量シフト・フロンティア層の課金を観測条件へ落とし、テーマ3・4の供給網と接続しながら検証する位置にある。テーマの順位は賭けから自動決定せず、`seeds/themes.csv` の調査優先度と本ブリーフの一次証拠で決める。構造化ビューは [generated/theme-ai-rd-automation.md](../../generated/theme-ai-rd-automation.md)、賭けの構造化は [generated/asi-hard-bet.md](../../generated/asi-hard-bet.md)。
+
 ## 1. 何が変わるのか
 
 - **第1ループ（Loop 1 RSI）**：AIによるR&D自動化で、2027年にアルゴリズム進歩が約1.5 OOM/年へ加速し、物理計算量約0.5 OOM/年と合わせて合計約2.0 OOM/年（「1年で3年分」、範囲2〜6年）に達する（Letter 5 Ia, pp. 10–31; IIc, p. 101）[^source-1]。2024年原典の「物理計算量約0.5 OOM/年＋アルゴリズム効率約0.5 OOM/年＋unhobbling」から、進歩の駆動源が人間からAI自身へ移る[^source-2]。
@@ -98,7 +100,8 @@ Letter 5 は、直近6か月のモデルが売上の8割超を生むラボ層を
 ## 関連ノート
 
 - [Big Theme Radar](../big-themes.md)
-- [ロボットのかしこさ](robot-intelligence.md) · [メモリ・推論計算の詰まり](memory-and-inference-compute.md) · [電力・供給曲線の代替](power-and-substitution.md)
+- [ASIへのハードベット](../asi-hard-bet.md)
+- [ロボットのかしこさ](robot-intelligence.md) · [メモリ・推論計算の詰まり](memory-and-inference-compute.md) · [電力・供給曲線の代替](power-and-substitution.md) · [ASIによる陳腐化と新しい希少性](asi-obsolescence-and-new-scarcity.md)
 - [Letter 5の判断構造と原典外への適用](../cash-before-obsolescence.md)
 - [HBM・電力・スポット計算量の供給制約整理](../hbm-and-power-bottlenecks.md)
 - [構造化テーマビュー（生成）](../../generated/theme-ai-rd-automation.md) · [構造化テーマレーダー](../../generated/theme-radar.md)

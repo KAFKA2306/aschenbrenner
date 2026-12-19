@@ -106,6 +106,11 @@ x-aschenbrenner-research-note: "research/themes/memory-and-inference-compute.md"
 * **未発動**（`mem-f5-substitute-eases-memory`）: 代替・ソフトウェア効率化でメモリ原単位が下がり、DRAM/HBMの詰まりが解ける。 — 観測: 代替の認定・採用（本リポジトリの推論）
 * **未発動**（`mem-f6-nvidia-margin-holds`）: NVIDIAがASIC/TPU採用進展後も高実現価格・高粗利率を維持し、メモリへの価格移転が残らない。 — 観測: 投資後セグメント現金（本リポジトリの推論）
 
+## ASIへのハードベットとの接続
+
+* [AI計算・メモリ・電力インフラの需要と投資の拡大（周辺証拠）](asi-hard-bet.md) （`ai-infrastructure-demand` / 一部確認済み（一次）） — 計算・メモリ需要の周辺一次証拠
+* [新しい希少性・制約への利益移動](asi-hard-bet.md) （`new-scarcity-migration` / 本リポジトリの推論） — 新しい希少性（メモリ・推論計算のボトルネック）
+
 ## 関連する構造化知識（補助層）
 
 * 因果仮説（補助層）: [増産の遅れと価格決定力](lead-time-bottleneck.md) — 因果メカニズム（増産の遅れと価格決定力）

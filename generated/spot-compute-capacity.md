@@ -19,3 +19,4 @@ x-aschenbrenner-rules-version: "1"
 * [AI研究開発の自動化（Loop 1 RSI）](theme-ai-rd-automation.md)
 * [メモリ・推論計算の詰まり](theme-memory-and-inference-compute.md)
 * [電力・供給曲線の代替](theme-power-and-substitution.md)
+* [ASIによる陳腐化と新しい希少性](theme-asi-obsolescence-and-new-scarcity.md)

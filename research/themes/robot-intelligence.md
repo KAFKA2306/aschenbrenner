@@ -44,6 +44,8 @@ sources:
 
 判断時点は 2026-11-24（Letter 5 公表日）、一次証拠は 2026-11-23 までに公表されたものに限る。以下の「確認済み」「Letter 5 の主張」「本リポジトリの推論」「未確認」を混同しない。個別企業の価格比較は行っていない。
 
+**ASIへのハードベットとの接続**：このテーマは [ASIへのハードベット](../asi-hard-bet.md) のクレーム `physical-rsi`（チップ設計・ロボット建屋の物理RSI）と `obsolescence-four-pillars`（物理資本を含む陳腐化4柱）に接続する。研究の流れ（拾う → テーマ化 → 反証可能 → 順位 → 企業で検証 → 更新）では、原典の「ロボットはソフトウェア問題」という主張を T1〜T4 の観測・反証条件へ分解し、Symbotic の一次事実と未確認を分けて旗艦テーマとして検証する位置にある。テーマの順位は賭けから自動決定せず、`seeds/themes.csv` の調査優先度と本ブリーフの一次証拠で決める。構造化ビューは [generated/theme-robot-intelligence.md](../../generated/theme-robot-intelligence.md)、賭けの構造化は [generated/asi-hard-bet.md](../../generated/asi-hard-bet.md)。
+
 ## 1. 何が変わるのか：汎用物理知能と物理RSI
 
 Letter 5 の中心主張は、**ロボティクスはハードウェアではなくソフトウェア（汎用物理知能）の問題**だという点にある。任意のハードへ汎用モデルを載せられれば、数億〜数十億台規模の「ロボット建屋」が始まる（Letter 5 IId, pp. 106–109）[^source-1]。これは既存のロボット像を次のように変える。
@@ -153,7 +155,8 @@ Letter 5 の中心主張は、**ロボティクスはハードウェアではな
 ## 関連ノート
 
 - [Big Theme Radar](../big-themes.md)
-- [AI研究開発の自動化](ai-rd-automation.md) · [メモリ・推論計算の詰まり](memory-and-inference-compute.md) · [電力・供給曲線の代替](power-and-substitution.md)
+- [ASIへのハードベット](../asi-hard-bet.md)
+- [AI研究開発の自動化](ai-rd-automation.md) · [メモリ・推論計算の詰まり](memory-and-inference-compute.md) · [電力・供給曲線の代替](power-and-substitution.md) · [ASIによる陳腐化と新しい希少性](asi-obsolescence-and-new-scarcity.md)
 - [Letter 5の判断構造と原典外への適用](../cash-before-obsolescence.md)（Symbotic の節を含む）
 - [HBM・電力・スポット計算量の供給制約整理](../hbm-and-power-bottlenecks.md)
 - [構造化テーマビュー（生成）](../../generated/theme-robot-intelligence.md) · [構造化テーマレーダー](../../generated/theme-radar.md)

@@ -17,3 +17,4 @@ x-aschenbrenner-rules-version: "1"
 ## 関連テーマ（主層）
 
 * [電力・供給曲線の代替](theme-power-and-substitution.md)
+* [ASIによる陳腐化と新しい希少性](theme-asi-obsolescence-and-new-scarcity.md)

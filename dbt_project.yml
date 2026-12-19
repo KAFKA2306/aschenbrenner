@@ -105,3 +105,27 @@ seeds:
         target_kind: varchar
         target_id: varchar
         relation: varchar
+    asi_bet:
+      +column_types:
+        bet_id: varchar
+        status: varchar
+        decision_cutoff: date
+        research_note: varchar
+    asi_bet_claims:
+      +column_types:
+        claim_id: varchar
+        bet_id: varchar
+        evidence_status: varchar
+    asi_bet_falsifiers:
+      +column_types:
+        falsifier_id: varchar
+        bet_id: varchar
+        linked_claim_id: varchar
+        falsifier_status: varchar
+        evidence_status: varchar
+    theme_bet_links:
+      +column_types:
+        link_id: varchar
+        theme_id: varchar
+        bet_id: varchar
+        claim_id: varchar

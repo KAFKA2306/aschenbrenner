@@ -44,6 +44,8 @@ sources:
 
 判断時点は 2026-11-24、一次証拠は 2026-11-23 までに公表されたものに限る。
 
+**ASIへのハードベットとの接続**：このテーマは [ASIへのハードベット](../asi-hard-bet.md) のクレーム `new-scarcity-migration`（新しい希少性・制約への利益移動）と `ai-infrastructure-demand`（AI計算・メモリ・電力インフラの需要と投資の拡大）に接続する。研究の流れ（拾う → テーマ化 → 反証可能 → 順位 → 企業で検証 → 更新）では、メモリ・推論計算のボトルネックをテーマとして定義し、一次証拠が最も揃う反面、既存比較が `hold` のため企業検証の入力を埋める段階にある。テーマの順位は賭けから自動決定せず、`seeds/themes.csv` の調査優先度と本ブリーフの一次証拠で決める。構造化ビューは [generated/theme-memory-and-inference-compute.md](../../generated/theme-memory-and-inference-compute.md)、賭けの構造化は [generated/asi-hard-bet.md](../../generated/asi-hard-bet.md)。
+
 ## 1. 何が変わるのか
 
 - **計算量シフト**：強化学習と長時間エージェント推論がフロンティアラボ計算量の約87%（4Q26、事前学習13%）を占める。メモリ帯域・容量の原単位が急増する（Letter 5 IIb, pp. 86–97; IIb Fig. 47, p. 89）[^source-1]。
@@ -95,7 +97,8 @@ sources:
 ## 関連ノート
 
 - [Big Theme Radar](../big-themes.md)
-- [ロボットのかしこさ](robot-intelligence.md) · [AI研究開発の自動化](ai-rd-automation.md) · [電力・供給曲線の代替](power-and-substitution.md)
+- [ASIへのハードベット](../asi-hard-bet.md)
+- [ロボットのかしこさ](robot-intelligence.md) · [AI研究開発の自動化](ai-rd-automation.md) · [電力・供給曲線の代替](power-and-substitution.md) · [ASIによる陳腐化と新しい希少性](asi-obsolescence-and-new-scarcity.md)
 - [Letter 5の判断構造と原典外への適用](../cash-before-obsolescence.md)
 - [HBM・電力・スポット計算量の供給制約整理](../hbm-and-power-bottlenecks.md)
 - [構造化テーマビュー（生成）](../../generated/theme-memory-and-inference-compute.md) · [構造化テーマレーダー](../../generated/theme-radar.md)

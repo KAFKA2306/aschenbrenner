@@ -16,3 +16,9 @@ power-link-power-generation,power-and-substitution,constraint_node,power-generat
 power-link-spot-compute,power-and-substitution,constraint_node,spot-compute-capacity,固定契約から変動価格への移動
 power-link-lead-time,power-and-substitution,hypothesis,lead-time-bottleneck,因果メカニズム（増産の遅れと価格決定力）
 power-link-supply-substitution,power-and-substitution,hypothesis,supply-curve-substitution,供給曲線上の代替
+asi-link-frontier-shift,asi-obsolescence-and-new-scarcity,hypothesis,frontier-shift-obsolescence,因果メカニズム（フロンティア更新と陳腐化）
+asi-link-accelerator-design,asi-obsolescence-and-new-scarcity,constraint_node,accelerator-design-ip,設計IP・互換優位の陳腐化（制約ノード）
+asi-link-hbm-capacity,asi-obsolescence-and-new-scarcity,constraint_node,hbm-capacity,新しい希少性の候補（HBM認定能力）
+asi-link-spot-compute,asi-obsolescence-and-new-scarcity,constraint_node,spot-compute-capacity,固定契約から変動価格・陳腐化前回収へ（制約ノード）
+asi-link-power-generation,asi-obsolescence-and-new-scarcity,constraint_node,power-generation-capacity,新しい希少性の候補（電力・代替電源）
+asi-link-memory-capture,asi-obsolescence-and-new-scarcity,application,memory-capture,既存の適用例（SK hynix / NVIDIA、保留）

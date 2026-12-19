@@ -18,6 +18,7 @@ PREFIX = "x-aschenbrenner-"
 ALLOWED_TYPES = {"Research", "ConstraintStudy", "ThesisReview"}
 ALLOWED_POLARITIES = {"support", "extend", "qualify", "refute", "background"}
 ALLOWED_THEME_STATUSES = {"有力・保留", "保留", "確認済み", "反証", "終了"}
+ALLOWED_BET_STATUSES = {"方向仮説・未検証", "有力・未確認", "確認済み", "反証", "終了"}
 ALLOWED_EVIDENCE_STATUSES = {
     "confirmed_primary", "partial_primary", "indirect_primary",
     "external_claim", "inference", "unconfirmed",
@@ -33,6 +34,15 @@ THEME_FIELDS = {
     "theme_falsifiers.csv": "falsifier_id,theme_id,falsifier,linked_observable_id,falsifier_status,evidence_status",
     "theme_knowledge_links.csv": "link_id,theme_id,target_kind,target_id,relation",
 }
+ASI_BET_FIELDS = {
+    "asi_bet.csv": "bet_id,statement,status,decision_cutoff,source_anchors,what_would_refute,"
+                   "next_review_trigger,research_note",
+    "asi_bet_claims.csv": "claim_id,bet_id,label,claim,evidence_status,supporting_observations,"
+                          "falsify_condition,next_primary_source,next_check",
+    "asi_bet_falsifiers.csv": "falsifier_id,bet_id,linked_claim_id,falsifier,falsifier_status,evidence_status",
+    "theme_bet_links.csv": "link_id,theme_id,bet_id,claim_id,relation",
+}
+ALL_SEED_FIELDS = {**THEME_FIELDS, **ASI_BET_FIELDS}
 
 
 class UniqueLoader(yaml.SafeLoader):
@@ -136,7 +146,7 @@ def lint_evidence_seed():
 
 
 def seed_rows(name):
-    fields = THEME_FIELDS[name].split(",")
+    fields = ALL_SEED_FIELDS[name].split(",")
     with (ROOT / "seeds" / name).open(encoding="utf-8", newline="") as source:
         reader = csv.DictReader(source, strict=True)
         if reader.fieldnames != fields:
@@ -263,6 +273,121 @@ def lint_themes(study_cutoffs):
     return len(themes)
 
 
+def lint_asi_bet(study_cutoffs_by_path, theme_set):
+    bets = seed_rows("asi_bet.csv")
+    bet_ids = []
+    for row in bets:
+        bet_id = row["bet_id"]
+        if not re.fullmatch("[a-z][a-z0-9-]*", bet_id) or bet_id in bet_ids:
+            sys.exit(f"asi_bet.csv: invalid or duplicate bet_id {bet_id}")
+        bet_ids.append(bet_id)
+        if row["status"] not in ALLOWED_BET_STATUSES:
+            sys.exit(f"asi_bet.csv:{bet_id}: invalid status")
+        cutoff = ordinal(row["decision_cutoff"])
+        note = row["research_note"]
+        if not (ROOT / note).is_file():
+            sys.exit(f"asi_bet.csv:{bet_id}: research_note must exist at {note}")
+        if note not in study_cutoffs_by_path:
+            sys.exit(f"asi_bet.csv:{bet_id}: research_note must be an OKF study note")
+        if study_cutoffs_by_path[note] != cutoff:
+            sys.exit(f"asi_bet.csv:{bet_id}: decision_cutoff must equal research note cutoff date")
+        text = " ".join(row[f] for f in ("statement", "source_anchors", "what_would_refute", "next_review_trigger"))
+        if "%" in text or "確率" in text:
+            sys.exit(f"asi_bet.csv:{bet_id}: bet metadata must not assert probabilities")
+        if re.search(r"\d{4}-\d{2}-\d{2}", row["next_review_trigger"]):
+            sys.exit(f"asi_bet.csv:{bet_id}: next_review_trigger must not pin an ISO arrival date")
+    if not bet_ids:
+        sys.exit("asi_bet.csv: at least one bet is required")
+    bet_set = set(bet_ids)
+
+    claims = seed_rows("asi_bet_claims.csv")
+    claim_map = {}
+    for row in claims:
+        claim_id = row["claim_id"]
+        if not re.fullmatch("[a-z][a-z0-9-]*", claim_id) or claim_id in claim_map:
+            sys.exit(f"asi_bet_claims.csv: invalid or duplicate claim_id {claim_id}")
+        if row["bet_id"] not in bet_set:
+            sys.exit(f"asi_bet_claims.csv:{claim_id}: unknown bet_id")
+        if row["evidence_status"] not in ALLOWED_EVIDENCE_STATUSES:
+            sys.exit(f"asi_bet_claims.csv:{claim_id}: invalid evidence_status")
+        if re.search(r"\d{4}-\d{2}-\d{2}", row["next_check"]):
+            sys.exit(f"asi_bet_claims.csv:{claim_id}: next_check must not pin an ISO arrival date")
+        text = " ".join(row[f] for f in (
+            "label", "claim", "supporting_observations", "falsify_condition",
+            "next_primary_source", "next_check"))
+        if "%" in text or "確率" in text:
+            provenance = row["supporting_observations"] + " " + row["falsify_condition"]
+            if "Letter 5" not in provenance and "原典" not in provenance and "一次開示" not in provenance:
+                sys.exit(f"asi_bet_claims.csv:{claim_id}: probability/percentage lacks source provenance")
+        claim_map[claim_id] = row
+
+    falsifiers = seed_rows("asi_bet_falsifiers.csv")
+    falsifier_ids = set()
+    claims_with_falsifier = set()
+    open_by_bet = {bet_id: 0 for bet_id in bet_set}
+    for row in falsifiers:
+        falsifier_id = row["falsifier_id"]
+        if not re.fullmatch("[a-z][a-z0-9-]*", falsifier_id) or falsifier_id in falsifier_ids:
+            sys.exit(f"asi_bet_falsifiers.csv: invalid or duplicate falsifier_id {falsifier_id}")
+        falsifier_ids.add(falsifier_id)
+        if row["bet_id"] not in bet_set:
+            sys.exit(f"asi_bet_falsifiers.csv:{falsifier_id}: unknown bet_id")
+        claim = claim_map.get(row["linked_claim_id"])
+        if claim is None or claim["bet_id"] != row["bet_id"]:
+            sys.exit(f"asi_bet_falsifiers.csv:{falsifier_id}: linked claim must belong to same bet")
+        if row["falsifier_status"] not in ALLOWED_FALSIFIER_STATUSES:
+            sys.exit(f"asi_bet_falsifiers.csv:{falsifier_id}: invalid falsifier_status")
+        if row["evidence_status"] not in ALLOWED_EVIDENCE_STATUSES:
+            sys.exit(f"asi_bet_falsifiers.csv:{falsifier_id}: invalid evidence_status")
+        if ("%" in row["falsifier"] or "確率" in row["falsifier"]) and not (
+                "Letter 5" in row["falsifier"] or "原典" in row["falsifier"]
+                or "一次開示" in row["falsifier"]):
+            sys.exit(f"asi_bet_falsifiers.csv:{falsifier_id}: probability/percentage lacks source provenance")
+        claims_with_falsifier.add(row["linked_claim_id"])
+        if row["falsifier_status"] == "open":
+            open_by_bet[row["bet_id"]] += 1
+
+    for bet_id in sorted(bet_set):
+        if not any(row["bet_id"] == bet_id for row in claim_map.values()):
+            sys.exit(f"asi_bet.csv:{bet_id}: at least one claim is required")
+        if open_by_bet[bet_id] == 0:
+            sys.exit(f"asi_bet.csv:{bet_id}: at least one open falsifier is required")
+    for claim_id in sorted(claim_map):
+        if claim_id not in claims_with_falsifier:
+            sys.exit(f"asi_bet_claims.csv:{claim_id}: at least one falsifier is required")
+
+    links = seed_rows("theme_bet_links.csv")
+    link_ids = set()
+    seen = set()
+    themes_with_link = set()
+    bets_with_link = set()
+    for row in links:
+        link_id = row["link_id"]
+        if not re.fullmatch("[a-z][a-z0-9-]*", link_id) or link_id in link_ids:
+            sys.exit(f"theme_bet_links.csv: invalid or duplicate link_id {link_id}")
+        link_ids.add(link_id)
+        if row["theme_id"] not in theme_set:
+            sys.exit(f"theme_bet_links.csv:{link_id}: unknown theme_id")
+        if row["bet_id"] not in bet_set:
+            sys.exit(f"theme_bet_links.csv:{link_id}: unknown bet_id")
+        claim = claim_map.get(row["claim_id"])
+        if claim is None or claim["bet_id"] != row["bet_id"]:
+            sys.exit(f"theme_bet_links.csv:{link_id}: linked claim must belong to same bet")
+        triple = (row["theme_id"], row["bet_id"], row["claim_id"])
+        if triple in seen:
+            sys.exit(f"theme_bet_links.csv:{link_id}: duplicate theme bet link")
+        seen.add(triple)
+        themes_with_link.add(row["theme_id"])
+        bets_with_link.add(row["bet_id"])
+    for theme_id in sorted(theme_set):
+        if theme_id not in themes_with_link:
+            sys.exit(f"themes.csv:{theme_id}: at least one ASI bet claim link is required")
+    for bet_id in sorted(bet_set):
+        if bet_id not in bets_with_link:
+            sys.exit(f"asi_bet.csv:{bet_id}: at least one theme link is required")
+    return len(bets)
+
+
 def main():
     paths = sorted((ROOT / "research").rglob("*.md"))
     notes = [p for p in paths if p.name not in {"index.md", "log.md"}]
@@ -273,7 +398,7 @@ def main():
     inputs = {row["question_id"]: row for row in rows}
     if len(inputs) != len(rows):
         sys.exit("Duplicate dbt question ID")
-    seen_research, seen_studies, study_cutoffs = set(), set(), {}
+    seen_research, seen_studies, study_cutoffs, study_cutoffs_by_path = set(), set(), {}, {}
     for path in notes:
         try:
             note_type, ident, cutoff = lint(path)
@@ -288,6 +413,7 @@ def main():
                     raise ValueError(f"duplicate study ID: {ident}")
                 seen_studies.add(ident)
                 study_cutoffs[ident] = cutoff
+                study_cutoffs_by_path[path.relative_to(ROOT).as_posix()] = cutoff
         except (KeyError, ValueError, TypeError, OSError, yaml.YAMLError) as error:
             sys.exit(f"{path.relative_to(ROOT)}: {error}")
     if missing := inputs.keys() - seen_research:
@@ -295,8 +421,9 @@ def main():
     lint_reviews(seen_research)
     lint_evidence_seed()
     theme_count = lint_themes(study_cutoffs)
+    bet_count = lint_asi_bet(study_cutoffs_by_path, seed_ids("themes.csv", "theme_id"))
     print(f"{len(seen_research)} Research, {len(seen_studies)} study note(s), "
-          f"{len(rows)} dbt input(s), {theme_count} theme(s): pass")
+          f"{len(rows)} dbt input(s), {theme_count} theme(s), {bet_count} bet(s): pass")
 
 
 if __name__ == "__main__":
