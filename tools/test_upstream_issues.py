@@ -70,35 +70,43 @@ def run_main(argv, runner):
 
 
 class RegistryTests(unittest.TestCase):
-    def test_real_registry_loads_four_gaps(self):
+    def test_real_registry_covers_multiple_themes_with_primary_flagship(self):
         gaps = tool.load_gaps()
-        self.assertEqual(len(gaps), 4)
         self.assertEqual(
-            list(gaps),
-            [
-                "memory-capex-cash-parity",
-                "memory-qualified-capacity",
+            set(gaps),
+            {
+                "robot-physical-ai-observations",
+                "frontier-lab-model-generation-economics",
                 "memory-product-invested-cash",
-                "memory-contract-price-terms",
-            ],
+                "power-equipment-contract-economics",
+                "ai-asset-life-impairment",
+            },
         )
         for gap in gaps.values():
             self.assertTrue(gap["acceptance_criteria"])
             self.assertTrue(gap["evidence_url"].startswith("https://"))
+        theme_ids = {gap["theme_id"] for gap in gaps.values()}
+        self.assertGreaterEqual(len(theme_ids), 5)
+        self.assertIn("robot-intelligence", theme_ids)
+
+    @staticmethod
+    def memory_row():
+        return dict(next(
+            row for row in tool._read_csv(tool.GAPS)
+            if row["gap_id"] == "memory-product-invested-cash"
+        ))
 
     def test_invalid_reference_is_rejected(self):
-        rows = list(tool._read_csv(tool.GAPS))
-        broken = dict(rows[0])
+        broken = self.memory_row()
         broken["observable_id"] = "does-not-exist"
         with self.assertRaisesRegex(tool.GapValidationError, "unknown observable_id"):
             tool.validate_gaps(
                 [broken], {"memory-and-inference-compute"},
-                {"mem-o2-qualified-capacity": "memory-and-inference-compute"},
+                {"mem-o3-post-investment-cash": "memory-and-inference-compute"},
             )
 
     def test_theme_mismatch_is_rejected(self):
-        rows = list(tool._read_csv(tool.GAPS))
-        broken = dict(rows[0])
+        broken = self.memory_row()
         broken["theme_id"] = "robot-intelligence"
         with self.assertRaisesRegex(tool.GapValidationError, "belongs to"):
             tool.validate_gaps(
@@ -107,29 +115,20 @@ class RegistryTests(unittest.TestCase):
             )
 
     def test_missing_field_is_rejected(self):
-        rows = list(tool._read_csv(tool.GAPS))
-        broken = dict(rows[0])
+        broken = self.memory_row()
         broken["why_needed"] = ""
         with self.assertRaisesRegex(tool.GapValidationError, "why_needed is empty"):
             tool.validate_gaps(
                 [broken], {"memory-and-inference-compute"},
-                {
-                    "mem-o3-post-investment-cash": "memory-and-inference-compute",
-                    "mem-o2-qualified-capacity": "memory-and-inference-compute",
-                    "mem-o1-contract-price-cap": "memory-and-inference-compute",
-                },
+                {"mem-o3-post-investment-cash": "memory-and-inference-compute"},
             )
 
     def test_duplicate_gap_id_is_rejected(self):
-        rows = list(tool._read_csv(tool.GAPS))
+        row = self.memory_row()
         with self.assertRaisesRegex(tool.GapValidationError, "duplicate gap_id"):
             tool.validate_gaps(
-                [rows[0], rows[0]], {"memory-and-inference-compute"},
-                {
-                    "mem-o3-post-investment-cash": "memory-and-inference-compute",
-                    "mem-o2-qualified-capacity": "memory-and-inference-compute",
-                    "mem-o1-contract-price-cap": "memory-and-inference-compute",
-                },
+                [row, row], {"memory-and-inference-compute"},
+                {"mem-o3-post-investment-cash": "memory-and-inference-compute"},
             )
 
     def test_unknown_gap_selection_fails(self):
@@ -155,13 +154,13 @@ class RenderTests(unittest.TestCase):
 
     def test_empty_related_issues_renders_none(self):
         template = tool.TEMPLATE.read_text(encoding="utf-8")
-        gap = dict(tool.load_gaps()["memory-capex-cash-parity"])
+        gap = dict(tool.load_gaps()["memory-product-invested-cash"])
         gap["related_issues"] = ""
         body = tool.render_issue(template, gap)
         self.assertIn("- 関連する既存Issue: なし", body)
 
     def test_template_unknown_placeholder_fails(self):
-        gap = tool.load_gaps()["memory-capex-cash-parity"]
+        gap = tool.load_gaps()["memory-product-invested-cash"]
         broken = tool.TEMPLATE.read_text(encoding="utf-8") + "\n{{unknown}}\n"
         with self.assertRaisesRegex(tool.GapValidationError, "unknown placeholders"):
             tool.render_issue(broken, gap)
@@ -176,16 +175,20 @@ class DryRunTests(unittest.TestCase):
         self.assertEqual(code, 0, err)
         payload = json.loads(out)
         self.assertEqual(payload["mode"], "dry-run")
-        self.assertEqual(len(payload["gaps"]), 4)
+        gaps = tool.load_gaps()
+        self.assertEqual(len(payload["gaps"]), len(gaps))
         self.assertTrue(all(g["body_chars"] > 200 for g in payload["gaps"]))
+        ranks = [g["theme_rank"] for g in payload["gaps"]]
+        self.assertEqual(ranks, sorted(ranks))
+        self.assertTrue(all(rank is not None for rank in ranks))
 
     def test_single_gap_dry_run_prints_rendered_body(self):
         code, out, err = run_main(
-            ["--gap", "memory-capex-cash-parity"],
+            ["--gap", "memory-product-invested-cash"],
             lambda args: (_ for _ in ()).throw(AssertionError("gh called")),
         )
         self.assertEqual(code, 0, err)
-        self.assertTrue(out.startswith(tool.marker("memory-capex-cash-parity")))
+        self.assertTrue(out.startswith(tool.marker("memory-product-invested-cash")))
         self.assertIn("## 完了条件", out)
 
     def test_bad_gap_returns_nonzero(self):
@@ -200,8 +203,9 @@ class ApplyTests(unittest.TestCase):
         code, out, err = run_main(["--apply", "--json"], fake)
         self.assertEqual(code, 0, err)
         first = json.loads(out)["gaps"]
-        self.assertEqual([row["action"] for row in first], ["created"] * 4)
-        self.assertEqual(fake.creates, 4)
+        count = len(tool.load_gaps())
+        self.assertEqual([row["action"] for row in first], ["created"] * count)
+        self.assertEqual(fake.creates, count)
         for call in fake.calls:
             if call[:3] == ["gh", "issue", "create"]:
                 self.assertIn("--body-file", call)
@@ -209,14 +213,14 @@ class ApplyTests(unittest.TestCase):
         code, out, err = run_main(["--apply", "--json"], fake)
         self.assertEqual(code, 0, err)
         second = json.loads(out)["gaps"]
-        self.assertEqual([row["action"] for row in second], ["skipped_existing"] * 4)
-        self.assertEqual(fake.creates, 4)
+        self.assertEqual([row["action"] for row in second], ["skipped_existing"] * count)
+        self.assertEqual(fake.creates, count)
         body = fake.issues["KAFKA2306/semiconductor-earnings-model"][0]["body"]
         self.assertIn("## 欠けている観測", body)
-        self.assertIn("Micron", body)
+        self.assertIn("Physical AI", body)
 
     def test_closed_existing_issue_is_skipped_not_reopened(self):
-        gap = tool.load_gaps()["memory-capex-cash-parity"]
+        gap = tool.load_gaps()["memory-product-invested-cash"]
         fake = FakeGh({
             gap["upstream_repo"]: [{
                 "number": 7,
@@ -237,7 +241,7 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(fake.edits, 0)
 
     def test_sync_existing_updates_only_open_issue_when_requested(self):
-        gap = tool.load_gaps()["memory-capex-cash-parity"]
+        gap = tool.load_gaps()["memory-product-invested-cash"]
         template = tool.TEMPLATE.read_text(encoding="utf-8")
         expected = tool.render_issue(template, gap)
         open_issue = {

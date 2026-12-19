@@ -92,12 +92,12 @@ semiconductor-earnings-model の公開 Gold API を直接読み、dbt で Micron
 mise run upstream-issues
 ```
 
-`seeds/upstream_data_gaps.csv` に、気になるが上流の公開データにない観測（テーマID・観測ID・欠けている観測・なぜ要るか・いま観測できていること・期待する出力・完了条件・欠測確認日・根拠URL）を1行1件で登録する。通常実行はドライランで、`templates/upstream-data-gap.md` からIssue本文を決定的にレンダリングし、`gh` もネットワークも呼ばない。LLM呼び出しもない。本文は `--gap <gap_id>` で確認でき、`--json` で全件を機械可読に出力する。
+`seeds/upstream_data_gaps.csv` に、気になるが上流の公開データにない観測（テーマID・観測ID・欠けている観測・なぜ要るか・いま観測できていること・期待する出力・完了条件・欠測確認日・根拠URL）を1行1件で登録する。登録は特定テーマの細部に偏らず、テーマの大きさ・順位に照らして判定を動かす観測を優先し、複数テーマにまたがるようにする。通常実行はドライランで、`themes.csv` のテーマ順位順（順位はコードに固定しない）に並べ、`templates/upstream-data-gap.md` からIssue本文を決定的にレンダリングする。`gh` もネットワークも呼ばず、LLM呼び出しもない。本文は `--gap <gap_id>` で確認でき、`--json` でテーマ順位・状態つきの全件を機械可読に出力する。
 
 ```sh
 mise run upstream-issues -- --apply
 ```
 
-`--apply` で `upstream_repo` のIssueを `gh issue create` で起票する。各本文の先頭には `<!-- aschenbrenner-upstream-gap: <gap_id> -->` の隠しマーカーを置き、既存のopen/closed Issueに同じマーカーがあれば重複起票せずスキップする。`--sync-existing` を付けた場合だけ、既存open Issueの本文がテンプレート出力と違うときに更新する（closedは触らない）。`mise run check` は、CSVのテーマ・観測参照をdbtテストで、レンダリング・重複判定・作成引数をオフラインのユニットテストで検証する。
+`--apply` で `upstream_repo` のIssueを `gh issue create` で起票する。各本文の先頭には `<!-- aschenbrenner-upstream-gap: <gap_id> -->` の隠しマーカーを置き、既存のopen/closed Issueに同じマーカーがあれば重複起票せずスキップする。`--sync-existing` を付けた場合だけ、既存open Issueの本文がテンプレート出力と違うときに更新する（closedは触らない）。`mise run check` は、CSVのテーマ・観測参照をdbtテストで、レンダリング・重複判定・作成引数・テーマ順位順の並びをオフラインのユニットテストで検証する。
 
 上流で解くべきデータ取得・実装はここでは行わない。欠測を上流のデータ契約に沿った依頼として渡し、`missing` と `not_disclosed`、一次開示の範囲、既存取得経路の利用を完了条件に含めることがこの仕組みの役割である。

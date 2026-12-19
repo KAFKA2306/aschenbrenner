@@ -140,6 +140,18 @@ def validate_gaps(
     return gaps
 
 
+def load_theme_meta(path: Path = THEMES) -> dict[str, dict[str, object]]:
+    with path.open(encoding="utf-8", newline="") as source:
+        return {
+            row["theme_id"]: {
+                "rank": int(row["rank"]),
+                "status": row["status"],
+                "name": row["name"],
+            }
+            for row in csv.DictReader(source)
+        }
+
+
 def load_gaps(
     path: Path = GAPS,
     themes_path: Path = THEMES,
@@ -197,14 +209,34 @@ def render_issue(template: str, gap: dict[str, str]) -> str:
 
 
 def select_gaps(
-    gaps: dict[str, dict[str, str]], requested: list[str] | None
+    gaps: dict[str, dict[str, str]],
+    requested: list[str] | None,
+    theme_meta: dict[str, dict[str, object]] | None = None,
 ) -> list[dict[str, str]]:
-    if not requested:
-        return list(gaps.values())
-    unknown = [gap_id for gap_id in requested if gap_id not in gaps]
-    if unknown:
-        raise GapValidationError("unknown gap_id: " + ", ".join(unknown))
-    return [gaps[gap_id] for gap_id in requested]
+    if requested:
+        unknown = [gap_id for gap_id in requested if gap_id not in gaps]
+        if unknown:
+            raise GapValidationError("unknown gap_id: " + ", ".join(unknown))
+        return [gaps[gap_id] for gap_id in requested]
+    items = list(gaps.values())
+    if theme_meta:
+        items.sort(key=lambda gap: (
+            int(theme_meta[gap["theme_id"]]["rank"]),
+            gap["gap_id"],
+        ))
+    return items
+
+
+def theme_fields(
+    gap: dict[str, str], theme_meta: dict[str, dict[str, object]] | None
+) -> dict[str, object]:
+    meta = (theme_meta or {}).get(gap["theme_id"], {})
+    return {
+        "theme_id": gap["theme_id"],
+        "theme_rank": meta.get("rank"),
+        "theme_status": meta.get("status"),
+        "theme_name": meta.get("name"),
+    }
 
 
 def find_existing_issue(
@@ -331,6 +363,7 @@ def apply_gaps(
     items: list[tuple[dict[str, str], str]],
     runner=run_command,
     sync_existing: bool = False,
+    theme_meta: dict[str, dict[str, object]] | None = None,
 ) -> list[dict[str, object]]:
     issues_by_repo: dict[str, list[dict[str, object]]] = {}
     results: list[dict[str, object]] = []
@@ -355,6 +388,7 @@ def apply_gaps(
                 synced = True
             results.append({
                 "gap_id": gap["gap_id"],
+                **theme_fields(gap, theme_meta),
                 "upstream_repo": repo,
                 "title": gap["title"],
                 "action": action,
@@ -376,6 +410,7 @@ def apply_gaps(
         })
         results.append({
             "gap_id": gap["gap_id"],
+            **theme_fields(gap, theme_meta),
             "upstream_repo": repo,
             "title": gap["title"],
             "action": "created",
@@ -403,26 +438,28 @@ def main(argv: list[str] | None = None, runner=run_command) -> int:
     args = build_parser().parse_args(argv)
     try:
         gaps = load_gaps()
-        selected = select_gaps(gaps, args.gap)
+        theme_meta = load_theme_meta()
+        selected = select_gaps(gaps, args.gap, theme_meta)
         template = TEMPLATE.read_text(encoding="utf-8")
         items = [(gap, render_issue(template, gap)) for gap in selected]
         if args.apply:
             results = apply_gaps(items, runner=runner,
-                                 sync_existing=args.sync_existing)
+                                 sync_existing=args.sync_existing,
+                                 theme_meta=theme_meta)
             payload = {"mode": "apply", "gaps": results}
             if args.json:
                 print(json.dumps(payload, ensure_ascii=False, indent=2))
             else:
                 for row in results:
                     state = f" ({row['state']})" if row["state"] else ""
-                    print(f"{row['gap_id']}: {row['action']}{state} {row['issue_url']}")
+                    print(f"#{row['theme_rank']} {row['gap_id']}: {row['action']}{state} {row['issue_url']}")
             return 0
         payload = {
             "mode": "dry-run",
             "gaps": [{
                 "gap_id": gap["gap_id"],
+                **theme_fields(gap, theme_meta),
                 "upstream_repo": gap["upstream_repo"],
-                "theme_id": gap["theme_id"],
                 "observable_id": gap["observable_id"],
                 "title": gap["title"],
                 "body_chars": len(body),
@@ -435,9 +472,13 @@ def main(argv: list[str] | None = None, runner=run_command) -> int:
         elif args.gap and len(items) == 1:
             print(items[0][1], end="")
         else:
-            print(f"dry-run: {len(items)} gap(s); gh not called")
+            print(f"dry-run: {len(items)} gap(s); gh not called; ordered by themes.csv rank")
             for gap, body in items:
-                print(f"{gap['gap_id']}\t{gap['upstream_repo']}\t{len(body)} chars\t{gap['title']}")
+                meta = theme_fields(gap, theme_meta)
+                print(
+                    f"#{meta['theme_rank']} {gap['theme_id']} [{meta['theme_status']}]"
+                    f"\t{gap['gap_id']}\t{len(body)} chars\t{gap['title']}"
+                )
             print("Preview one body: --gap <gap_id> or --json; create missing issues: --apply")
         return 0
     except (GapValidationError, RuntimeError, OSError) as error:
