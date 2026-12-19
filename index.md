@@ -8,6 +8,8 @@ description: ASIが引き起こす技術の大転換から次の時代の投資�
 
 **AGI は通過点にすぎない。我々は ASI（Artificial Superintelligence）に賭ける。次の時代を定義する投資テーマは何か。** 需要が伸びるだけではテーマにならない。ASI が何を希少にし、利益が誰から誰へ移り、誰が払い、何が陳腐化するかを因果で描き、確認・反証の観測条件と次の一次資料を先に決める。ここは銘柄リストではなく、テーマを発見・反証・更新するための入口である。ASI への賭けは検証前の方向仮説であり、確認済みの事実として扱わない。
 
+全テーマで、**次の1単位（ロボット1台、計算クラスター、モデル世代、電力供給、資本投下）を利益が出る状態で動かすために何が足りなくなるか**と、**それを解いても誰がタダで配れるか**を問う。顧客が測る成果指標（例：ロボットの稼働1,000時間あたりの人の介入時間）と、無料配布を免れる堀まで確認する。
+
 ## まず読む
 
 - [ASIへのハードベット（構造化）｜AGIは通過点にすぎない：クレーム・証拠状態・反証条件・テーマ接続](generated/asi-hard-bet.md)
@@ -15,7 +17,7 @@ description: ASIが引き起こす技術の大転換から次の時代の投資�
 - [Big Theme Radar｜現在の5候補テーマ・順位・再順位条件・観測カレンダー](research/big-themes.md)
 - [構造化ビッグテーマ・レーダー｜順位・証拠状態・未確認観測（生成）](generated/theme-radar.md)
 - [MISSION｜ASIへの賭けと次の大テーマを定義する目的・不変条件・完成基準](MISSION.md)
-- [ロボットのかしこさ（Physical AI）｜旗艦テーマブリーフ](research/themes/robot-intelligence.md)
+- [ロボットのかしこさ（Physical AI）｜旗艦テーマブリーフ：次の1台を利益が出る状態で動かす機能と無料配布](research/themes/robot-intelligence.md)
 - [AI研究開発の自動化（Loop 1 RSI）](research/themes/ai-rd-automation.md)
 - [メモリ・推論計算の詰まり](research/themes/memory-and-inference-compute.md)
 - [電力・供給曲線の代替](research/themes/power-and-substitution.md)
@@ -24,7 +26,7 @@ description: ASIが引き起こす技術の大転換から次の時代の投資�
 
 ## いまの有力候補（2026-11-24 時点）
 
-判断時点は Letter 5 公表日の 2026-11-24、一次証拠は 2026-11-23 までに公表されたものに限る。順位は**調査優先度**であり、投資確信度ではない。状態はテーマ1が「本命」、テーマ2〜4が「有力」、テーマ5が「探索」であり、ここに示すのはテーマの順位と本命候補であって買いリストではない。個別企業はテーマ確認後に9軸で検証する。5テーマは ASI への賭けに照らした現在の候補であり、天井ではない。順位・状態は証拠で変え、新しいテーマは同じ手順で追加する。テーマ5は原典の主張と推論が中心で直接の一次証拠がないため状態を「探索」とし、確認済み・支持・買いとして扱わない。原典の外の次テーマは [テンプレート](templates/theme-brief.md) と [受け入れ手順](contract.md#原典の外の次テーマの受け入れ) でコード変更なしに追加できる。
+判断時点は Letter 5 公表日の 2026-11-24、一次証拠は 2026-11-23 までに公表されたものに限る。順位は**調査優先度**であり、投資確信度ではない。状態はテーマ1が「本命」、テーマ2〜4が「有力」、テーマ5が「探索」であり、ここに示すのはテーマの順位と本命候補であって買いリストではない。個別企業はテーマ確認後に9軸で検証する。5テーマは ASI への賭けに照らした現在の候補であり、天井ではない。順位・状態は証拠で変え、新しいテーマは同じ手順で追加する。テーマ5は原典の主張と推論が中心で直接の一次証拠がないため状態を「探索」とし、確認済み・支持・買いとして扱わない。各テーマは「次の1単位を利益が出る状態で動かす機能」と「解いても誰がタダで配れるか」を `seeds/theme_distribution.csv` に1行ずつ持ち、顧客が払う成果指標と残る堀を確認する。原典の外の次テーマは [テンプレート](templates/theme-brief.md) と [受け入れ手順](contract.md#原典の外の次テーマの受け入れ) でコード変更なしに追加できる。
 
 | 順位 | テーマ | 何が変わるか | 利益が移る先 | 最初に確認する観測 | 読む |
 | --- | --- | --- | --- | --- | --- |
@@ -37,7 +39,7 @@ description: ASIが引き起こす技術の大転換から次の時代の投資�
 ## 読み方：テーマから個別企業へ
 
 1. **ASIへのハードベットで検証条件を確認する**：[ASIへのハードベット（構造化）](generated/asi-hard-bet.md) で、方向仮説・未検証のクレーム、証拠状態、反証条件、次の一次資料、テーマとの接続を確認する。次に [big-themes.md](research/big-themes.md) で、5テーマの比較、なぜその順位か、何が観測されれば順位が入れ替わるかを確認する。構造化された順位・証拠状態・未確認の観測・ギャップは [generated/theme-radar.md](generated/theme-radar.md) にある。
-2. **テーマブリーフで因果と利益移動を追う**：各ブリーフは「大きな変化 → 因果メカニズム → スタック別の利益移動（誰が受け取り、誰が払い、何が代替・コモディティ化するか）→ ボトルネック → 確認／反証の観測条件 → 既知・織り込み・未確認 → 次の一次資料」で構成する。同じ内容を `generated/theme-<theme_id>.md`（例：[ロボット](generated/theme-robot-intelligence.md)、[ASIによる陳腐化と新しい希少性](generated/theme-asi-obsolescence-and-new-scarcity.md)）で構造化して確認できる。
+2. **テーマブリーフで因果と利益移動を追う**：各ブリーフは「大きな変化 → 因果メカニズム → スタック別の利益移動（誰が受け取り、誰が払い、何が代替・コモディティ化するか）→ 無料配布と価値捕捉（次の1単位を動かす機能・顧客が払う成果指標・解いても誰がタダで配れるか・残る堀）→ ボトルネック → 確認／反証の観測条件 → 既知・織り込み・未確認 → 次の一次資料」で構成する。同じ内容を `generated/theme-<theme_id>.md`（例：[ロボット](generated/theme-robot-intelligence.md)、[ASIによる陳腐化と新しい希少性](generated/theme-asi-obsolescence-and-new-scarcity.md)）で構造化して確認できる。
 3. **Letter 5 の判断構造と補助層に降りる**：[Letter 5の判断構造と原典外への適用](research/cash-before-obsolescence.md) で、[章ごとの索引](research/cash-before-obsolescence.md#letter-5の判断を章ごとにたどる)、NVIDIAとメモリの比較、原典外の適用例（Symbotic）を確認する。物理制約は [HBM・電力・スポット計算量の供給制約整理](research/hbm-and-power-bottlenecks.md)、因果仮説・制約ノード・適用例は [テーマ別構造化知識](generated/index.md) の補助層を使う。
 4. **判断を更新し、別のテーマへ広げる**：情報カットオフより前の証拠だけを使い、確認済み・欠けているもの・次に見る資料・判定が動く条件をセットで残す。新しい事実がない再実行では判断を書き換えない。同じ手順と構造を別産業のテーマに使い、自分で発見・検証・更新できるようにする。原典の外の次テーマは下の受け入れ口から追加する。
 
@@ -46,7 +48,7 @@ description: ASIが引き起こす技術の大転換から次の時代の投資�
 現在の5テーマは出発点であり、天井ではない。Letter 5 が扱っていない産業・技術・制度の変化も、同じ手順（拾う → テーマ化 → 反証可能 → 順位 → 企業で検証 → 更新）でテーマ化し、コードやテストを書き換えずに追加できる。6番目のテーマを根拠なく捏造せず、公開一次資料から新しい変化が立ち上がったときに次の手順で追加する。
 
 1. [テーマブリーフのテンプレート](templates/theme-brief.md) を `research/themes/<theme_id>.md` にコピーし、OKF frontmatter（`type: ThesisReview`、`id`、`x-aschenbrenner-cutoff-date`、HTTPS の sources と evidence の公表日 < 判断時点）と本文（大きな変化 → 因果 → 利益移動 → 観測・反証 → 既知・織り込み・未確認 → 次の一次資料 → ASIへのハードベットとの接続）を書く。
-2. `seeds/themes.csv` に一意な `theme_id`、連続した `rank`、正直な `status`、研究ノートと一致する `decision_cutoff`、`research_note` を追加する。`seeds/theme_stack_roles.csv`（4役割すべて）、`theme_observables.csv`（確認・反証・次の一次資料と時期）、`theme_falsifiers.csv`（未発動の反証条件）、`theme_knowledge_links.csv`（実在する補助層へのリンク）を同じスキーマで埋める。
+2. `seeds/themes.csv` に一意な `theme_id`、連続した `rank`、正直な `status`、研究ノートと一致する `decision_cutoff`、`research_note` を追加する。`seeds/theme_distribution.csv`（次の1単位を利益が出る状態で動かす機能・顧客が払う成果指標・無料配布の担い手/経路・残る堀・証拠状態・次の一次資料）、`seeds/theme_stack_roles.csv`（4役割すべて）、`theme_observables.csv`（確認・反証・次の一次資料と時期）、`theme_falsifiers.csv`（未発動の反証条件）、`theme_knowledge_links.csv`（実在する補助層へのリンク）を同じスキーマで埋める。
 3. `seeds/theme_bet_links.csv` で既存の ASI bet クレームに接続し、`mise run check` を実行する。詳細な契約と停止条件は [contract.md の原典の外の次テーマの受け入れ](contract.md#原典の外の次テーマの受け入れ) を見る。
 
 ## 証拠の見分け方

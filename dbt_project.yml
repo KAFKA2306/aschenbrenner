@@ -105,6 +105,17 @@ seeds:
         target_kind: varchar
         target_id: varchar
         relation: varchar
+    theme_distribution:
+      +column_types:
+        distribution_id: varchar
+        theme_id: varchar
+        scarce_function: varchar
+        payer_and_paid_outcome: varchar
+        free_distributor: varchar
+        free_distribution_route: varchar
+        remaining_moat: varchar
+        evidence_status: varchar
+        next_primary_source: varchar
     asi_bet:
       +column_types:
         bet_id: varchar

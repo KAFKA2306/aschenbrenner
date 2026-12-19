@@ -29,3 +29,6 @@ asi-f3-new-scarcity-commoditizes,asi-obsolescence-and-new-scarcity,"新しい希
 asi-f4-rates-stay-low,asi-obsolescence-and-new-scarcity,"実質割引率が上がらず、優位期間・経済寿命にも大きな短縮がない。",asi-o4-rate-and-horizon,open,inference
 asi-f5-physical-rsi-absent,asi-obsolescence-and-new-scarcity,"2028年以降も物理RSIが一次証拠で確認できず、物理資本の陳腐化が起きない。",asi-o5-physical-capital-obsolescence,open,external_claim
 asi-f6-pacing-stop,asi-obsolescence-and-new-scarcity,"安全ペーシング約2倍減速・全面停止テール約10%・規制・重大事故でASI進歩と陳腐化が止まる（Letter 5 Id–Ie）。",asi-o1-four-pillar-obsolescence,open,external_claim
+robot-f7-intervention-requires-specialists,robot-intelligence,介入時間が専任エンジニアや現場別の作り込みでしか減らず、拠点・機体・新人オペレーターを増やすほど人の出動が比例して増える。,robot-t7-intervention-hours,open,inference
+robot-f8-function-given-away-free,robot-intelligence,汎用モデルの標準機能・オープンウェイト・OEM同梱・クラウド抱き合わせが同等の介入時間削減を無料で配り、機能提供者の粗利・更新単価が残らない。,robot-t8-free-distribution,open,inference
+robot-f9-savings-pass-to-buyers,robot-intelligence,節減がコストプラス・競争入札・値引きで導入顧客に渡り、提供者の粗利・更新単価・超過現金に残らない。,robot-t8-free-distribution,open,inference

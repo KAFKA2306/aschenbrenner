@@ -39,3 +39,5 @@ asi-substitute,asi-obsolescence-and-new-scarcity,代替（増産・代替技術�
 asi-commoditized-four-pillars,asi-obsolescence-and-new-scarcity,知的財産・人的資本・経営能力・物理資本,commoditized,"ASIが知的財産・人的資本・経営能力を先に陳腐化させ、ロボット建屋が進めば物理資本の再調達原価も崩す。優位終了後の超過利益を当てにできない。",external_claim
 asi-commoditized-static-ip,asi-obsolescence-and-new-scarcity,静的IP・人的R&D労働・旧世代モデル,commoditized,"フロンティア更新が6か月単位になると、静的IP・人的R&D労働・旧世代モデル・設計/移植の互換優位の価値が早く失われる。",external_claim
 asi-commoditized-contract-upside,asi-obsolescence-and-new-scarcity,固定価格・上限付き契約の上振れ,commoditized,"固定価格・上限付き契約の上振れは顧客に返り、長期固定の計算枠・設備は陳腐化前の超過回収を取り込めない。",inference
+robot-distributor-substitute,robot-intelligence,無料配布するプラットフォーム（標準機能・同梱）,substitute,汎用モデルを標準機能・OEM同梱・クラウド抱き合わせで無料配布する事業者。介入時間削減を顧客へタダで届け、機能単体の売り手から粗利を抜く。,inference
+robot-channel-fleet-beneficiary,robot-intelligence,顧客チャネル・稼働fleet・現場データ,beneficiary,顧客チャネル、稼働fleetと現場データ、安全認証・サービス網を握る事業者が、標準機能化・オープン化後も更新・保守・供給で価値を受け取る。,inference

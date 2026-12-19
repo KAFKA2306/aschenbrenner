@@ -178,6 +178,20 @@ def load_theme_layer(root, hypotheses, nodes, cases):
             raise ValueError(f"{key}: duplicate theme knowledge link")
         seen_links.add(triple)
 
+    distributions = rows(root, "theme_distribution.csv",
+                        "distribution_id theme_id scarce_function payer_and_paid_outcome "
+                        "free_distributor free_distribution_route remaining_moat "
+                        "evidence_status next_primary_source")
+    distribution_themes = set()
+    for key, row in distributions.items():
+        if row["theme_id"] not in themes:
+            raise ValueError(f"{key}: unknown theme {row['theme_id']}")
+        if row["theme_id"] in distribution_themes:
+            raise ValueError(f"{key}: duplicate distribution row for {row['theme_id']}")
+        if row["evidence_status"] not in EVIDENCE_STATUSES:
+            raise ValueError(f"{key}: invalid evidence status")
+        distribution_themes.add(row["theme_id"])
+
     for theme_id in themes:
         theme_roles = [row for row in roles.values() if row["theme_id"] == theme_id]
         if {row["role"] for row in theme_roles} != set(ROLE_ORDER):
@@ -188,8 +202,10 @@ def load_theme_layer(root, hypotheses, nodes, cases):
             raise ValueError(f"{theme_id}: at least one falsifier is required")
         if not any(row["theme_id"] == theme_id for row in links.values()):
             raise ValueError(f"{theme_id}: at least one knowledge link is required")
+        if theme_id not in distribution_themes:
+            raise ValueError(f"{theme_id}: theme_distribution row is required")
 
-    return themes, roles, observables, falsifiers, links
+    return themes, roles, observables, falsifiers, links, distributions
 
 
 def load_bet_layer(root, themes):
@@ -364,7 +380,7 @@ def render(root):
     cases = rows(root, "hypothesis_applications.csv",
                  "application_id hypothesis_id subject alternative information_cutoff source_uri observation_status "
                  + " ".join(gap_fields), optional=gap_fields)
-    themes, roles, observables, falsifiers, links = load_theme_layer(root, hypotheses, nodes, cases)
+    themes, roles, observables, falsifiers, links, distributions = load_theme_layer(root, hypotheses, nodes, cases)
     bets, bet_claims, bet_falsifiers, bet_theme_links = load_bet_layer(root, themes)
 
     theme_keys = {theme_id: f"theme-{theme_id}" for theme_id in themes}
@@ -482,6 +498,7 @@ def render(root):
     bet_links_by_theme = {theme_id: [] for theme_id in themes}
     for row in bet_theme_links.values():
         bet_links_by_theme[row["theme_id"]].append(row)
+    distribution_by_theme = {row["theme_id"]: row for row in distributions.values()}
 
     role_rank = {role: index for index, role in enumerate(ROLE_ORDER)}
     kind_rank = {kind: index for index, kind in enumerate(TARGET_KIND_ORDER)}
@@ -652,6 +669,7 @@ def render(root):
             f'{escape(row["relation"])}'
             for row in bet_link_rows
         )
+        distribution = distribution_by_theme[theme_id]
         body = (
             f'**順位**: {int(theme["rank"])}位 / **状態**: {theme["status"]} / '
             f'**判断時点**: {theme["decision_cutoff"]}\n\n'
@@ -661,6 +679,14 @@ def render(root):
             '[Big Theme Radar](../research/big-themes.md)\n\n'
             f'**調査上の判定**: {READINESS_LABELS[summary["readiness"]]} / '
             f'**証拠の状態**: {GRADE_LABELS[summary["grade"]]}\n\n'
+            '## 無料配布・価値捕捉（解いても誰がタダで配れるか）\n\n'
+            f'* **次の1単位を利益が出る状態で動かす機能**: {escape(distribution["scarce_function"])}\n'
+            f'* **顧客が払う成果指標**: {escape(distribution["payer_and_paid_outcome"])}\n'
+            f'* **無料配布の担い手**: {escape(distribution["free_distributor"])}\n'
+            f'* **無料配布の経路**: {escape(distribution["free_distribution_route"])}\n'
+            f'* **残る堀**: {escape(distribution["remaining_moat"])}\n'
+            f'* **証拠状態**: {EVIDENCE_LABELS[distribution["evidence_status"]]}\n'
+            f'* **次の一次資料**: {escape(distribution["next_primary_source"])}\n\n'
             '## スタック別の利益移動\n\n'
             '| スタック層 | 役割 | メカニズム | 証拠状態 |\n'
             '| --- | --- | --- | --- |\n'
@@ -674,6 +700,7 @@ def render(root):
             '## 関連する構造化知識（補助層）\n\n'
             f'{link_lines}\n\n'
             '**構造化入力**: [themes.csv](../seeds/themes.csv) · '
+            '[theme_distribution.csv](../seeds/theme_distribution.csv) · '
             '[theme_stack_roles.csv](../seeds/theme_stack_roles.csv) · '
             '[theme_observables.csv](../seeds/theme_observables.csv) · '
             '[theme_falsifiers.csv](../seeds/theme_falsifiers.csv) · '
@@ -731,6 +758,9 @@ def render(root):
             + (f'{escape(" / ".join(open_labels))}' if open_labels else 'なし')
             + '\n'
             f'* **開いている反証条件**: {open_falsifiers}件 / 全{len(falsifiers_by_theme[theme_id])}件\n'
+            f'* **無料配布の担い手 / 残る堀**: '
+            f'{escape(distribution_by_theme[theme_id]["free_distributor"])} → '
+            f'{escape(distribution_by_theme[theme_id]["remaining_moat"])}\n'
             f'* **次の見直しトリガー**: {escape(theme["next_review_trigger"])}\n'
             f'* **研究ノート**: [{escape(theme["name"])}](../{theme["research_note"]})'
         )

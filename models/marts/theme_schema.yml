@@ -125,6 +125,36 @@ seeds:
         data_tests: [not_null]
       - name: relation
         data_tests: [not_null]
+  - name: theme_distribution
+    columns:
+      - name: distribution_id
+        data_tests: [unique, not_null]
+      - name: theme_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('themes')
+                field: theme_id
+      - name: scarce_function
+        data_tests: [not_null]
+      - name: payer_and_paid_outcome
+        data_tests: [not_null]
+      - name: free_distributor
+        data_tests: [not_null]
+      - name: free_distribution_route
+        data_tests: [not_null]
+      - name: remaining_moat
+        data_tests: [not_null]
+      - name: evidence_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['confirmed_primary', 'partial_primary', 'indirect_primary', 'external_claim', 'inference', 'unconfirmed']
+      - name: next_primary_source
+        data_tests: [not_null]
 models:
   - name: theme_observable_status
     columns:

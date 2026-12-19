@@ -33,6 +33,9 @@ THEME_FIELDS = {
                              "falsify_condition,evidence_status,next_primary_source,next_check",
     "theme_falsifiers.csv": "falsifier_id,theme_id,falsifier,linked_observable_id,falsifier_status,evidence_status",
     "theme_knowledge_links.csv": "link_id,theme_id,target_kind,target_id,relation",
+    "theme_distribution.csv": "distribution_id,theme_id,scarce_function,payer_and_paid_outcome,"
+                              "free_distributor,free_distribution_route,remaining_moat,"
+                              "evidence_status,next_primary_source",
 }
 ASI_BET_FIELDS = {
     "asi_bet.csv": "bet_id,statement,status,decision_cutoff,source_anchors,what_would_refute,"
@@ -261,6 +264,22 @@ def lint_themes(study_cutoffs):
         seen_links.add(triple)
         link_counts[row["theme_id"]] += 1
 
+    distributions = seed_rows("theme_distribution.csv")
+    distribution_ids = set()
+    distribution_themes = set()
+    for row in distributions:
+        distribution_id = row["distribution_id"]
+        if not re.fullmatch("[a-z][a-z0-9-]*", distribution_id) or distribution_id in distribution_ids:
+            sys.exit(f"theme_distribution.csv: invalid or duplicate distribution_id {distribution_id}")
+        distribution_ids.add(distribution_id)
+        if row["theme_id"] not in theme_set:
+            sys.exit(f"theme_distribution.csv:{distribution_id}: unknown theme_id")
+        if row["theme_id"] in distribution_themes:
+            sys.exit(f"theme_distribution.csv:{distribution_id}: duplicate row for {row['theme_id']}")
+        distribution_themes.add(row["theme_id"])
+        if row["evidence_status"] not in ALLOWED_EVIDENCE_STATUSES:
+            sys.exit(f"theme_distribution.csv:{distribution_id}: invalid evidence_status")
+
     for theme_id in sorted(theme_set):
         if roles_by_theme[theme_id] != ALLOWED_ROLES:
             sys.exit(f"themes.csv:{theme_id}: stack roles must cover all four roles")
@@ -270,6 +289,8 @@ def lint_themes(study_cutoffs):
             sys.exit(f"themes.csv:{theme_id}: at least one open falsifier is required")
         if link_counts[theme_id] == 0:
             sys.exit(f"themes.csv:{theme_id}: at least one knowledge link is required")
+        if theme_id not in distribution_themes:
+            sys.exit(f"themes.csv:{theme_id}: theme_distribution.csv row is required")
     return len(themes)
 
 

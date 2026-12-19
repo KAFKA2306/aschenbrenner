@@ -24,6 +24,16 @@ x-aschenbrenner-research-note: "research/themes/power-and-substitution.md"
 
 **調査上の判定**: テーマ仮説・検証中（企業評価の前にテーマ確認が必要） / **証拠の状態**: 一部・間接の一次証拠のみ
 
+## 無料配布・価値捕捉（解いても誰がタダで配れるか）
+
+* **次の1単位を利益が出る状態で動かす機能**: 次の大規模クラスター・発電設備を利益が出る状態で動かす機能。変圧器・系統接続・ガスタービン・代替電源の納期と価格条件を詰まらせずに供給する。
+* **顧客が払う成果指標**: データセンター開発者・クラウド・大口電力買い手が、受注MW、稼働率、変圧器リードタイム、電力契約$/kWhの改善に支払う。
+* **無料配布の担い手**: 大手電力・系統運用者、タービン・変圧器の既存大手、規制・標準仕様、燃料電池等の代替供給者。
+* **無料配布の経路**: 固定価格・規制料金、長期供給契約、既存大手の垂直統合、標準化された系統接続ルール。
+* **残る堀**: 増産速度、系統接続、燃料調達、契約価格条件（変動・エスカレーション条項）。固定価格・規制で上振れが消えれば設備側に残らない。
+* **証拠状態**: 本リポジトリの推論
+* **次の一次資料**: 電力・重電・燃料電池各社の受注残・契約価格・稼働率、系統接続・料金文書、データセンターの電力契約開示。
+
 ## スタック別の利益移動
 
 | スタック層 | 役割 | メカニズム | 証拠状態 |
@@ -109,6 +119,6 @@ x-aschenbrenner-research-note: "research/themes/power-and-substitution.md"
 * 制約ノード（補助層）: [短期変動価格計算能力 $/kWh（Short-term floating-rate compute capacity）](spot-compute-capacity.md) — 固定契約から変動価格への移動
 * 制約ノード（補助層）: [高圧変圧器生産能力（High voltage transformer production capacity）](transformer-capacity.md) — 主要ボトルネック（高圧変圧器）
 
-**構造化入力**: [themes.csv](../seeds/themes.csv) · [theme_stack_roles.csv](../seeds/theme_stack_roles.csv) · [theme_observables.csv](../seeds/theme_observables.csv) · [theme_falsifiers.csv](../seeds/theme_falsifiers.csv) · [theme_knowledge_links.csv](../seeds/theme_knowledge_links.csv)
+**構造化入力**: [themes.csv](../seeds/themes.csv) · [theme_distribution.csv](../seeds/theme_distribution.csv) · [theme_stack_roles.csv](../seeds/theme_stack_roles.csv) · [theme_observables.csv](../seeds/theme_observables.csv) · [theme_falsifiers.csv](../seeds/theme_falsifiers.csv) · [theme_knowledge_links.csv](../seeds/theme_knowledge_links.csv)
 
 **判定モデル**: [theme_readiness.sql](../models/marts/theme_readiness.sql)

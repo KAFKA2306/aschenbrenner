@@ -24,6 +24,16 @@ x-aschenbrenner-research-note: "research/themes/asi-obsolescence-and-new-scarcit
 
 **調査上の判定**: テーマ仮説・検証中（企業評価の前にテーマ確認が必要） / **証拠の状態**: 原典の主張のみ
 
+## 無料配布・価値捕捉（解いても誰がタダで配れるか）
+
+* **次の1単位を利益が出る状態で動かす機能**: 陳腐化が速い環境で次の資本投下を利益が出る状態で回収する機能。陳腐化前の短期現金回収と新しい希少性の捕捉。
+* **顧客が払う成果指標**: AI導入企業・固定契約の買い手・旧資産保有者が、陳腐化前回収と新しい希少性（検証済み/実世界データ、設計IP、制度・信頼、計算・メモリ・電力制約）の単価・粗利率・契約更新に支払う。
+* **無料配布の担い手**: 汎用モデル・クラウドの標準機能、オープンウェイト、内製・代替技術、制度・オープンデータ。
+* **無料配布の経路**: 標準機能への同梱、オープン化、増産・代替、内製化。
+* **残る堀**: 陳腐化前に回収できる短期契約・変動価格、検証済みデータ・設計IP・制度/信頼・供給制約。長期固定契約・静的IPは残らない。
+* **証拠状態**: 本リポジトリの推論
+* **次の一次資料**: 企業の短期契約・減損・償却・契約期間、セグメント粗利、オープンウェイト/標準機能の提供条件、実質金利データ。
+
 ## スタック別の利益移動
 
 | スタック層 | 役割 | メカニズム | 証拠状態 |
@@ -112,6 +122,6 @@ x-aschenbrenner-research-note: "research/themes/asi-obsolescence-and-new-scarcit
 * 制約ノード（補助層）: [短期変動価格計算能力 $/kWh（Short-term floating-rate compute capacity）](spot-compute-capacity.md) — 固定契約から変動価格・陳腐化前回収へ（制約ノード）
 * 適用例（補助層）: [SK hynix / NVIDIA](memory-capture.md) — 既存の適用例（SK hynix / NVIDIA、次の一次資料で判定）
 
-**構造化入力**: [themes.csv](../seeds/themes.csv) · [theme_stack_roles.csv](../seeds/theme_stack_roles.csv) · [theme_observables.csv](../seeds/theme_observables.csv) · [theme_falsifiers.csv](../seeds/theme_falsifiers.csv) · [theme_knowledge_links.csv](../seeds/theme_knowledge_links.csv)
+**構造化入力**: [themes.csv](../seeds/themes.csv) · [theme_distribution.csv](../seeds/theme_distribution.csv) · [theme_stack_roles.csv](../seeds/theme_stack_roles.csv) · [theme_observables.csv](../seeds/theme_observables.csv) · [theme_falsifiers.csv](../seeds/theme_falsifiers.csv) · [theme_knowledge_links.csv](../seeds/theme_knowledge_links.csv)
 
 **判定モデル**: [theme_readiness.sql](../models/marts/theme_readiness.sql)

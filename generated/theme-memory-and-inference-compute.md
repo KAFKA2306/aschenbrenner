@@ -24,6 +24,16 @@ x-aschenbrenner-research-note: "research/themes/memory-and-inference-compute.md"
 
 **調査上の判定**: テーマ仮説・検証中（企業評価の前にテーマ確認が必要） / **証拠の状態**: 一部・間接の一次証拠のみ
 
+## 無料配布・価値捕捉（解いても誰がタダで配れるか）
+
+* **次の1単位を利益が出る状態で動かす機能**: 次の計算クラスターを利益が出る状態で動かす機能。認定済みメモリ能力、帯域・容量、電力・冷却、変動価格計算の供給を詰まらせずに回す。
+* **顧客が払う成果指標**: アクセラレータベンダー・クラウド・AI利用者が、契約単価、投資後セグメント現金、$/kWh、供給リードタイムの改善に支払う。
+* **無料配布の担い手**: アクセラレータベンダー、ハイパースケーラー、代替技術（NAND/HBF・光接続）、標準化団体。
+* **無料配布の経路**: 固定価格・上限付き長期契約、垂直統合・内製、代替技術の標準化、標準相互接続仕様。
+* **残る堀**: 認定済み能力の増産ラグ、長期契約の価格条件、製品別投資後現金。値上がり分が契約上限・代替・増産で顧客へ流れれば残らない。
+* **証拠状態**: 本リポジトリの推論
+* **次の一次資料**: メモリ・アクセラレータ・クラウド各社の契約条件、セグメント現金、代替技術の認定・採用開示。
+
 ## スタック別の利益移動
 
 | スタック層 | 役割 | メカニズム | 証拠状態 |
@@ -119,6 +129,6 @@ x-aschenbrenner-research-note: "research/themes/memory-and-inference-compute.md"
 * 制約ノード（補助層）: [短期変動価格計算能力 $/kWh（Short-term floating-rate compute capacity）](spot-compute-capacity.md) — 変動価格計算の捕捉
 * 適用例（補助層）: [SK hynix / NVIDIA](memory-capture.md) — 既存の適用例（SK hynix / NVIDIA、次の一次資料で判定）
 
-**構造化入力**: [themes.csv](../seeds/themes.csv) · [theme_stack_roles.csv](../seeds/theme_stack_roles.csv) · [theme_observables.csv](../seeds/theme_observables.csv) · [theme_falsifiers.csv](../seeds/theme_falsifiers.csv) · [theme_knowledge_links.csv](../seeds/theme_knowledge_links.csv)
+**構造化入力**: [themes.csv](../seeds/themes.csv) · [theme_distribution.csv](../seeds/theme_distribution.csv) · [theme_stack_roles.csv](../seeds/theme_stack_roles.csv) · [theme_observables.csv](../seeds/theme_observables.csv) · [theme_falsifiers.csv](../seeds/theme_falsifiers.csv) · [theme_knowledge_links.csv](../seeds/theme_knowledge_links.csv)
 
 **判定モデル**: [theme_readiness.sql](../models/marts/theme_readiness.sql)

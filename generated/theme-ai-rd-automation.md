@@ -24,6 +24,16 @@ x-aschenbrenner-research-note: "research/themes/ai-rd-automation.md"
 
 **調査上の判定**: テーマ仮説・検証中（企業評価の前にテーマ確認が必要） / **証拠の状態**: 一部・間接の一次証拠のみ
 
+## 無料配布・価値捕捉（解いても誰がタダで配れるか）
+
+* **次の1単位を利益が出る状態で動かす機能**: 次のモデル世代を利益が出る状態で学習・展開する機能。ラボ内研究自動化、事後学習・RL・推論の計算効率、6か月先行の課金を回す。
+* **顧客が払う成果指標**: AI導入企業・利用者・遅れるモデル提供者が、モデル世代別売上、$/kWh、粗利率、タスク自動化の改善に支払う。
+* **無料配布の担い手**: フロンティアモデル提供者、オープンウェイト陣営、ハイパースケーラー、計算・チップ供給者。
+* **無料配布の経路**: オープンウェイト、API/クラウド標準機能への同梱、無料枠、計算抱き合わせ。
+* **残る堀**: フロンティア更新速度と計算調達、顧客契約・利用データ、推論計算・メモリ・電力の供給制約。
+* **証拠状態**: 本リポジトリの推論
+* **次の一次資料**: ラボ・クラウドの価格と同梱条件、オープンウェイト公開状況、モデル世代別売上・粗利率・計算契約の一次開示。
+
 ## スタック別の利益移動
 
 | スタック層 | 役割 | メカニズム | 証拠状態 |
@@ -117,6 +127,6 @@ x-aschenbrenner-research-note: "research/themes/ai-rd-automation.md"
 * 制約ノード（補助層）: [HBM認定済み生産能力（HBM qualified production capacity）](hbm-capacity.md) — 供給網の制約（メモリ）
 * 制約ノード（補助層）: [短期変動価格計算能力 $/kWh（Short-term floating-rate compute capacity）](spot-compute-capacity.md) — 供給網の制約（変動価格計算）
 
-**構造化入力**: [themes.csv](../seeds/themes.csv) · [theme_stack_roles.csv](../seeds/theme_stack_roles.csv) · [theme_observables.csv](../seeds/theme_observables.csv) · [theme_falsifiers.csv](../seeds/theme_falsifiers.csv) · [theme_knowledge_links.csv](../seeds/theme_knowledge_links.csv)
+**構造化入力**: [themes.csv](../seeds/themes.csv) · [theme_distribution.csv](../seeds/theme_distribution.csv) · [theme_stack_roles.csv](../seeds/theme_stack_roles.csv) · [theme_observables.csv](../seeds/theme_observables.csv) · [theme_falsifiers.csv](../seeds/theme_falsifiers.csv) · [theme_knowledge_links.csv](../seeds/theme_knowledge_links.csv)
 
 **判定モデル**: [theme_readiness.sql](../models/marts/theme_readiness.sql)

@@ -102,3 +102,20 @@ where (l.target_kind = 'hypothesis' and h.hypothesis_id is null)
        group by theme_id, target_kind, target_id
        having count(*) > 1
    )
+union all
+select 'theme_distribution: every theme needs one complete free-distribution row' as failure
+from {{ ref('themes') }} t
+left join {{ ref('theme_distribution') }} d using (theme_id)
+where d.theme_id is null
+   or nullif(trim(d.scarce_function), '') is null
+   or nullif(trim(d.payer_and_paid_outcome), '') is null
+   or nullif(trim(d.free_distributor), '') is null
+   or nullif(trim(d.free_distribution_route), '') is null
+   or nullif(trim(d.remaining_moat), '') is null
+   or nullif(trim(d.next_primary_source), '') is null
+union all
+select 'theme_distribution: rows must belong to a known theme exactly once' as failure
+from {{ ref('theme_distribution') }} d
+left join {{ ref('themes') }} t using (theme_id)
+where t.theme_id is null
+   or (select count(*) from {{ ref('theme_distribution') }} x where x.theme_id = d.theme_id) <> 1

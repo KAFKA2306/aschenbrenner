@@ -10,12 +10,13 @@
    - x-aschenbrenner-cutoff-date: 判断時点。evidence の公表日は判断時点より前にする。
    - sources: 少なくとも1件の evidence（x-aschenbrenner-role: evidence）を https URL で置く。
 2. seeds/themes.csv に1行追加する（theme_id、name、rank は1から連続、正直な status、decision_cutoff はこのノートの cutoff と一致、research_note は research/themes/<theme_id>.md）。
-3. seeds/theme_stack_roles.csv に beneficiary / payer / substitute / commoditized の4役割をすべて追加する。
-4. seeds/theme_observables.csv に1件以上（観測・なぜ重要か・確認条件・反証条件・証拠状態・次の一次資料・確認時期）。
-5. seeds/theme_falsifiers.csv に1件以上の未発動（open）の反証条件を、同じテーマの観測にリンクして追加する。
-6. seeds/theme_knowledge_links.csv に実在する補助層（causal_hypotheses / constraint_nodes / hypothesis_applications）へのリンクを1件以上追加する。実在する接続がなければ、出典のある補助層の行を先に追加し、存在しないIDを捏造しない。
-7. seeds/theme_bet_links.csv で既存の ASI bet クレーム（asi_bet_claims.csv）に接続する。新しいクレームが必要なら asi_bet_claims.csv と asi_bet_falsifiers.csv に契約どおり追加する。
-8. mise run check を実行する。lint・render --check・dbt が生成物と不変条件を検証する。
+3. seeds/theme_distribution.csv に1行追加する（次の1単位を利益が出る状態で動かす機能、顧客が払う成果指標、無料配布の担い手、無料配布の経路、残る堀、証拠状態、次の一次資料）。
+4. seeds/theme_stack_roles.csv に beneficiary / payer / substitute / commoditized の4役割をすべて追加する。
+5. seeds/theme_observables.csv に1件以上（観測・なぜ重要か・確認条件・反証条件・証拠状態・次の一次資料・確認時期）。
+6. seeds/theme_falsifiers.csv に1件以上の未発動（open）の反証条件を、同じテーマの観測にリンクして追加する。
+7. seeds/theme_knowledge_links.csv に実在する補助層（causal_hypotheses / constraint_nodes / hypothesis_applications）へのリンクを1件以上追加する。実在する接続がなければ、出典のある補助層の行を先に追加し、存在しないIDを捏造しない。
+8. seeds/theme_bet_links.csv で既存の ASI bet クレーム（asi_bet_claims.csv）に接続する。新しいクレームが必要なら asi_bet_claims.csv と asi_bet_falsifiers.csv に契約どおり追加する。
+9. mise run check を実行する。lint・render --check・dbt が生成物と不変条件を検証する。
 -->
 
 ---
@@ -42,6 +43,8 @@ sources:
 
 **結論（YYYY-MM-DD 時点）：調査優先度はN位、テーマ状態は「本命」「有力」「探索」のいずれか。** 何が確認済みの一次事実で、何が原典・外部論考の主張で、何が本リポジトリの推論で、何が未確認かを最初に分ける。個別企業はテーマ確認後に9軸で検証する（ここは買いリストではない）。
 
+**賭ける機能**：次の1単位を利益が出る状態で動かすために何が足りなくなり、顧客はどの成果指標に払うか（ベンチマーク点数ではなく現場の成果指標で書く）。数値は未確認なら観測指標として書く。
+
 判断時点は YYYY-MM-DD、一次証拠はその前日までに公表されたものに限る。
 
 ## 1. 何が変わるのか
@@ -65,7 +68,21 @@ sources:
 
 **判断を動かす条件**：テーマ状態・順位を上げる条件、下げる条件、個別企業評価へ進む条件を書く。未確認・一部確認・間接を確認済み・支持・買いに昇格させない。
 
-## 4. 既知・織り込み・未確認
+## 4. 無料配布と価値捕捉（解いても誰がタダで配れるか）
+
+| 項目 | 内容 |
+| --- | --- |
+| 次の1単位を利益が出る状態で動かす機能 | 何が足りなくなるか |
+| 誰が払い、何を測って払うか | 顧客が測る成果指標と支払い |
+| 無料配布の担い手 | 標準機能・同梱・オープン化・抱き合わせ・規制で配れる側 |
+| 無料配布の経路 | 標準機能 / OEM同梱 / オープンウェイト / クラウド抱き合わせ / 固定価格・規制 など |
+| 残る堀 | 顧客チャネル・稼働fleet・現場データ・安全認証・供給制約のどこか |
+| 証拠状態 | 確認済み一次 / 一部確認 / 原典の主張 / 推論 / 未確認 |
+| 次の一次資料 | 無料配布と残る堀を確かめる一次資料 |
+
+機能が解けたことを売り手の粗利・更新単価と同一視しない。無料配布を免れる堀を証拠なしに断定しない。
+
+## 5. 既知・織り込み・未確認
 
 - **確認済み一次事実**：出典の数値・契約条件。
 - **原典・外部論考の主張**：章・ページと主張。事実と混同しない。
@@ -73,7 +90,7 @@ sources:
 - **市場の織り込み**：日付付きの比較をしていなければ「未確認」と書く。
 - **未確認**：不足資料と次の一次資料を添える。
 
-## 5. 次の一次資料
+## 6. 次の一次資料
 
 1. 次に読む公開一次資料と確認したい項目。
 2. 確認時期・開示予定（未確認なら日付を捏造しない）。
