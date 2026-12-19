@@ -11,7 +11,7 @@ seeds:
           - not_null
           - accepted_values:
               arguments:
-                values: ['有力・保留', '保留', '確認済み', '反証', '終了']
+                values: ['本命', '有力', '探索', '確認済み', '反証', '終了']
       - name: decision_cutoff
         data_tests: [not_null]
       - name: research_note
@@ -177,7 +177,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['有力・保留', '保留', '確認済み', '反証', '終了']
+                values: ['本命', '有力', '探索', '確認済み', '反証', '終了']
       - name: primary_evidence_grade
         data_tests:
           - not_null
@@ -193,7 +193,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['confirmed_theme_requires_company_verification', 'theme_hypothesis_hold', 'refuted', 'closed']
+                values: ['confirmed_theme_requires_company_verification', 'theme_hypothesis_live', 'refuted', 'closed']
   - name: theme_radar
     columns:
       - name: theme_id
@@ -205,13 +205,13 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['有力・保留', '保留', '確認済み', '反証', '終了']
+                values: ['本命', '有力', '探索', '確認済み', '反証', '終了']
       - name: readiness
         data_tests:
           - not_null
           - accepted_values:
               arguments:
-                values: ['confirmed_theme_requires_company_verification', 'theme_hypothesis_hold', 'refuted', 'closed']
+                values: ['confirmed_theme_requires_company_verification', 'theme_hypothesis_live', 'refuted', 'closed']
       - name: primary_evidence_grade
         data_tests:
           - not_null
@@ -225,7 +225,7 @@ unit_tests:
     given:
       - input: ref('themes')
         rows:
-          - {theme_id: t-test, name: Test Theme, rank: 1, status: '有力・保留'}
+          - {theme_id: t-test, name: Test Theme, rank: 1, status: '有力'}
       - input: ref('theme_observables')
         rows:
           - {observable_id: o-unconfirmed, theme_id: t-test, label: Unconfirmed, evidence_status: unconfirmed}
@@ -242,31 +242,31 @@ unit_tests:
     given:
       - input: ref('themes')
         rows:
-          - {theme_id: t-hold, rank: 1, name: Hold Theme, status: '有力・保留', decision_cutoff: '2026-11-24'}
+          - {theme_id: t-live, rank: 1, name: Live Theme, status: '有力', decision_cutoff: '2026-11-24'}
           - {theme_id: t-confirmed-ok, rank: 2, name: Confirmed Ok, status: '確認済み', decision_cutoff: '2026-11-24'}
           - {theme_id: t-confirmed-conflict, rank: 3, name: Confirmed Conflict, status: '確認済み', decision_cutoff: '2026-11-24'}
       - input: ref('theme_stack_roles')
         rows:
-          - {role_id: r-hold, theme_id: t-hold, role: beneficiary, evidence_status: partial_primary}
+          - {role_id: r-live, theme_id: t-live, role: beneficiary, evidence_status: partial_primary}
           - {role_id: r-ok, theme_id: t-confirmed-ok, role: beneficiary, evidence_status: partial_primary}
           - {role_id: r-conflict, theme_id: t-confirmed-conflict, role: beneficiary, evidence_status: external_claim}
       - input: ref('theme_observables')
         rows:
-          - {observable_id: o-hold, theme_id: t-hold, evidence_status: partial_primary}
+          - {observable_id: o-live, theme_id: t-live, evidence_status: partial_primary}
           - {observable_id: o-ok, theme_id: t-confirmed-ok, evidence_status: confirmed_primary}
           - {observable_id: o-conflict, theme_id: t-confirmed-conflict, evidence_status: external_claim}
       - input: ref('theme_falsifiers')
         rows:
-          - {falsifier_id: f-hold, theme_id: t-hold, falsifier_status: open}
+          - {falsifier_id: f-live, theme_id: t-live, falsifier_status: open}
           - {falsifier_id: f-ok, theme_id: t-confirmed-ok, falsifier_status: open}
           - {falsifier_id: f-conflict, theme_id: t-confirmed-conflict, falsifier_status: open}
       - input: ref('theme_knowledge_links')
         rows:
-          - {link_id: l-hold, theme_id: t-hold, target_kind: constraint_node, target_id: c-hold}
+          - {link_id: l-live, theme_id: t-live, target_kind: constraint_node, target_id: c-live}
           - {link_id: l-ok, theme_id: t-confirmed-ok, target_kind: constraint_node, target_id: c-ok}
           - {link_id: l-conflict, theme_id: t-confirmed-conflict, target_kind: constraint_node, target_id: c-conflict}
     expect:
       rows:
-        - {theme_id: t-hold, primary_evidence_grade: partial_or_indirect_primary_only, evidence_ready_for_confirmation: false, has_status_evidence_conflict: false, readiness: theme_hypothesis_hold}
+        - {theme_id: t-live, primary_evidence_grade: partial_or_indirect_primary_only, evidence_ready_for_confirmation: false, has_status_evidence_conflict: false, readiness: theme_hypothesis_live}
         - {theme_id: t-confirmed-ok, primary_evidence_grade: primary_present, evidence_ready_for_confirmation: true, has_status_evidence_conflict: false, readiness: confirmed_theme_requires_company_verification}
-        - {theme_id: t-confirmed-conflict, primary_evidence_grade: external_claim_only, evidence_ready_for_confirmation: false, has_status_evidence_conflict: true, readiness: theme_hypothesis_hold}
+        - {theme_id: t-confirmed-conflict, primary_evidence_grade: external_claim_only, evidence_ready_for_confirmation: false, has_status_evidence_conflict: true, readiness: theme_hypothesis_live}

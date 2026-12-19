@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "x-aschenbrenner-"
 ALLOWED_TYPES = {"Research", "ConstraintStudy", "ThesisReview"}
 ALLOWED_POLARITIES = {"support", "extend", "qualify", "refute", "background"}
-ALLOWED_THEME_STATUSES = {"有力・保留", "保留", "確認済み", "反証", "終了"}
+ALLOWED_THEME_STATUSES = {"本命", "有力", "探索", "確認済み", "反証", "終了"}
 ALLOWED_BET_STATUSES = {"方向仮説・未検証", "有力・未確認", "確認済み", "反証", "終了"}
 ALLOWED_EVIDENCE_STATUSES = {
     "confirmed_primary", "partial_primary", "indirect_primary",

@@ -30,5 +30,5 @@ ASI へのハードベットの構造化された主張・観測・反証条件�
 | [ClaimFlow](https://aclanthology.org/2026.emnlp-main.67/) | 主張間の5関係。関係ラベルを証明や信頼度の代用としない。 |
 | [Confidence in Assurance 2.0 Cases](https://arxiv.org/html/2409.10665) | 推論の成立条件、反証要因、残余疑念。 |
 | [FRED Real-Time Periods](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html) | データの版と当時知られていた時点を保持する。実行規則の版管理は別。 |
-| [DBSP](https://mihaibudiu.github.io/work/budiu-vldb23.pdf) | 訂正・取消を含む差分の意味論。エンジンの採用は保留。 |
+| [DBSP](https://mihaibudiu.github.io/work/budiu-vldb23.pdf) | 訂正・取消を含む差分の意味論の参照原典。現行構成では未採用。 |
 | [Cochrane Handbook Chapter 21](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-21) | 継続追跡の開始・終了条件。 |

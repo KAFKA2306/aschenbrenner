@@ -5,7 +5,7 @@ id: "theme-memory-and-inference-compute"
 status: "draft"
 x-aschenbrenner-rules-version: "1"
 x-aschenbrenner-theme-rank: 3
-x-aschenbrenner-theme-status: "有力・保留"
+x-aschenbrenner-theme-status: "有力"
 x-aschenbrenner-cutoff-date: "2026-11-24"
 x-aschenbrenner-research-note: "research/themes/memory-and-inference-compute.md"
 ---
@@ -14,7 +14,7 @@ x-aschenbrenner-research-note: "research/themes/memory-and-inference-compute.md"
 
 # メモリ・推論計算の詰まり
 
-**順位**: 3位 / **状態**: 有力・保留 / **判断時点**: 2026-11-24
+**順位**: 3位 / **状態**: 有力 / **判断時点**: 2026-11-24
 
 **大きな変化**: RL・長時間推論がメモリ帯域・容量の原単位を押し上げ、認定済み能力の増産が追いつくまで単価上昇と現金がメモリ側に残るかが焦点。固定価格・上限付き契約は上振れを顧客に返し、DRAM不足はNAND/HBF・光接続へ代替を広げる。
 
@@ -22,7 +22,7 @@ x-aschenbrenner-research-note: "research/themes/memory-and-inference-compute.md"
 
 **研究ノート**: [メモリ・推論計算の詰まり](../research/themes/memory-and-inference-compute.md) · [Big Theme Radar](../research/big-themes.md)
 
-**調査上の判定**: テーマ仮説・保留（企業評価の前にテーマ確認が必要） / **証拠の状態**: 一部・間接の一次証拠のみ
+**調査上の判定**: テーマ仮説・検証中（企業評価の前にテーマ確認が必要） / **証拠の状態**: 一部・間接の一次証拠のみ
 
 ## スタック別の利益移動
 
@@ -90,9 +90,9 @@ x-aschenbrenner-research-note: "research/themes/memory-and-inference-compute.md"
 ### 比較入力の充足（`mem-o6-comparison-inputs`）
 
 * **観測**: 比較日の自己株式控除後株式数、為替、基準価値、撤退費用、優位上限が揃う
-* **なぜ重要か**: 既存比較は比較入力の欠損でholdのため、個別企業の価格判断へ進む前提。
+* **なぜ重要か**: 既存比較は比較入力の欠損でneeds\_evidenceのため、次の一次資料で入力を揃えて個別企業の価格判断へ進む前提。
 * **確認条件**: 比較日の自己株式控除後株式数、為替、基準価値、撤退費用、優位上限が揃う。
-* **反証条件**: 欠損が続きholdのまま。
+* **反証条件**: 欠損が続く間はneeds\_evidenceのままで、価格判断へ進まない。
 * **証拠状態**: 一部確認済み（一次）
 * **次の一次資料**: KRX・発行体開示（株式数・為替・資本支出）
 * **確認時期**: 次の四半期・6-K
@@ -104,7 +104,7 @@ x-aschenbrenner-research-note: "research/themes/memory-and-inference-compute.md"
 * **未発動**（`mem-f3-post-investment-cash-weak`）: 営業利益・全社CFだけが伸び、製品別・投資後現金が確認できない／悪化する。 — 観測: 投資後セグメント現金（本リポジトリの推論）
 * **未発動**（`mem-f4-spot-kwh-falls`）: AI投資が一巡し、需要急減時に変動価格計算が最初に削られて$/kWhが下落する。 — 観測: スポット$/kWh（本リポジトリの推論）
 * **未発動**（`mem-f5-substitute-eases-memory`）: 代替・ソフトウェア効率化でメモリ原単位が下がり、DRAM/HBMの詰まりが解ける。 — 観測: 代替の認定・採用（本リポジトリの推論）
-* **未発動**（`mem-f6-nvidia-margin-holds`）: NVIDIAがASIC/TPU採用進展後も高実現価格・高粗利率を維持し、メモリへの価格移転が残らない。 — 観測: 投資後セグメント現金（本リポジトリの推論）
+* **未発動**（`mem-f6-nvidia-margin-persists`）: NVIDIAがASIC/TPU採用進展後も高実現価格・高粗利率を維持し、メモリへの価格移転が残らない。 — 観測: 投資後セグメント現金（本リポジトリの推論）
 
 ## ASIへのハードベットとの接続
 
@@ -117,7 +117,7 @@ x-aschenbrenner-research-note: "research/themes/memory-and-inference-compute.md"
 * 因果仮説（補助層）: [高騰ボトルネックからの供給曲線上の代替](supply-curve-substitution.md) — 供給曲線上の代替
 * 制約ノード（補助層）: [HBM認定済み生産能力（HBM qualified production capacity）](hbm-capacity.md) — 主要ボトルネック（HBM認定能力）
 * 制約ノード（補助層）: [短期変動価格計算能力 $/kWh（Short-term floating-rate compute capacity）](spot-compute-capacity.md) — 変動価格計算の捕捉
-* 適用例（補助層）: [SK hynix / NVIDIA](memory-capture.md) — 既存の適用例（SK hynix / NVIDIA、保留）
+* 適用例（補助層）: [SK hynix / NVIDIA](memory-capture.md) — 既存の適用例（SK hynix / NVIDIA、次の一次資料で判定）
 
 **構造化入力**: [themes.csv](../seeds/themes.csv) · [theme_stack_roles.csv](../seeds/theme_stack_roles.csv) · [theme_observables.csv](../seeds/theme_observables.csv) · [theme_falsifiers.csv](../seeds/theme_falsifiers.csv) · [theme_knowledge_links.csv](../seeds/theme_knowledge_links.csv)
 

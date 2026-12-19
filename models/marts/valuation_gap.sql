@@ -159,5 +159,5 @@ select
     case when isfinite(raw_gap_per_invested_unit) then raw_gap_per_invested_unit end
         as gap_per_invested_unit,
     case when isfinite(raw_gap_per_invested_unit)
-        then 'requires_comparison' else 'hold' end as readiness
+        then 'requires_comparison' else 'needs_evidence' end as readiness
 from normalized

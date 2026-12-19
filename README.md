@@ -24,11 +24,11 @@
 | --- | --- | --- | --- | --- |
 | 1 | ロボットのかしこさ（Physical AI） | 汎用ロボット頭脳がハードを選ばず載ると、価値は統合・現地導入からモデル／推論チップ／センサー・アクチュエータ／データ・電力へ移る。既存インテグレータは顧客チャネルか陳腐化資産になる。現時点の一次証拠は Symbotic の導入量・契約条件まで。 | 同一モデルの複数顧客・複数ハードへの転移、拠点別工数と受入後現金、モデル／チップの実現価格 | [旗艦ブリーフ](research/themes/robot-intelligence.md) |
 | 2 | AI研究開発の自動化（Loop 1 RSI） | フロンティア層は6か月先行の課金を取る「ジェットエンジン」だが陳腐化も速い。上場市場での発現は推論計算・メモリ・電力の供給網に寄り、テーマ3・4と重なる。 | モデル世代別売上、ラボ内利用比率、RL/推論シェア、`$/kWh`、独立ベンチマーク | [テーマブリーフ](research/themes/ai-rd-automation.md) |
-| 3 | メモリ・推論計算の詰まり | RL・長時間推論がメモリ帯域・容量を押し上げ、認定済み能力の増産が追いつくまで単価と現金がメモリ側に残るかが焦点。固定価格・上限付き契約は上振れを顧客に返す。既存比較はデータ欠損で保留。 | 契約単価と価格上限の割合、認定能力・増産、投資後セグメント現金、スポット `$/kWh`、代替（NAND/HBF・光）採用 | [テーマブリーフ](research/themes/memory-and-inference-compute.md) |
+| 3 | メモリ・推論計算の詰まり | RL・長時間推論がメモリ帯域・容量を押し上げ、認定済み能力の増産が追いつくまで単価と現金がメモリ側に残るかが焦点。固定価格・上限付き契約は上振れを顧客に返す。既存比較は入力欠損のため次の一次資料で判定する。 | 契約単価と価格上限の割合、認定能力・増産、投資後セグメント現金、スポット `$/kWh`、代替（NAND/HBF・光）採用 | [テーマブリーフ](research/themes/memory-and-inference-compute.md) |
 | 4 | 電力・供給曲線の代替 | 10GW〜100GW級クラスターの電力需要が変圧器・ガスタービンの納期を詰まらせ、長期固定価格で売り切ったタービンの上振れを、増産可能な燃料電池などへ移す。 | タービン受注残と契約価格条件、燃料電池の受注MW・単価・稼働率、変圧器リードタイム、データセンターの電力契約 | [テーマブリーフ](research/themes/power-and-substitution.md) |
-| 5 | ASIによる陳腐化と新しい希少性（保留） | ASIが知的財産・人的資本・経営能力・物理資本を陳腐化させ、利益は計算・メモリ・電力の制約と、検証済み/実世界データ・設計IP・制度・信頼など新しい希少性へ移る。直接の一次証拠は未確認。 | 陳腐化4柱の直接証拠（減損・優位期間短縮・実質割引率上昇）、新しい希少性への単価・粗利率・契約・投資後現金 | [テーマブリーフ](research/themes/asi-obsolescence-and-new-scarcity.md) |
+| 5 | ASIによる陳腐化と新しい希少性（探索） | ASIが知的財産・人的資本・経営能力・物理資本を陳腐化させ、利益は計算・メモリ・電力の制約と、検証済み/実世界データ・設計IP・制度・信頼など新しい希少性へ移る。直接の一次証拠は未確認。 | 陳腐化4柱の直接証拠（減損・優位期間短縮・実質割引率上昇）、新しい希少性への単価・粗利率・契約・投資後現金 | [テーマブリーフ](research/themes/asi-obsolescence-and-new-scarcity.md) |
 
-順位は「テーマの大きさ × 波及経路の太さ × いまの一次証拠の強さ × まだ市場の織り込みが確定していないか」による**調査優先度**であり、投資確信度ではない。**5テーマとも個別企業の投資判断は保留（`hold`）**。買いリストではない。5テーマは ASI への賭けに照らした現在の候補であり、天井ではない。新しいテーマは同じ手順で追加・再順位する（順位・件数はコードやlintに固定しない）。テーマ5は原典の主張と推論が中心で直接の一次証拠がないため状態を「保留」とし、確認済み・支持・買いとして扱わない。原典の外の次テーマの受け入れ口は [テーマブリーフのテンプレート](templates/theme-brief.md) と [テーマ契約](contract.md#原典の外の次テーマの受け入れ) にある。順位・証拠状態・未確認の観測を構造化したビューは [構造化テーマレーダー](generated/theme-radar.md) にある。
+順位は「テーマの大きさ × 波及経路の太さ × いまの一次証拠の強さ × まだ市場の織り込みが確定していないか」による**調査優先度**であり、投資確信度ではない。状態はテーマ1が「本命」、テーマ2〜4が「有力」、テーマ5が「探索」であり、**ここに示すのはテーマの順位と本命候補であって買いリストではない。個別企業はテーマ確認後に9軸で検証する。** 5テーマは ASI への賭けに照らした現在の候補であり、天井ではない。新しいテーマは同じ手順で追加・再順位する（順位・件数はコードやlintに固定しない）。テーマ5は原典の主張と推論が中心で直接の一次証拠がないため状態を「探索」とし、確認済み・支持・買いとして扱わない。原典の外の次テーマの受け入れ口は [テーマブリーフのテンプレート](templates/theme-brief.md) と [テーマ契約](contract.md#原典の外の次テーマの受け入れ) にある。順位・証拠状態・未確認の観測を構造化したビューは [構造化テーマレーダー](generated/theme-radar.md) にある。
 
 ## このリポジトリの使い方
 
@@ -47,7 +47,7 @@
 | [research/themes/ai-rd-automation.md](research/themes/ai-rd-automation.md) | AI研究開発の自動化（Loop 1 RSI） |
 | [research/themes/memory-and-inference-compute.md](research/themes/memory-and-inference-compute.md) | メモリ・推論計算の詰まり |
 | [research/themes/power-and-substitution.md](research/themes/power-and-substitution.md) | 電力・供給曲線の代替 |
-| [research/themes/asi-obsolescence-and-new-scarcity.md](research/themes/asi-obsolescence-and-new-scarcity.md) | ASIによる陳腐化と新しい希少性（テーマ5・保留） |
+| [research/themes/asi-obsolescence-and-new-scarcity.md](research/themes/asi-obsolescence-and-new-scarcity.md) | ASIによる陳腐化と新しい希少性（テーマ5・探索） |
 | [templates/theme-brief.md](templates/theme-brief.md) | 原典の外の次テーマを受け入れるためのOKFブリーフ雛形とseeds追加チェックリスト（コード変更不要） |
 | [research/cash-before-obsolescence.md](research/cash-before-obsolescence.md) | Letter 5の章別判断索引、SK hynix / NVIDIA の比較、Symbotic への適用 |
 | [research/hbm-and-power-bottlenecks.md](research/hbm-and-power-bottlenecks.md) | HBM・電力・スポット計算量の制約整理 |

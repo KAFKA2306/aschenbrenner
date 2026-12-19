@@ -38,7 +38,7 @@ select
         when coalesce(d.has_triggered_defeater, false) or coalesce(re.has_refuting_event, false)
             then 'refuted'
         when a.observation_status = 'available' then 'requires_evaluation'
-        else 'hold'
+        else 'needs_evidence'
     end as readiness
 from applications a
 join hypotheses h using (hypothesis_id)

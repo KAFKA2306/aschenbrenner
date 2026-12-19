@@ -11,7 +11,7 @@ indeterminate_reason: {"confirmed_and_missing": "SK hynixの長期契約に価�
 
 # SK hynix / NVIDIA
 
-判定保留（観測不足）
+未観測（次の一次資料で確かめる）
 
 証拠の採用期限: 2026-11-23（公表日そのものではありません）
 

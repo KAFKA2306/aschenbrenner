@@ -9,11 +9,11 @@
 ## テーマ（主層）
 
 * [ビッグテーマ・レーダー（構造化）](theme-radar.md) - 5テーマの比較・順位・証拠状態
-* [ロボットのかしこさ（Physical AI）](theme-robot-intelligence.md) - テーマ 1位 / 有力・保留
-* [AI研究開発の自動化（Loop 1 RSI）](theme-ai-rd-automation.md) - テーマ 2位 / 有力・保留
-* [メモリ・推論計算の詰まり](theme-memory-and-inference-compute.md) - テーマ 3位 / 有力・保留
-* [電力・供給曲線の代替](theme-power-and-substitution.md) - テーマ 4位 / 有力・保留
-* [ASIによる陳腐化と新しい希少性](theme-asi-obsolescence-and-new-scarcity.md) - テーマ 5位 / 保留
+* [ロボットのかしこさ（Physical AI）](theme-robot-intelligence.md) - テーマ 1位 / 本命
+* [AI研究開発の自動化（Loop 1 RSI）](theme-ai-rd-automation.md) - テーマ 2位 / 有力
+* [メモリ・推論計算の詰まり](theme-memory-and-inference-compute.md) - テーマ 3位 / 有力
+* [電力・供給曲線の代替](theme-power-and-substitution.md) - テーマ 4位 / 有力
+* [ASIによる陳腐化と新しい希少性](theme-asi-obsolescence-and-new-scarcity.md) - テーマ 5位 / 探索
 
 ## 原典の外の次テーマ（受け入れ口）
 

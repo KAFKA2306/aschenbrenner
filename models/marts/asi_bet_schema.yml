@@ -167,7 +167,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['direction_hypothesis_hold', 'confirmed_direction_hypothesis', 'refuted', 'closed']
+                values: ['direction_hypothesis_live', 'confirmed_direction_hypothesis', 'refuted', 'closed']
       - name: claim_count
         data_tests: [not_null]
       - name: falsifier_count
@@ -183,34 +183,34 @@ unit_tests:
     given:
       - input: ref('asi_bet')
         rows:
-          - {bet_id: b-hold, status: '方向仮説・未検証', decision_cutoff: '2026-11-24'}
+          - {bet_id: b-live, status: '方向仮説・未検証', decision_cutoff: '2026-11-24'}
           - {bet_id: b-confirmed-ok, status: '確認済み', decision_cutoff: '2026-11-24'}
           - {bet_id: b-confirmed-partial, status: '確認済み', decision_cutoff: '2026-11-24'}
           - {bet_id: b-confirmed-conflict, status: '確認済み', decision_cutoff: '2026-11-24'}
       - input: ref('asi_bet_claims')
         rows:
-          - {claim_id: c-hold, bet_id: b-hold, evidence_status: partial_primary}
+          - {claim_id: c-live, bet_id: b-live, evidence_status: partial_primary}
           - {claim_id: c-ok, bet_id: b-confirmed-ok, evidence_status: confirmed_primary}
           - {claim_id: c-partial, bet_id: b-confirmed-partial, evidence_status: partial_primary}
           - {claim_id: c-conflict, bet_id: b-confirmed-conflict, evidence_status: external_claim}
       - input: ref('asi_bet_falsifiers')
         rows:
-          - {falsifier_id: f-hold, bet_id: b-hold, linked_claim_id: c-hold, falsifier_status: open}
+          - {falsifier_id: f-live, bet_id: b-live, linked_claim_id: c-live, falsifier_status: open}
           - {falsifier_id: f-ok, bet_id: b-confirmed-ok, linked_claim_id: c-ok, falsifier_status: open}
           - {falsifier_id: f-partial, bet_id: b-confirmed-partial, linked_claim_id: c-partial, falsifier_status: open}
           - {falsifier_id: f-conflict, bet_id: b-confirmed-conflict, linked_claim_id: c-conflict, falsifier_status: open}
       - input: ref('theme_bet_links')
         rows:
-          - {link_id: l-hold, theme_id: t-hold, bet_id: b-hold, claim_id: c-hold}
+          - {link_id: l-live, theme_id: t-live, bet_id: b-live, claim_id: c-live}
           - {link_id: l-ok, theme_id: t-ok, bet_id: b-confirmed-ok, claim_id: c-ok}
           - {link_id: l-partial, theme_id: t-partial, bet_id: b-confirmed-partial, claim_id: c-partial}
           - {link_id: l-conflict, theme_id: t-conflict, bet_id: b-confirmed-conflict, claim_id: c-conflict}
     expect:
       rows:
-        - {bet_id: b-hold, primary_evidence_grade: partial_or_indirect_primary_only, evidence_ready_for_confirmation: false, has_status_evidence_conflict: false, readiness: direction_hypothesis_hold}
+        - {bet_id: b-live, primary_evidence_grade: partial_or_indirect_primary_only, evidence_ready_for_confirmation: false, has_status_evidence_conflict: false, readiness: direction_hypothesis_live}
         - {bet_id: b-confirmed-ok, primary_evidence_grade: primary_present, evidence_ready_for_confirmation: true, has_status_evidence_conflict: false, readiness: confirmed_direction_hypothesis}
-        - {bet_id: b-confirmed-partial, primary_evidence_grade: partial_or_indirect_primary_only, evidence_ready_for_confirmation: false, has_status_evidence_conflict: true, readiness: direction_hypothesis_hold}
-        - {bet_id: b-confirmed-conflict, primary_evidence_grade: external_claim_only, evidence_ready_for_confirmation: false, has_status_evidence_conflict: true, readiness: direction_hypothesis_hold}
+        - {bet_id: b-confirmed-partial, primary_evidence_grade: partial_or_indirect_primary_only, evidence_ready_for_confirmation: false, has_status_evidence_conflict: true, readiness: direction_hypothesis_live}
+        - {bet_id: b-confirmed-conflict, primary_evidence_grade: external_claim_only, evidence_ready_for_confirmation: false, has_status_evidence_conflict: true, readiness: direction_hypothesis_live}
 
   - name: asi_bet_claim_status_flags_evidence_and_blocks_confirmation
     model: asi_bet_claim_status

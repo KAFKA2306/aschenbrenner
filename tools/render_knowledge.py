@@ -37,16 +37,16 @@ ROLE_LABELS = {
 }
 FALSIFIER_STATUSES = {"open", "triggered", "cleared"}
 FALSIFIER_STATUS_LABELS = {"open": "未発動", "triggered": "発動", "cleared": "解消"}
-THEME_STATUSES = {"有力・保留", "保留", "確認済み", "反証", "終了"}
+THEME_STATUSES = {"本命", "有力", "探索", "確認済み", "反証", "終了"}
 READINESS_LABELS = {
-    "theme_hypothesis_hold": "テーマ仮説・保留（企業評価の前にテーマ確認が必要）",
+    "theme_hypothesis_live": "テーマ仮説・検証中（企業評価の前にテーマ確認が必要）",
     "confirmed_theme_requires_company_verification": "確認済みテーマ（企業検証は補助層で実施）",
     "refuted": "反証",
     "closed": "終了",
 }
 BET_STATUSES = {"方向仮説・未検証", "有力・未確認", "確認済み", "反証", "終了"}
 BET_READINESS_LABELS = {
-    "direction_hypothesis_hold": "方向仮説・保留（テーマと一次証拠で検証する）",
+    "direction_hypothesis_live": "方向仮説・検証中（テーマと一次証拠で検証する）",
     "confirmed_direction_hypothesis": "確認済みの方向仮説（個別テーマ・企業の確認は別途）",
     "refuted": "反証",
     "closed": "終了",
@@ -299,7 +299,7 @@ def bet_summary(bet, claims, falsifiers):
     elif bet["status"] == "確認済み" and ready:
         readiness = "confirmed_direction_hypothesis"
     else:
-        readiness = "direction_hypothesis_hold"
+        readiness = "direction_hypothesis_live"
     return {
         "claim_counts": counts,
         "claim_count": len(claims),
@@ -341,7 +341,7 @@ def theme_summary(theme, roles, observables):
     elif theme["status"] == "確認済み" and evidence_ready:
         readiness = "confirmed_theme_requires_company_verification"
     else:
-        readiness = "theme_hypothesis_hold"
+        readiness = "theme_hypothesis_live"
     return {
         "role_counts": role_counts,
         "observable_counts": observable_counts,
@@ -438,12 +438,12 @@ def render(root):
         url = urlsplit(uri)
         if url.scheme != "https" or not url.hostname or any(c.isspace() or c in "<>" for c in uri):
             raise ValueError(f"{key}: invalid source URL")
-        state = {"missing": "判定保留（観測不足）", "available": "観測あり・評価未実施"}.get(row["observation_status"])
+        state = {"missing": "未観測（次の一次資料で確かめる）", "available": "観測あり・評価未実施"}.get(row["observation_status"])
         if state is None:
             raise ValueError(f"{key}: invalid observation status")
         gap = {field: row[field] for field in gap_fields}
         if row["observation_status"] == "missing" and not all(gap.values()):
-            raise ValueError(f"{key}: held comparison requires all three gap fields")
+            raise ValueError(f"{key}: needs_evidence comparison requires all three gap fields")
         title = f'{row["subject"]} / {row["alternative"]}'
         details = ""
         metadata = {}

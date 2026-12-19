@@ -34,8 +34,8 @@ unit_tests:
     expect:
       rows:
         - {entity_id: valid, gap_per_invested_unit: -0.1, readiness: requires_comparison}
-        - {entity_id: nan_cash, gap_per_invested_unit: null, readiness: hold}
-        - {entity_id: infinite_equity, gap_per_invested_unit: null, readiness: hold}
+        - {entity_id: nan_cash, gap_per_invested_unit: null, readiness: needs_evidence}
+        - {entity_id: infinite_equity, gap_per_invested_unit: null, readiness: needs_evidence}
 
   - name: zero_duration_or_missing_exit_cost_cannot_be_inverted
     model: valuation_gap
@@ -118,7 +118,7 @@ unit_tests:
       - input: ref('comparison_readiness')
         rows:
           - {"question_id":"synthetic_q","subject":"synthetic_target","alternative":"synthetic_alt","information_cutoff":"2026-11-23","readiness":"requires_valuation"}
-          - {"question_id":"synthetic_missing_price","subject":"synthetic_target","alternative":"synthetic_alt","information_cutoff":"2026-11-23","readiness":"hold"}
+          - {"question_id":"synthetic_missing_price","subject":"synthetic_target","alternative":"synthetic_alt","information_cutoff":"2026-11-23","readiness":"needs_evidence"}
       - input: ref('valuation_gap')
         rows:
           - {"entity_id":"synthetic_target","scenario_id":"base","as_of_date":"2026-11-23","currency":"USD","discount_bps":0,"gap_per_invested_unit":1.1,"readiness":"requires_comparison"}
@@ -141,11 +141,11 @@ unit_tests:
     expect:
       rows:
         - {"question_id":"synthetic_q","scenario_id":"base","target_gap":1.1,"alternative_gap":0.4,"cash_gap":0.7000000000000001,"verdict":"candidate_requires_evidence"}
-        - {"question_id":"synthetic_q","scenario_id":"low","target_gap":-0.1,"alternative_gap":0.4,"cash_gap":-0.5,"verdict":"hold"}
-        - {"question_id":"synthetic_q","scenario_id":"high","target_gap":1.1,"alternative_gap":null,"cash_gap":null,"verdict":"hold"}
-        - {"question_id":"synthetic_missing_price","scenario_id":"base","target_gap":1.1,"alternative_gap":0.4,"cash_gap":0.7000000000000001,"verdict":"hold"}
-        - {"question_id":"synthetic_missing_price","scenario_id":"low","target_gap":-0.1,"alternative_gap":0.4,"cash_gap":-0.5,"verdict":"hold"}
-        - {"question_id":"synthetic_missing_price","scenario_id":"high","target_gap":1.1,"alternative_gap":null,"cash_gap":null,"verdict":"hold"}
+        - {"question_id":"synthetic_q","scenario_id":"low","target_gap":-0.1,"alternative_gap":0.4,"cash_gap":-0.5,"verdict":"needs_evidence"}
+        - {"question_id":"synthetic_q","scenario_id":"high","target_gap":1.1,"alternative_gap":null,"cash_gap":null,"verdict":"needs_evidence"}
+        - {"question_id":"synthetic_missing_price","scenario_id":"base","target_gap":1.1,"alternative_gap":0.4,"cash_gap":0.7000000000000001,"verdict":"needs_evidence"}
+        - {"question_id":"synthetic_missing_price","scenario_id":"low","target_gap":-0.1,"alternative_gap":0.4,"cash_gap":-0.5,"verdict":"needs_evidence"}
+        - {"question_id":"synthetic_missing_price","scenario_id":"high","target_gap":1.1,"alternative_gap":null,"cash_gap":null,"verdict":"needs_evidence"}
 
   - name: refutation_and_closed_review_override_candidate_without_reversal
     model: relative_decision
@@ -176,9 +176,9 @@ unit_tests:
         - {question_id: q_refuted, scenario_id: low, review_status: active, verdict: refuted}
         - {question_id: q_refuted, scenario_id: base, review_status: active, verdict: refuted}
         - {question_id: q_refuted, scenario_id: high, review_status: active, verdict: refuted}
-        - {question_id: q_closed, scenario_id: low, review_status: closed, verdict: hold}
-        - {question_id: q_closed, scenario_id: base, review_status: closed, verdict: hold}
-        - {question_id: q_closed, scenario_id: high, review_status: closed, verdict: hold}
+        - {question_id: q_closed, scenario_id: low, review_status: closed, verdict: needs_evidence}
+        - {question_id: q_closed, scenario_id: base, review_status: closed, verdict: needs_evidence}
+        - {question_id: q_closed, scenario_id: high, review_status: closed, verdict: needs_evidence}
 
   - name: robustness_varies_only_the_scenario
     model: regime_robustness
@@ -197,8 +197,8 @@ unit_tests:
     expect:
       rows:
         - {"question_id":"same_context","regimes_present":3,"candidate_regimes":3,"verdict":"robust_candidate_requires_evidence"}
-        - {"question_id":"changes_discount","regimes_present":3,"candidate_regimes":3,"verdict":"hold"}
-        - {"question_id":"changes_currency","regimes_present":3,"candidate_regimes":3,"verdict":"hold"}
+        - {"question_id":"changes_discount","regimes_present":3,"candidate_regimes":3,"verdict":"needs_evidence"}
+        - {"question_id":"changes_currency","regimes_present":3,"candidate_regimes":3,"verdict":"needs_evidence"}
 
   - name: both_prices_must_be_finite_and_positive
     model: comparison_readiness
@@ -214,8 +214,8 @@ unit_tests:
     expect:
       rows:
         - {question_id: valid, readiness: requires_valuation}
-        - {question_id: missing, readiness: hold}
-        - {question_id: zero_subject, readiness: hold}
-        - {question_id: negative_alternative, readiness: hold}
-        - {question_id: nan_alternative, readiness: hold}
-        - {question_id: infinite_alternative, readiness: hold}
+        - {question_id: missing, readiness: needs_evidence}
+        - {question_id: zero_subject, readiness: needs_evidence}
+        - {question_id: negative_alternative, readiness: needs_evidence}
+        - {question_id: nan_alternative, readiness: needs_evidence}
+        - {question_id: infinite_alternative, readiness: needs_evidence}

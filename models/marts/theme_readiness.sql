@@ -150,6 +150,6 @@ select
         when status = '終了' then 'closed'
         when status = '確認済み' and evidence_ready_for_confirmation
             then 'confirmed_theme_requires_company_verification'
-        else 'theme_hypothesis_hold'
+        else 'theme_hypothesis_live'
     end as readiness
 from graded

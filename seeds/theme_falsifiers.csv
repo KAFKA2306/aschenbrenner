@@ -16,7 +16,7 @@ mem-f2-capacity-catches-up,memory-and-inference-compute,"認定済み能力の�
 mem-f3-post-investment-cash-weak,memory-and-inference-compute,"営業利益・全社CFだけが伸び、製品別・投資後現金が確認できない／悪化する。",mem-o3-post-investment-cash,open,inference
 mem-f4-spot-kwh-falls,memory-and-inference-compute,"AI投資が一巡し、需要急減時に変動価格計算が最初に削られて$/kWhが下落する。",mem-o4-spot-kwh,open,inference
 mem-f5-substitute-eases-memory,memory-and-inference-compute,"代替・ソフトウェア効率化でメモリ原単位が下がり、DRAM/HBMの詰まりが解ける。",mem-o5-substitute-adoption,open,inference
-mem-f6-nvidia-margin-holds,memory-and-inference-compute,"NVIDIAがASIC/TPU採用進展後も高実現価格・高粗利率を維持し、メモリへの価格移転が残らない。",mem-o3-post-investment-cash,open,inference
+mem-f6-nvidia-margin-persists,memory-and-inference-compute,"NVIDIAがASIC/TPU採用進展後も高実現価格・高粗利率を維持し、メモリへの価格移転が残らない。",mem-o3-post-investment-cash,open,inference
 power-f1-ai-capex-stops,power-and-substitution,"AI設備投資が減速・停止する（安全ペーシング約2倍減速・全面停止テール約10%・規制・需要一巡）。",power-o5-ai-compute-demand,open,external_claim
 power-f2-turbine-lead-time-solves,power-and-substitution,"タービン増産で納期が早期に解消する。",power-o1-turbine-backlog,open,inference
 power-f3-fuel-cell-disqualified,power-and-substitution,"燃料電池がコスト・信頼性・燃料調達で失格し、採用が実証止まりになる。",power-o2-alternative-economics,open,inference

@@ -5,7 +5,7 @@ id: "theme-asi-obsolescence-and-new-scarcity"
 status: "draft"
 x-aschenbrenner-rules-version: "1"
 x-aschenbrenner-theme-rank: 5
-x-aschenbrenner-theme-status: "保留"
+x-aschenbrenner-theme-status: "探索"
 x-aschenbrenner-cutoff-date: "2026-11-24"
 x-aschenbrenner-research-note: "research/themes/asi-obsolescence-and-new-scarcity.md"
 ---
@@ -14,15 +14,15 @@ x-aschenbrenner-research-note: "research/themes/asi-obsolescence-and-new-scarcit
 
 # ASIによる陳腐化と新しい希少性
 
-**順位**: 5位 / **状態**: 保留 / **判断時点**: 2026-11-24
+**順位**: 5位 / **状態**: 探索 / **判断時点**: 2026-11-24
 
 **大きな変化**: ASIが知的財産・人的資本・経営能力・物理資本の価値を陳腐化させ、実質割引率を押し上げる。利益は計算・メモリ・電力のボトルネックと、検証済み/実世界データ・設計IP・制度/信頼など新しい制約と希少性へ移る。陳腐化前の現金回収と新しい希少性の特定が焦点になる。
 
-**次の見直しトリガー**: 陳腐化4柱の直接証拠（減損・優位期間短縮・実質割引率上昇）と、新しい希少性への利益移動（単価・粗利率・契約・投資後現金）が企業開示・価格・契約で確認できれば「有力・保留」以上へ上げる。証拠がなければ保留を維持し、既存テーマの観測を優先する。
+**次の見直しトリガー**: 陳腐化4柱の直接証拠（減損・優位期間短縮・実質割引率上昇）と、新しい希少性への利益移動（単価・粗利率・契約・投資後現金）が企業開示・価格・契約で確認できれば「有力」以上へ上げる。直接証拠が出なければ「探索」のまま、既存テーマの観測を優先する。
 
 **研究ノート**: [ASIによる陳腐化と新しい希少性](../research/themes/asi-obsolescence-and-new-scarcity.md) · [Big Theme Radar](../research/big-themes.md)
 
-**調査上の判定**: テーマ仮説・保留（企業評価の前にテーマ確認が必要） / **証拠の状態**: 原典の主張のみ
+**調査上の判定**: テーマ仮説・検証中（企業評価の前にテーマ確認が必要） / **証拠の状態**: 原典の主張のみ
 
 ## スタック別の利益移動
 
@@ -110,7 +110,7 @@ x-aschenbrenner-research-note: "research/themes/asi-obsolescence-and-new-scarcit
 * 制約ノード（補助層）: [HBM認定済み生産能力（HBM qualified production capacity）](hbm-capacity.md) — 新しい希少性の候補（HBM認定能力）
 * 制約ノード（補助層）: [発電・電力供給曲線上の代替能力（Power generation and fast-scaling fuel-cell capacity）](power-generation-capacity.md) — 新しい希少性の候補（電力・代替電源）
 * 制約ノード（補助層）: [短期変動価格計算能力 $/kWh（Short-term floating-rate compute capacity）](spot-compute-capacity.md) — 固定契約から変動価格・陳腐化前回収へ（制約ノード）
-* 適用例（補助層）: [SK hynix / NVIDIA](memory-capture.md) — 既存の適用例（SK hynix / NVIDIA、保留）
+* 適用例（補助層）: [SK hynix / NVIDIA](memory-capture.md) — 既存の適用例（SK hynix / NVIDIA、次の一次資料で判定）
 
 **構造化入力**: [themes.csv](../seeds/themes.csv) · [theme_stack_roles.csv](../seeds/theme_stack_roles.csv) · [theme_observables.csv](../seeds/theme_observables.csv) · [theme_falsifiers.csv](../seeds/theme_falsifiers.csv) · [theme_knowledge_links.csv](../seeds/theme_knowledge_links.csv)
 

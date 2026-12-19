@@ -25,7 +25,7 @@ x-aschenbrenner-research-note: "research/asi-hard-bet.md"
 
 **研究ノート**: [ASIへのハードベット研究ノート](../research/asi-hard-bet.md) · [MISSION](../MISSION.md#方向仮説asiへのハードベットagiで止まらない) · [Big Theme Radar](../research/big-themes.md)
 
-**調査上の判定**: 方向仮説・保留（テーマと一次証拠で検証する） / **証拠の状態**: 一部・間接の一次証拠のみ
+**調査上の判定**: 方向仮説・検証中（テーマと一次証拠で検証する） / **証拠の状態**: 一部・間接の一次証拠のみ
 
 この賭けは検証前の方向仮説である。到来時期や確率を確認済み事実として扱わず、テーマの順位・状態をこの賭けから自動決定しない。テーマの順位は [themes.csv](../seeds/themes.csv) の調査優先度と各テーマの観測・反証条件で決める。
 

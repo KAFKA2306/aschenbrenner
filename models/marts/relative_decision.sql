@@ -75,12 +75,12 @@ select
     end as cash_gap,
     case
         when is_refuted then 'refuted'
-        when not review_is_active then 'hold'
+        when not review_is_active then 'needs_evidence'
         when price_readiness = 'requires_valuation'
             and target_readiness = 'requires_comparison'
             and alternative_readiness = 'requires_comparison'
             and target_gap > 0 and target_gap > alternative_gap
         then 'candidate_requires_evidence'
-        else 'hold'
+        else 'needs_evidence'
     end as verdict
 from comparisons

@@ -5,7 +5,7 @@ id: "theme-robot-intelligence"
 status: "draft"
 x-aschenbrenner-rules-version: "1"
 x-aschenbrenner-theme-rank: 1
-x-aschenbrenner-theme-status: "有力・保留"
+x-aschenbrenner-theme-status: "本命"
 x-aschenbrenner-cutoff-date: "2026-11-24"
 x-aschenbrenner-research-note: "research/themes/robot-intelligence.md"
 ---
@@ -14,15 +14,15 @@ x-aschenbrenner-research-note: "research/themes/robot-intelligence.md"
 
 # ロボットのかしこさ（Physical AI）
 
-**順位**: 1位 / **状態**: 有力・保留 / **判断時点**: 2026-11-24
+**順位**: 1位 / **状態**: 本命 / **判断時点**: 2026-11-24
 
 **大きな変化**: ロボットが専用装置から「汎用モデルを載せ替える身体」へ変わり、2028年以降はロボット建屋の物理RSIが重なる。価値は統合ソフト・現地導入からモデル・推論チップ・センサー/アクチュエータ・データ・電力へ移り、既存インテグレータは顧客チャネルか陳腐化資産になる。
 
-**次の見直しトリガー**: 同一モデルの複数顧客・複数ハードへの転移、拠点別工数と受入後現金、モデル/チップの実現価格を次回およびその次の通期開示（2027〜2028年）までに確認できなければ順位を下げる。T1・T2に加えT3またはT4が確認できれば「有力・保留」から確認済みテーマへ上げる。
+**次の見直しトリガー**: 同一モデルの複数顧客・複数ハードへの転移、拠点別工数と受入後現金、モデル/チップの実現価格を次回およびその次の通期開示（2027〜2028年）までに確認できなければ順位を下げる。T1・T2に加えT3またはT4が確認できれば「本命」から確認済みテーマへ上げる。
 
 **研究ノート**: [ロボットのかしこさ（Physical AI）](../research/themes/robot-intelligence.md) · [Big Theme Radar](../research/big-themes.md)
 
-**調査上の判定**: テーマ仮説・保留（企業評価の前にテーマ確認が必要） / **証拠の状態**: 一部・間接の一次証拠のみ
+**調査上の判定**: テーマ仮説・検証中（企業評価の前にテーマ確認が必要） / **証拠の状態**: 一部・間接の一次証拠のみ
 
 ## スタック別の利益移動
 
@@ -58,7 +58,7 @@ x-aschenbrenner-research-note: "research/themes/robot-intelligence.md"
 ### T2 現場採算（`robot-t2-site-economics`）
 
 * **観測**: 追加拠点で導入工数が減り、仮受入後の維持費・投資を引いた実現金が改善する
-* **なぜ重要か**: 稼働済み件数・売上増と株主に残る現金を分ける条件。既存robotics-capture比較は保留。
+* **なぜ重要か**: 稼働済み件数・売上増と株主に残る現金を分ける条件。既存robotics-capture比較は次の一次資料で判定する。
 * **確認条件**: 拠点別/導入時期別の工数低下と、受入後の実入金から維持費・投資を引いた現金の改善が開示される。
 * **反証条件**: 稼働済み件数は増えても最終受入・代金回収が進まず、全社営業CFが繰延収益の流入に依存し続ける。工数節減がコストプラスで顧客に渡る。
 * **証拠状態**: 一部確認済み（一次）
@@ -123,7 +123,7 @@ x-aschenbrenner-research-note: "research/themes/robot-intelligence.md"
 
 * 因果仮説（補助層）: [追加拠点での導入学習と回収](deployment-learning-curve.md) — 因果メカニズム（導入学習と回収）
 * 制約ノード（補助層）: [現地倉庫ロボット導入工数（Onsite warehouse deployment labor）](warehouse-deployment.md) — 主要ボトルネック（現地導入工数）
-* 適用例（補助層）: [Symbotic / No action](robotics-capture.md) — 既存の適用例（Symbotic / No action、保留）
+* 適用例（補助層）: [Symbotic / No action](robotics-capture.md) — 既存の適用例（Symbotic / No action、次の一次資料で判定）
 
 **構造化入力**: [themes.csv](../seeds/themes.csv) · [theme_stack_roles.csv](../seeds/theme_stack_roles.csv) · [theme_observables.csv](../seeds/theme_observables.csv) · [theme_falsifiers.csv](../seeds/theme_falsifiers.csv) · [theme_knowledge_links.csv](../seeds/theme_knowledge_links.csv)
 

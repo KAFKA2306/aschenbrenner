@@ -5,7 +5,7 @@ id: "theme-ai-rd-automation"
 status: "draft"
 x-aschenbrenner-rules-version: "1"
 x-aschenbrenner-theme-rank: 2
-x-aschenbrenner-theme-status: "有力・保留"
+x-aschenbrenner-theme-status: "有力"
 x-aschenbrenner-cutoff-date: "2026-11-24"
 x-aschenbrenner-research-note: "research/themes/ai-rd-automation.md"
 ---
@@ -14,7 +14,7 @@ x-aschenbrenner-research-note: "research/themes/ai-rd-automation.md"
 
 # AI研究開発の自動化（Loop 1 RSI）
 
-**順位**: 2位 / **状態**: 有力・保留 / **判断時点**: 2026-11-24
+**順位**: 2位 / **状態**: 有力 / **判断時点**: 2026-11-24
 
 **大きな変化**: AIがAI研究開発を自動化し、進歩の律速が人間の研究者から計算・電力・事後学習/推論へ移る。2027年にアルゴリズム進歩約1.5 OOM/年（合計約2.0 OOM/年）へ加速し、計算量は4Q26で約87%が事後学習・RL・推論へ移る。
 
@@ -22,7 +22,7 @@ x-aschenbrenner-research-note: "research/themes/ai-rd-automation.md"
 
 **研究ノート**: [AI研究開発の自動化（Loop 1 RSI）](../research/themes/ai-rd-automation.md) · [Big Theme Radar](../research/big-themes.md)
 
-**調査上の判定**: テーマ仮説・保留（企業評価の前にテーマ確認が必要） / **証拠の状態**: 一部・間接の一次証拠のみ
+**調査上の判定**: テーマ仮説・検証中（企業評価の前にテーマ確認が必要） / **証拠の状態**: 一部・間接の一次証拠のみ
 
 ## スタック別の利益移動
 

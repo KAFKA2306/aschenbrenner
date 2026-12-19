@@ -1,7 +1,7 @@
 link_id,theme_id,target_kind,target_id,relation
 robot-link-warehouse-deployment,robot-intelligence,constraint_node,warehouse-deployment,主要ボトルネック（現地導入工数）
 robot-link-deployment-learning,robot-intelligence,hypothesis,deployment-learning-curve,因果メカニズム（導入学習と回収）
-robot-link-robotics-capture,robot-intelligence,application,robotics-capture,既存の適用例（Symbotic / No action、保留）
+robot-link-robotics-capture,robot-intelligence,application,robotics-capture,既存の適用例（Symbotic / No action、次の一次資料で判定）
 aird-link-frontier-shift,ai-rd-automation,hypothesis,frontier-shift-obsolescence,因果メカニズム（フロンティア更新と陳腐化）
 aird-link-accelerator-design,ai-rd-automation,constraint_node,accelerator-design-ip,設計・移植優位の制約ノード
 aird-link-hbm-capacity,ai-rd-automation,constraint_node,hbm-capacity,供給網の制約（メモリ）
@@ -10,7 +10,7 @@ mem-link-hbm-capacity,memory-and-inference-compute,constraint_node,hbm-capacity,
 mem-link-spot-compute,memory-and-inference-compute,constraint_node,spot-compute-capacity,変動価格計算の捕捉
 mem-link-lead-time,memory-and-inference-compute,hypothesis,lead-time-bottleneck,因果メカニズム（増産の遅れと価格決定力）
 mem-link-supply-substitution,memory-and-inference-compute,hypothesis,supply-curve-substitution,供給曲線上の代替
-mem-link-memory-capture,memory-and-inference-compute,application,memory-capture,既存の適用例（SK hynix / NVIDIA、保留）
+mem-link-memory-capture,memory-and-inference-compute,application,memory-capture,既存の適用例（SK hynix / NVIDIA、次の一次資料で判定）
 power-link-transformer,power-and-substitution,constraint_node,transformer-capacity,主要ボトルネック（高圧変圧器）
 power-link-power-generation,power-and-substitution,constraint_node,power-generation-capacity,代替電源の供給曲線
 power-link-spot-compute,power-and-substitution,constraint_node,spot-compute-capacity,固定契約から変動価格への移動
@@ -21,4 +21,4 @@ asi-link-accelerator-design,asi-obsolescence-and-new-scarcity,constraint_node,ac
 asi-link-hbm-capacity,asi-obsolescence-and-new-scarcity,constraint_node,hbm-capacity,新しい希少性の候補（HBM認定能力）
 asi-link-spot-compute,asi-obsolescence-and-new-scarcity,constraint_node,spot-compute-capacity,固定契約から変動価格・陳腐化前回収へ（制約ノード）
 asi-link-power-generation,asi-obsolescence-and-new-scarcity,constraint_node,power-generation-capacity,新しい希少性の候補（電力・代替電源）
-asi-link-memory-capture,asi-obsolescence-and-new-scarcity,application,memory-capture,既存の適用例（SK hynix / NVIDIA、保留）
+asi-link-memory-capture,asi-obsolescence-and-new-scarcity,application,memory-capture,既存の適用例（SK hynix / NVIDIA、次の一次資料で判定）

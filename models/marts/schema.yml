@@ -103,7 +103,7 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ['hold', 'requires_valuation']
+                values: ['needs_evidence', 'requires_valuation']
   - name: constraint_exposure
     columns:
       - name: entity_id
@@ -120,7 +120,7 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ['hold', 'requires_evaluation', 'refuted']
+                values: ['needs_evidence', 'requires_evaluation', 'refuted']
   - name: valuation_gap
     columns:
       - name: valuation_basis
@@ -134,7 +134,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['hold', 'requires_comparison']
+                values: ['needs_evidence', 'requires_comparison']
   - name: relative_decision
     columns:
       - name: verdict
@@ -142,7 +142,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['hold', 'candidate_requires_evidence', 'refuted']
+                values: ['needs_evidence', 'candidate_requires_evidence', 'refuted']
   - name: regime_robustness
     columns:
       - name: verdict
@@ -150,4 +150,4 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['hold', 'robust_candidate_requires_evidence', 'refuted']
+                values: ['needs_evidence', 'robust_candidate_requires_evidence', 'refuted']

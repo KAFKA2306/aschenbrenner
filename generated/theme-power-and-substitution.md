@@ -5,7 +5,7 @@ id: "theme-power-and-substitution"
 status: "draft"
 x-aschenbrenner-rules-version: "1"
 x-aschenbrenner-theme-rank: 4
-x-aschenbrenner-theme-status: "有力・保留"
+x-aschenbrenner-theme-status: "有力"
 x-aschenbrenner-cutoff-date: "2026-11-24"
 x-aschenbrenner-research-note: "research/themes/power-and-substitution.md"
 ---
@@ -14,7 +14,7 @@ x-aschenbrenner-research-note: "research/themes/power-and-substitution.md"
 
 # 電力・供給曲線の代替
 
-**順位**: 4位 / **状態**: 有力・保留 / **判断時点**: 2026-11-24
+**順位**: 4位 / **状態**: 有力 / **判断時点**: 2026-11-24
 
 **大きな変化**: 10GW〜100GW級クラスターの電力需要が変圧器・ガスタービンの納期を詰まらせ、長期固定価格で売り切ったタービンの上振れを、増産可能な燃料電池など供給曲線上の代替へ移す。
 
@@ -22,7 +22,7 @@ x-aschenbrenner-research-note: "research/themes/power-and-substitution.md"
 
 **研究ノート**: [電力・供給曲線の代替](../research/themes/power-and-substitution.md) · [Big Theme Radar](../research/big-themes.md)
 
-**調査上の判定**: テーマ仮説・保留（企業評価の前にテーマ確認が必要） / **証拠の状態**: 一部・間接の一次証拠のみ
+**調査上の判定**: テーマ仮説・検証中（企業評価の前にテーマ確認が必要） / **証拠の状態**: 一部・間接の一次証拠のみ
 
 ## スタック別の利益移動
 

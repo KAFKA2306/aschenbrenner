@@ -110,6 +110,6 @@ select
         when status = '終了' then 'closed'
         when status = '確認済み' and evidence_ready_for_confirmation
             then 'confirmed_direction_hypothesis'
-        else 'direction_hypothesis_hold'
+        else 'direction_hypothesis_live'
     end as readiness
 from graded
