@@ -180,10 +180,8 @@ def lint_themes(study_cutoffs):
         sys.exit("themes.csv: duplicate theme_id")
     if sorted(ranks) != list(range(1, len(themes) + 1)):
         sys.exit("themes.csv: ranks must be unique and contiguous from 1")
-    if len(themes) != 4 or not any(
-        row["theme_id"] == "robot-intelligence" and row["rank"] == "1" for row in themes
-    ):
-        sys.exit("themes.csv: expected 4 themes with robot-intelligence ranked 1")
+    if not themes:
+        sys.exit("themes.csv: at least one theme is required")
     theme_set = set(theme_ids)
     note_ids = {p.stem for p in (ROOT / "research/themes").glob("*.md")}
     if note_ids - theme_set:

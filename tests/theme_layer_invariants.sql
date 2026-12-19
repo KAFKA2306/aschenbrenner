@@ -1,17 +1,10 @@
-select 'themes: require 4 themes with contiguous unique ranks 1..4' as failure
+select 'themes: ranks must be unique and contiguous from 1' as failure
 from (
     select count(*) as n, count(distinct rank) as distinct_ranks,
         min(rank) as min_rank, max(rank) as max_rank
     from {{ ref('themes') }}
 ) t
-where t.n <> 4 or t.distinct_ranks <> 4 or t.min_rank <> 1 or t.max_rank <> 4
-union all
-select 'themes: robot-intelligence must exist at rank 1' as failure
-from (
-    select count(*) filter (where theme_id = 'robot-intelligence' and rank = 1) as ok
-    from {{ ref('themes') }}
-) t
-where t.ok <> 1
+where t.n = 0 or t.distinct_ranks <> t.n or t.min_rank <> 1 or t.max_rank <> t.n
 union all
 select 'themes: every theme needs stack roles and all four profit-migration roles' as failure
 from {{ ref('themes') }} t

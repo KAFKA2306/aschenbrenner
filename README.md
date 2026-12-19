@@ -1,14 +1,14 @@
-# Aschenbrenner | 次の大きな投資テーマを探す研究デスク
+# Aschenbrenner | 次の時代の投資テーマを定義する研究機関
 
-技術の大きな転換から「次に何が足りなくなり、利益が誰から誰へ移るか」を先に見つける研究リポジトリ。個別銘柄の細かな評価より一歩手前で、**どのテーマを、どの因果で追い、何を観測したら見立てを変えるか**を残す。
+技術の大転換をいち早く読み、コンセンサスが固まる前に「何が希少になり、利益が誰から誰へ移り、誰が払い、何が陳腐化するのか」を因果で描く研究リポジトリ。確認・反証の観測条件と次の一次資料を先に決め、証拠が変わるたびに見立てと順位を更新する。個別企業の評価は、テーマを確認した後の補助層に置く。
 
 - [研究の入口｜ビッグテーマと読み方](index.md)
-- [Big Theme Radar｜4つの候補テーマの比較・順位・観測条件](research/big-themes.md)
-- [MISSION｜研究の目的・不変条件・完了基準](MISSION.md)
+- [Big Theme Radar｜いま追う4候補テーマの比較・順位・観測条件](research/big-themes.md)
+- [MISSION｜次の大テーマを定義する目的・不変条件・完成基準](MISSION.md)
 
 ## いま追っている大きな変化
 
-土台は Situational Awareness LP Letter 5（2026-11-24）の5つの転換（照合済みの要約は [BIBLES](BIBLES.md)）。
+出発点のレンズは Situational Awareness LP Letter 5（2026-11-24）の5つの転換（照合済みの要約は [BIBLES](BIBLES.md)）。原典はゴールではなく出発点であり、次のテーマは原典の外で見つける。
 
 1. **AIがAI研究開発を自動化する Loop 1 RSI**：2027年にアルゴリズム進歩が約1.5 OOM/年、合計約2.0 OOM/年（「1年で3年分」、範囲2〜6年）へ加速し、計算量は事後学習・RL・推論へ移る（4Q26でラボ計算量の約87%）。
 2. **物理RSIと「ロボットはソフトウェア問題」**：2028年以降、チップ設計・ロボット建屋へ波及する。ロボティクスはハードではなく汎用物理知能の問題であり、任意のハードへモデルを載せられれば数億〜数十億台のロボット建屋が始まる。
@@ -25,19 +25,20 @@
 | 3 | メモリ・推論計算の詰まり | RL・長時間推論がメモリ帯域・容量を押し上げ、認定済み能力の増産が追いつくまで単価と現金がメモリ側に残るかが焦点。固定価格・上限付き契約は上振れを顧客に返す。既存比較はデータ欠損で保留。 | 契約単価と価格上限の割合、認定能力・増産、投資後セグメント現金、スポット `$/kWh`、代替（NAND/HBF・光）採用 | [テーマブリーフ](research/themes/memory-and-inference-compute.md) |
 | 4 | 電力・供給曲線の代替 | 10GW〜100GW級クラスターの電力需要が変圧器・ガスタービンの納期を詰まらせ、長期固定価格で売り切ったタービンの上振れを、増産可能な燃料電池などへ移す。 | タービン受注残と契約価格条件、燃料電池の受注MW・単価・稼働率、変圧器リードタイム、データセンターの電力契約 | [テーマブリーフ](research/themes/power-and-substitution.md) |
 
-順位は「テーマの大きさ × 波及経路の太さ × いまの一次証拠の強さ × まだ市場の織り込みが確定していないか」による**調査優先度**であり、投資確信度ではない。**4テーマとも個別企業の投資判断は保留（`hold`）**。買いリストではない。順位・証拠状態・未確認の観測を構造化したビューは [構造化テーマレーダー](generated/theme-radar.md) にある。
+順位は「テーマの大きさ × 波及経路の太さ × いまの一次証拠の強さ × まだ市場の織り込みが確定していないか」による**調査優先度**であり、投資確信度ではない。**4テーマとも個別企業の投資判断は保留（`hold`）**。買いリストではない。4テーマは現在の候補であり、天井ではない。新しいテーマは同じ手順で追加・再順位する（順位・件数はコードやlintに固定しない）。順位・証拠状態・未確認の観測を構造化したビューは [構造化テーマレーダー](generated/theme-radar.md) にある。
 
 ## このリポジトリの使い方
 
 1. [index.md](index.md) か [research/big-themes.md](research/big-themes.md) で、追っている大きな変化と候補テーマの順位を見る。構造化された比較は [generated/theme-radar.md](generated/theme-radar.md)、各テーマのスタック別利益移動・観測・反証条件は [generated/index.md](generated/index.md) から辿る。
 2. 気になるテーマのブリーフを読む：**大きな変化 → 因果メカニズム → 利益の移動（誰が受け取り、誰が払い、何が代替・コモディティ化するか）→ 確認／反証の観測条件 → 既知・織り込み済み・未確認 → 次の一次資料**。対応する構造化ページは `generated/theme-<theme_id>.md`。
-3. 個別企業の証拠と反証条件は [Letter 5の判断構造と原典外への適用](research/cash-before-obsolescence.md)（[章ごとの索引](research/cash-before-obsolescence.md#letter-5の判断を章ごとにたどる)、SK hynix / NVIDIA、Symbotic 転用）、[HBM・電力・スポット計算量の供給制約整理](research/hbm-and-power-bottlenecks.md)、[構造化知識](generated/index.md) の補助層（因果仮説・制約ノード・適用例）に降りる。判断を更新するときは情報カットオフ（排他的）より前の証拠だけを使い、確認済み・欠損・次の資料・判定が動く条件をセットで残す。
+3. 必要なだけ企業検証の補助層へ降りる：個別企業の証拠と反証条件は [Letter 5の判断構造と原典外への適用](research/cash-before-obsolescence.md)（[章ごとの索引](research/cash-before-obsolescence.md#letter-5の判断を章ごとにたどる)、SK hynix / NVIDIA、Symbotic 転用）、[HBM・電力・スポット計算量の供給制約整理](research/hbm-and-power-bottlenecks.md)、[構造化知識](generated/index.md) の補助層（因果仮説・制約ノード・適用例）に降りる。
+4. 更新し、別のテーマへ広げる：判断を更新するときは情報カットオフ（排他的）より前の証拠だけを使い、確認済み・欠損・次の資料・判定が動く条件をセットで残す。同じ事実がなければ順位・状態・生成物を変えない。同じ手順と構造を別産業のテーマにも使う。
 
 ## ファイル地図
 
 | 場所 | 内容 |
 | --- | --- |
-| [research/big-themes.md](research/big-themes.md) | Big Theme Radar。4テーマの比較・順位・再順位条件・観測カレンダー |
+| [research/big-themes.md](research/big-themes.md) | Big Theme Radar。現在の4候補テーマの比較・順位・再順位条件・観測カレンダー |
 | [research/themes/robot-intelligence.md](research/themes/robot-intelligence.md) | 旗艦テーマブリーフ：ロボットのかしこさ（Physical AI） |
 | [research/themes/ai-rd-automation.md](research/themes/ai-rd-automation.md) | AI研究開発の自動化（Loop 1 RSI） |
 | [research/themes/memory-and-inference-compute.md](research/themes/memory-and-inference-compute.md) | メモリ・推論計算の詰まり |
@@ -47,7 +48,7 @@
 | [generated/index.md](generated/index.md) | テーマ（主層）→ 仮説・制約ノード・適用例（補助層）の入口（`seeds/` から生成） |
 | [generated/theme-radar.md](generated/theme-radar.md) | 構造化テーマレーダー：4テーマの順位・状態・証拠状態・未確認観測・ギャップ（`seeds/themes.csv` 他から生成） |
 | `generated/theme-<theme_id>.md` | 各テーマの構造化ページ（スタック別利益移動・観測条件・反証条件・補助層へのリンク、例：[ロボット](generated/theme-robot-intelligence.md)） |
-| [BIBLES.md](BIBLES.md) / [MISSION.md](MISSION.md) / [contract.md](contract.md) | 原典、目的・不変条件、テーマ契約と9軸補助契約 |
+| [BIBLES.md](BIBLES.md) / [MISSION.md](MISSION.md) / [contract.md](contract.md) | 出発点の原典、次の大テーマを定義する目的・不変条件・完成基準、テーマ契約と9軸補助契約 |
 
 ## 仕組み・再現（詳細）
 
@@ -55,6 +56,6 @@
 - 構造化知識の正本は `seeds/`。主層はテーマ（`themes.csv` / `theme_stack_roles.csv` / `theme_observables.csv` / `theme_falsifiers.csv` / `theme_knowledge_links.csv`）、補助層は仮説・制約ノード・適用例・企業valuation。追記・修正は `seeds/` に行い、`mise run render` で [generated/](generated/index.md) を再生成する（生成物は手編集しない）。人が書くテーマ・解釈・反証は `research/` に置き、[OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md) に従う。dbtは `theme_radar` / `theme_readiness` / `theme_stack_capture` / `theme_observable_status` で順位・証拠状態・未確認の明示・参照整合・一次証拠なしの確認済み禁止を検証する。
 - 検索・参照は `mise run ctx -- map`、`mise run ctx -- find 'テーマ' --limit 3`、`mise run ctx -- open research/big-themes.md#結論-いま追う4テーマと順位 --budget 8000` など、Gitから再生成するDuckDB索引を使う。過去検索は `--ref` と `--as-of` を併用する。
 - テーマの定量・検証モデルは [models/marts/theme_radar.sql](models/marts/theme_radar.sql) と [theme_readiness.sql](models/marts/theme_readiness.sql)。個別企業の補助モデルは [models/marts/valuation_gap.sql](models/marts/valuation_gap.sql)（評価余裕）と [relative_decision.sql](models/marts/relative_decision.sql) / [regime_robustness.sql](models/marts/regime_robustness.sql)（相対判定）。価格逆算の条件は [procedures/market-implied-cash.md](procedures/market-implied-cash.md)。半導体の共通事実の正本は[既存のデータ基盤](https://github.com/KAFKA2306/semiconductor-earnings-model/blob/main/docs/data-sources.md)のまま。
-- 初版の進捗：[原典再現 #5](https://github.com/KAFKA2306/aschenbrenner/issues/5) · [反証と異常系 #6](https://github.com/KAFKA2306/aschenbrenner/issues/6) · [未論及企業への移植 #7](https://github.com/KAFKA2306/aschenbrenner/issues/7)
+- 初版の完成基準は [MISSION](MISSION.md#初版の完成基準)。原典再現・反証・移植の既存トラック：[原典再現 #5](https://github.com/KAFKA2306/aschenbrenner/issues/5) · [反証と異常系 #6](https://github.com/KAFKA2306/aschenbrenner/issues/6) · [未論及企業への移植 #7](https://github.com/KAFKA2306/aschenbrenner/issues/7)
 
 公開資料を使う非公式の独立研究です。レオポルド・アッシェンブレナー本人および Situational Awareness LP との関係はありません。

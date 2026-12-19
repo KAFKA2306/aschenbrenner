@@ -475,7 +475,8 @@ def render(root):
     )
     radar_body = (
         cutoff_line
-        + '順位は調査優先度であり投資確信度ではない。個別企業の評価はテーマ確認後の補助層で行い、'
+        + '順位は調査優先度であり投資確信度ではない。テーマは証拠で追加・再順位し、'
+          '個別企業の評価はテーマ確認後の補助層で行い、'
           '直接の一次証拠が揃わないテーマを確認済み・支持・買いとして扱わない。\n\n'
         + '## テーマ一覧（順位順）\n\n'
         + '| 順位 | テーマ | 状態 | 調査上の判定 | 証拠の状態 | 未確認・要確認の観測 | 開いている反証条件 | 読む |\n'
@@ -502,7 +503,7 @@ def render(root):
         radar_body, **radar_metadata)
 
     index = [INDEX_TITLE, "", MARKER, "", "## テーマ（主層）", "",
-             "* [ビッグテーマ・レーダー（構造化）](theme-radar.md) - 4テーマの比較・順位・証拠状態"]
+             f"* [ビッグテーマ・レーダー（構造化）](theme-radar.md) - {len(themes)}テーマの比較・順位・証拠状態"]
     for theme_id, theme in theme_order:
         if theme["status"] != "終了":
             index.append(
