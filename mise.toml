@@ -18,3 +18,7 @@ run = "uv run tools/knowledge.py"
 
 [tasks.render]
 run = "python tools/render_knowledge.py"
+
+[tasks.semiconductor-check]
+description = "Check memory equipment commitments against the upstream Gold API"
+run = "uv run --no-project tools/check_semiconductor.py"

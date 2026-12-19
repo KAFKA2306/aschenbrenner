@@ -75,3 +75,13 @@
 - 初版の完成基準は [MISSION](MISSION.md#初版の完成基準)。原典再現・反証・移植の既存トラック：[原典再現 #5](https://github.com/KAFKA2306/aschenbrenner/issues/5) · [反証と異常系 #6](https://github.com/KAFKA2306/aschenbrenner/issues/6) · [未論及企業への移植 #7](https://github.com/KAFKA2306/aschenbrenner/issues/7)。MISSIONの完成基準に沿う追跡：[ASIへのハードベットの観測・反証ループ #8](https://github.com/KAFKA2306/aschenbrenner/issues/8) · [旗艦テーマ「ロボットのかしこさ」の一次資料検証 #9](https://github.com/KAFKA2306/aschenbrenner/issues/9) · [原典外の次テーマの発見・追加 #10](https://github.com/KAFKA2306/aschenbrenner/issues/10)
 
 公開資料を使う非公式の独立研究です。レオポルド・アッシェンブレナー本人および Situational Awareness LP との関係はありません。
+
+## 半導体の設備取得契約を照合する
+
+```sh
+mise run semiconductor-check --as-of 2026-11-15
+```
+
+semiconductor-earnings-model の公開 Gold API を直接読み、dbt で Micron と SK hynix の連結有形固定資産取得契約残高を会社内で前四半期と比較する。JSON に情報締切、API スキーマ版、入力 SHA-256、両四半期の事実 ID・公表日・出典箇所を返す。保存済みの同じ Gold API 応答を `--snapshot /path/to/gold.json` で指定すると、ネットワークなしでその入力を再計算できる。通常実行は CLI と SQL のみで、モデル呼び出しはない。
+
+締切当日までに公表された観測だけを使う。欠測、競合、定義や単位の差は比較ステータスに残す。取得契約はメモリ供給を検証するための先行指標で、HBM 能力、稼働済み設備、現金投資や利益は別途観測する。旗艦のロボット仮説には、同じ API にない拠点別導入工数・介入時間・受入後現金が必要となる。
