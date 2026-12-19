@@ -26,3 +26,7 @@ x-aschenbrenner-evidence-kind: "inference"
 導入工数の節減が顧客値引きに吸収されるか保守費増・統合優位喪失で相殺される
 
 [構造化入力](../seeds/causal_hypotheses.csv)
+
+## 関連テーマ（主層）
+
+* [ロボットのかしこさ（Physical AI）](theme-robot-intelligence.md)

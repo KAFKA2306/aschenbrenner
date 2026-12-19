@@ -13,3 +13,8 @@ x-aschenbrenner-rules-version: "1"
 [因果仮説](lead-time-bottleneck.md)
 
 [構造化入力](../seeds/constraint_nodes.csv)
+
+## 関連テーマ（主層）
+
+* [AI研究開発の自動化（Loop 1 RSI）](theme-ai-rd-automation.md)
+* [メモリ・推論計算の詰まり](theme-memory-and-inference-compute.md)

@@ -13,3 +13,7 @@ x-aschenbrenner-rules-version: "1"
 [因果仮説](supply-curve-substitution.md)
 
 [構造化入力](../seeds/constraint_nodes.csv)
+
+## 関連テーマ（主層）
+
+* [電力・供給曲線の代替](theme-power-and-substitution.md)

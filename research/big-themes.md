@@ -185,8 +185,9 @@ Letter 5 が描く大きな変化は、単一の「AIブーム」ではなく、
 
 - [MISSION｜目的・不変条件・完了基準](../MISSION.md)
 - [BIBLES｜原典と抽出した因果鎖](../BIBLES.md)
-- [9軸の入出力契約](../contract.md)
-- [構造化知識（仮説・制約ノード・適用例）](../generated/index.md)
+- [テーマ契約と9軸の補助契約](../contract.md)
+- [構造化ビッグテーマ・レーダー（生成）](../generated/theme-radar.md)
+- [テーマ別構造化知識（テーマ・仮説・制約ノード・適用例）](../generated/index.md)
 - [Letter 5の判断構造と原典外への適用](cash-before-obsolescence.md)（[章ごとの索引](cash-before-obsolescence.md#letter-5の判断を章ごとにたどる)）
 - [HBM・電力・スポット計算量の供給制約整理](hbm-and-power-bottlenecks.md)
 

@@ -73,3 +73,35 @@ seeds:
         started_at: date
         closed_at: date
         close_reason: varchar
+    themes:
+      +column_types:
+        theme_id: varchar
+        rank: integer
+        status: varchar
+        decision_cutoff: date
+        research_note: varchar
+    theme_stack_roles:
+      +column_types:
+        role_id: varchar
+        theme_id: varchar
+        role: varchar
+        evidence_status: varchar
+    theme_observables:
+      +column_types:
+        observable_id: varchar
+        theme_id: varchar
+        evidence_status: varchar
+    theme_falsifiers:
+      +column_types:
+        falsifier_id: varchar
+        theme_id: varchar
+        linked_observable_id: varchar
+        falsifier_status: varchar
+        evidence_status: varchar
+    theme_knowledge_links:
+      +column_types:
+        link_id: varchar
+        theme_id: varchar
+        target_kind: varchar
+        target_id: varchar
+        relation: varchar

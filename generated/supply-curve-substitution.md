@@ -26,3 +26,8 @@ x-aschenbrenner-evidence-kind: "inference"
 一次供給の早期緩和で代替需要が消滅するか代替技術の認定失敗・固定価格化で現金回収に届かない
 
 [構造化入力](../seeds/causal_hypotheses.csv)
+
+## 関連テーマ（主層）
+
+* [メモリ・推論計算の詰まり](theme-memory-and-inference-compute.md)
+* [電力・供給曲線の代替](theme-power-and-substitution.md)

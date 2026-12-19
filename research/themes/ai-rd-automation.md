@@ -101,8 +101,9 @@ Letter 5 は、直近6か月のモデルが売上の8割超を生むラボ層を
 - [ロボットのかしこさ](robot-intelligence.md) · [メモリ・推論計算の詰まり](memory-and-inference-compute.md) · [電力・供給曲線の代替](power-and-substitution.md)
 - [Letter 5の判断構造と原典外への適用](../cash-before-obsolescence.md)
 - [HBM・電力・スポット計算量の供給制約整理](../hbm-and-power-bottlenecks.md)
+- [構造化テーマビュー（生成）](../../generated/theme-ai-rd-automation.md) · [構造化テーマレーダー](../../generated/theme-radar.md)
 - [frontier-shift-obsolescence](../../generated/frontier-shift-obsolescence.md) · [accelerator-design-ip](../../generated/accelerator-design-ip.md)
-- [MISSION](../../MISSION.md) · [BIBLES](../../BIBLES.md) · [9軸の契約](../../contract.md)
+- [MISSION](../../MISSION.md) · [BIBLES](../../BIBLES.md) · [テーマ契約と9軸の補助契約](../../contract.md)
 
 [^source-1]: https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf
 [^source-2]: https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf

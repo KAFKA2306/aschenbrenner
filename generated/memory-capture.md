@@ -24,3 +24,7 @@ indeterminate_reason: {"confirmed_and_missing": "SK hynixの長期契約に価�
 * 判定が動く条件: 価格帯と増産投資を反映しても超過キャッシュが市場の織り込みを上回り、同一前提のNVIDIAより余裕が大きいと分かる。
 
 [構造化入力](../seeds/hypothesis_applications.csv) · [判定の定義](../models/marts/hypothesis_readiness.sql)
+
+## 関連テーマ（主層）
+
+* [メモリ・推論計算の詰まり](theme-memory-and-inference-compute.md)

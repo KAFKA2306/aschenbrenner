@@ -1,0 +1,272 @@
+version: 2
+seeds:
+  - name: themes
+    columns:
+      - name: theme_id
+        data_tests: [unique, not_null]
+      - name: rank
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['有力・保留', '保留', '確認済み', '反証', '終了']
+      - name: decision_cutoff
+        data_tests: [not_null]
+      - name: research_note
+        data_tests: [not_null]
+      - name: big_shift
+        data_tests: [not_null]
+      - name: next_review_trigger
+        data_tests: [not_null]
+  - name: theme_stack_roles
+    columns:
+      - name: role_id
+        data_tests: [unique, not_null]
+      - name: theme_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('themes')
+                field: theme_id
+      - name: role
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['beneficiary', 'payer', 'substitute', 'commoditized']
+      - name: evidence_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['confirmed_primary', 'partial_primary', 'indirect_primary', 'external_claim', 'inference', 'unconfirmed']
+      - name: stack_layer
+        data_tests: [not_null]
+      - name: mechanism
+        data_tests: [not_null]
+  - name: theme_observables
+    columns:
+      - name: observable_id
+        data_tests: [unique, not_null]
+      - name: theme_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('themes')
+                field: theme_id
+      - name: evidence_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['confirmed_primary', 'partial_primary', 'indirect_primary', 'external_claim', 'inference', 'unconfirmed']
+      - name: label
+        data_tests: [not_null]
+      - name: observable
+        data_tests: [not_null]
+      - name: next_primary_source
+        data_tests: [not_null]
+      - name: next_check
+        data_tests: [not_null]
+  - name: theme_falsifiers
+    columns:
+      - name: falsifier_id
+        data_tests: [unique, not_null]
+      - name: theme_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('themes')
+                field: theme_id
+      - name: linked_observable_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('theme_observables')
+                field: observable_id
+      - name: falsifier_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['open', 'triggered', 'cleared']
+      - name: evidence_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['confirmed_primary', 'partial_primary', 'indirect_primary', 'external_claim', 'inference', 'unconfirmed']
+      - name: falsifier
+        data_tests: [not_null]
+  - name: theme_knowledge_links
+    columns:
+      - name: link_id
+        data_tests: [unique, not_null]
+      - name: theme_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('themes')
+                field: theme_id
+      - name: target_kind
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['hypothesis', 'constraint_node', 'application']
+      - name: target_id
+        data_tests: [not_null]
+      - name: relation
+        data_tests: [not_null]
+models:
+  - name: theme_observable_status
+    columns:
+      - name: observable_id
+        data_tests: [unique, not_null]
+      - name: theme_id
+        data_tests: [not_null]
+      - name: evidence_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['confirmed_primary', 'partial_primary', 'indirect_primary', 'external_claim', 'inference', 'unconfirmed']
+      - name: is_confirmed_primary
+        data_tests: [not_null]
+      - name: is_unconfirmed
+        data_tests: [not_null]
+      - name: blocks_theme_confirmation
+        data_tests: [not_null]
+  - name: theme_stack_capture
+    columns:
+      - name: role_id
+        data_tests: [unique, not_null]
+      - name: theme_id
+        data_tests: [not_null]
+      - name: role
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['beneficiary', 'payer', 'substitute', 'commoditized']
+      - name: evidence_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['confirmed_primary', 'partial_primary', 'indirect_primary', 'external_claim', 'inference', 'unconfirmed']
+      - name: is_confirmed_primary
+        data_tests: [not_null]
+      - name: is_unconfirmed
+        data_tests: [not_null]
+  - name: theme_readiness
+    columns:
+      - name: theme_id
+        data_tests: [unique, not_null]
+      - name: rank
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['有力・保留', '保留', '確認済み', '反証', '終了']
+      - name: primary_evidence_grade
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['primary_present', 'partial_or_indirect_primary_only', 'external_claim_only', 'unconfirmed_only']
+      - name: evidence_ready_for_confirmation
+        data_tests: [not_null]
+      - name: has_status_evidence_conflict
+        data_tests: [not_null]
+      - name: readiness
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['confirmed_theme_requires_company_verification', 'theme_hypothesis_hold', 'refuted', 'closed']
+  - name: theme_radar
+    columns:
+      - name: theme_id
+        data_tests: [unique, not_null]
+      - name: rank
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['有力・保留', '保留', '確認済み', '反証', '終了']
+      - name: readiness
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['confirmed_theme_requires_company_verification', 'theme_hypothesis_hold', 'refuted', 'closed']
+      - name: primary_evidence_grade
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['primary_present', 'partial_or_indirect_primary_only', 'external_claim_only', 'unconfirmed_only']
+
+unit_tests:
+  - name: unconfirmed_observable_stays_explicit_and_blocks_confirmation
+    model: theme_observable_status
+    given:
+      - input: ref('themes')
+        rows:
+          - {theme_id: t-test, name: Test Theme, rank: 1, status: '有力・保留'}
+      - input: ref('theme_observables')
+        rows:
+          - {observable_id: o-unconfirmed, theme_id: t-test, label: Unconfirmed, evidence_status: unconfirmed}
+          - {observable_id: o-partial, theme_id: t-test, label: Partial, evidence_status: partial_primary}
+          - {observable_id: o-confirmed, theme_id: t-test, label: Confirmed, evidence_status: confirmed_primary}
+    expect:
+      rows:
+        - {observable_id: o-unconfirmed, evidence_status: unconfirmed, is_confirmed_primary: false, is_partial_or_indirect_primary: false, is_unconfirmed: true, blocks_theme_confirmation: true}
+        - {observable_id: o-partial, evidence_status: partial_primary, is_confirmed_primary: false, is_partial_or_indirect_primary: true, is_unconfirmed: false, blocks_theme_confirmation: true}
+        - {observable_id: o-confirmed, evidence_status: confirmed_primary, is_confirmed_primary: true, is_partial_or_indirect_primary: false, is_unconfirmed: false, blocks_theme_confirmation: false}
+
+  - name: theme_readiness_requires_evidence_before_confirmation
+    model: theme_readiness
+    given:
+      - input: ref('themes')
+        rows:
+          - {theme_id: t-hold, rank: 1, name: Hold Theme, status: '有力・保留', decision_cutoff: '2026-11-24'}
+          - {theme_id: t-confirmed-ok, rank: 2, name: Confirmed Ok, status: '確認済み', decision_cutoff: '2026-11-24'}
+          - {theme_id: t-confirmed-conflict, rank: 3, name: Confirmed Conflict, status: '確認済み', decision_cutoff: '2026-11-24'}
+      - input: ref('theme_stack_roles')
+        rows:
+          - {role_id: r-hold, theme_id: t-hold, role: beneficiary, evidence_status: partial_primary}
+          - {role_id: r-ok, theme_id: t-confirmed-ok, role: beneficiary, evidence_status: partial_primary}
+          - {role_id: r-conflict, theme_id: t-confirmed-conflict, role: beneficiary, evidence_status: external_claim}
+      - input: ref('theme_observables')
+        rows:
+          - {observable_id: o-hold, theme_id: t-hold, evidence_status: partial_primary}
+          - {observable_id: o-ok, theme_id: t-confirmed-ok, evidence_status: confirmed_primary}
+          - {observable_id: o-conflict, theme_id: t-confirmed-conflict, evidence_status: external_claim}
+      - input: ref('theme_falsifiers')
+        rows:
+          - {falsifier_id: f-hold, theme_id: t-hold, falsifier_status: open}
+          - {falsifier_id: f-ok, theme_id: t-confirmed-ok, falsifier_status: open}
+          - {falsifier_id: f-conflict, theme_id: t-confirmed-conflict, falsifier_status: open}
+      - input: ref('theme_knowledge_links')
+        rows:
+          - {link_id: l-hold, theme_id: t-hold, target_kind: constraint_node, target_id: c-hold}
+          - {link_id: l-ok, theme_id: t-confirmed-ok, target_kind: constraint_node, target_id: c-ok}
+          - {link_id: l-conflict, theme_id: t-confirmed-conflict, target_kind: constraint_node, target_id: c-conflict}
+    expect:
+      rows:
+        - {theme_id: t-hold, primary_evidence_grade: partial_or_indirect_primary_only, evidence_ready_for_confirmation: false, has_status_evidence_conflict: false, readiness: theme_hypothesis_hold}
+        - {theme_id: t-confirmed-ok, primary_evidence_grade: primary_present, evidence_ready_for_confirmation: true, has_status_evidence_conflict: false, readiness: confirmed_theme_requires_company_verification}
+        - {theme_id: t-confirmed-conflict, primary_evidence_grade: external_claim_only, evidence_ready_for_confirmation: false, has_status_evidence_conflict: true, readiness: theme_hypothesis_hold}

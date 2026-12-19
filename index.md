@@ -11,6 +11,7 @@ description: Letter 5の大きな変化から候補テーマを導き、利益�
 ## まず読む
 
 - [Big Theme Radar｜4つの候補テーマ・順位・再順位条件・観測カレンダー](research/big-themes.md)
+- [構造化ビッグテーマ・レーダー｜順位・証拠状態・未確認観測（生成）](generated/theme-radar.md)
 - [ロボットのかしこさ（Physical AI）｜旗艦テーマブリーフ](research/themes/robot-intelligence.md)
 - [AI研究開発の自動化（Loop 1 RSI）](research/themes/ai-rd-automation.md)
 - [メモリ・推論計算の詰まり](research/themes/memory-and-inference-compute.md)
@@ -29,9 +30,9 @@ description: Letter 5の大きな変化から候補テーマを導き、利益�
 
 ## 読み方：テーマから個別企業へ
 
-1. **Radarで順位と再順位条件を見る**：[big-themes.md](research/big-themes.md) で、4テーマの比較、なぜその順位か、何が観測されれば順位が入れ替わるかを確認する。
-2. **テーマブリーフで因果と利益移動を追う**：各ブリーフは「大きな変化 → 因果メカニズム → スタック別の利益移動（誰が受け取り、誰が払い、何が代替・コモディティ化するか）→ ボトルネック → 確認／反証の観測条件 → 既知・織り込み・未確認 → 次の一次資料」で構成する。
-3. **Letter 5 の判断構造と一次証拠に降りる**：[Letter 5の判断構造と原典外への適用](research/cash-before-obsolescence.md) で、[章ごとの索引](research/cash-before-obsolescence.md#letter-5の判断を章ごとにたどる)、NVIDIAとメモリの比較、原典外の適用例（Symbotic）を確認する。物理制約は [HBM・電力・スポット計算量の供給制約整理](research/hbm-and-power-bottlenecks.md)、仮説・制約ノード・適用例は [構造化知識](generated/index.md) を使う。
+1. **Radarで順位と再順位条件を見る**：[big-themes.md](research/big-themes.md) で、4テーマの比較、なぜその順位か、何が観測されれば順位が入れ替わるかを確認する。構造化された順位・証拠状態・未確認の観測・ギャップは [generated/theme-radar.md](generated/theme-radar.md) にある。
+2. **テーマブリーフで因果と利益移動を追う**：各ブリーフは「大きな変化 → 因果メカニズム → スタック別の利益移動（誰が受け取り、誰が払い、何が代替・コモディティ化するか）→ ボトルネック → 確認／反証の観測条件 → 既知・織り込み・未確認 → 次の一次資料」で構成する。同じ内容を `generated/theme-<theme_id>.md`（例：[ロボット](generated/theme-robot-intelligence.md)）で構造化して確認できる。
+3. **Letter 5 の判断構造と補助層に降りる**：[Letter 5の判断構造と原典外への適用](research/cash-before-obsolescence.md) で、[章ごとの索引](research/cash-before-obsolescence.md#letter-5の判断を章ごとにたどる)、NVIDIAとメモリの比較、原典外の適用例（Symbotic）を確認する。物理制約は [HBM・電力・スポット計算量の供給制約整理](research/hbm-and-power-bottlenecks.md)、因果仮説・制約ノード・適用例は [テーマ別構造化知識](generated/index.md) の補助層を使う。
 4. **判断を更新する**：情報カットオフより前の証拠だけを使い、確認済み・欠けているもの・次に見る資料・判定が動く条件をセットで残す。新しい事実がない再実行では判断を書き換えない。
 
 ## 証拠の見分け方
@@ -47,9 +48,10 @@ description: Letter 5の大きな変化から候補テーマを導き、利益�
 
 - [Letter 5の判断構造と原典外への適用](research/cash-before-obsolescence.md) · [章ごとの索引](research/cash-before-obsolescence.md#letter-5の判断を章ごとにたどる)
 - [HBM・電力・スポット計算量の供給制約整理](research/hbm-and-power-bottlenecks.md)
-- [構造化知識（仮説・制約・適用例）](generated/index.md)
+- [構造化ビッグテーマ・レーダー](generated/theme-radar.md)
+- [テーマ別構造化知識（テーマ → 仮説・制約・適用例）](generated/index.md)
 - [MISSION｜目的・不変条件・完了基準](MISSION.md)
 - [BIBLES｜原典と抽出した因果鎖](BIBLES.md)
-- [9軸の入力・出力契約](contract.md)
+- [テーマ契約と9軸の補助契約](contract.md)
 - [価格から逆算する条件](procedures/market-implied-cash.md)
 - [README｜使い方と仕組み・再現](README.md)

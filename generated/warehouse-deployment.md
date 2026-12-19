@@ -13,3 +13,7 @@ x-aschenbrenner-rules-version: "1"
 [因果仮説](deployment-learning-curve.md)
 
 [構造化入力](../seeds/constraint_nodes.csv)
+
+## 関連テーマ（主層）
+
+* [ロボットのかしこさ（Physical AI）](theme-robot-intelligence.md)

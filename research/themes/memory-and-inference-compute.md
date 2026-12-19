@@ -98,8 +98,9 @@ sources:
 - [ロボットのかしこさ](robot-intelligence.md) · [AI研究開発の自動化](ai-rd-automation.md) · [電力・供給曲線の代替](power-and-substitution.md)
 - [Letter 5の判断構造と原典外への適用](../cash-before-obsolescence.md)
 - [HBM・電力・スポット計算量の供給制約整理](../hbm-and-power-bottlenecks.md)
+- [構造化テーマビュー（生成）](../../generated/theme-memory-and-inference-compute.md) · [構造化テーマレーダー](../../generated/theme-radar.md)
 - [hbm-capacity](../../generated/hbm-capacity.md) · [spot-compute-capacity](../../generated/spot-compute-capacity.md) · [lead-time-bottleneck](../../generated/lead-time-bottleneck.md) · [supply-curve-substitution](../../generated/supply-curve-substitution.md)
-- [MISSION](../../MISSION.md) · [BIBLES](../../BIBLES.md) · [9軸の契約](../../contract.md)
+- [MISSION](../../MISSION.md) · [BIBLES](../../BIBLES.md) · [テーマ契約と9軸の補助契約](../../contract.md)
 
 [^source-1]: https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf
 [^source-2]: https://news.skhynix.com/en/q3-2026-business-results/

@@ -26,3 +26,8 @@ x-aschenbrenner-evidence-kind: "inference"
 増産認定や代替が先行するか固定価格・契約上限で値上げ益が顧客に流れる
 
 [構造化入力](../seeds/causal_hypotheses.csv)
+
+## 関連テーマ（主層）
+
+* [メモリ・推論計算の詰まり](theme-memory-and-inference-compute.md)
+* [電力・供給曲線の代替](theme-power-and-substitution.md)

@@ -1,0 +1,33 @@
+role_id,theme_id,stack_layer,role,mechanism,evidence_status
+robot-brain-beneficiary,robot-intelligence,基礎モデル（ロボット頭脳）,beneficiary,"同一モデルが顧客・タスク・ハードを横断して転移し、ライセンス/API/使用量で課金できる。フロンティア更新で6か月先行を取れる。",unconfirmed
+robot-brain-substitute,robot-intelligence,基礎モデル（ロボット頭脳）,substitute,"オープンウェイト、モデル世代交代による陳腐化、顧客による内製・切替、ロボットOEMがモデルを無料に近い付属物にする可能性。",inference
+robot-edge-beneficiary,robot-intelligence,推論チップ・エッジ計算,beneficiary,"実時間・安全制約のあるロボット推論で計算量当たり性能・電力効率が価格決定力になる。エッジAI半導体、車載/ロボットSoC、アクセラレータ、IP。",unconfirmed
+robot-edge-substitute,robot-intelligence,推論チップ・エッジ計算,substitute,"ロボットBOMのコスト圧力、モデル効率化による必要計算量の減少、SoC統合。NVIDIA型データセンター需要とは別市場。",inference
+robot-body-beneficiary,robot-intelligence,センサー・アクチュエータ・バッテリー等の身体,beneficiary,"ロボット台数が数億〜数十億台へ伸び、標準化された部品の数量・コスト曲線が効く。規模製造できるセンサー、減速機・モーター・アクチュエータ、電池、素材。",unconfirmed
+robot-body-commoditized,robot-intelligence,センサー・アクチュエータ・バッテリー等の身体,commoditized,"汎用モデルが任意のハードを前提にするとハードは差別化を失い価格競争へ。高価な専用センサーは標準カメラ＋強力なモデルに置換され得る。",inference
+robot-power-beneficiary,robot-intelligence,電力・インフラ,beneficiary,"ロボット工場・訓練・シミュレーション・充電の電力需要が発電・送配電・変圧器の制約を強める。firmな電力、変圧器・送配電、増産可能な代替電源（テーマ4）。ロボット固有の電力需要は未確認。",external_claim
+robot-power-payer,robot-intelligence,電力・インフラ,payer,"電力大口買い手・データセンター開発者・工場オーナーが支払う。固定価格・規制で上振れが消える場合がある。",inference
+robot-data-beneficiary,robot-intelligence,実世界データ・シミュレーション・評価,beneficiary,"現場の軌道・失敗データとシミュレータがモデル改善の堀になる。導入済みfleetを持つ事業者、クラウド/シミュレーション基盤、データ資産を持つOEM。",unconfirmed
+robot-data-substitute,robot-intelligence,実世界データ・シミュレーション・評価,substitute,"合成データ・オープンデータ・標準ベンチマークがコモディティ化すれば堀が消える。シミュレーションから実機へのギャップが残ればデータの価値が残る。",inference
+robot-integrator-beneficiary,robot-intelligence,インテグレータ（Symbotic型） vs プラットフォーム,beneficiary,"導入・保守・サービスを握るインテグレータ、またはモデル/チップを直接顧客に売るプラットフォーム。顧客チャネル・現場データ・サービス網・安全認証を握るかが条件。",partial_primary
+robot-integrator-commoditized,robot-intelligence,インテグレータ（Symbotic型） vs プラットフォーム,commoditized,"汎用モデルと汎用ハードが特定顧客向け統合ソフト・専用装置・現地導入工数を代替すると、インテグレータは低マージンの設置業者になる。",inference
+robot-customer-payer,robot-intelligence,顧客（倉庫・小売・物流・製造・サービス）,payer,"導入顧客は設備・保守・電力・システム代金を払う。コストプラス契約や競争入札では節減が顧客に渡る。",partial_primary
+robot-customer-beneficiary,robot-intelligence,顧客（倉庫・小売・物流・製造・サービス）,beneficiary,"人手不足・リードタイム・品質・安全の便益が支払いを上回る。導入顧客が労働生産性の改善と投資回収を得る。",unconfirmed
+aird-frontier-beneficiary,ai-rd-automation,フロンティアモデル層,beneficiary,"直近6か月のモデルが売上の8割超を生み、6か月先行の課金を取る「航空会社ではなくジェットエンジン」。直近モデル世代が売上の大部分を占める。",external_claim
+aird-inference-beneficiary,ai-rd-automation,推論計算・チップ,beneficiary,"事後学習・RL・推論・エージェント実行の計算を供給する事業者。需要は増えるが代替チップとの競争もある。",partial_primary
+aird-memory-power-beneficiary,ai-rd-automation,メモリ・電力,beneficiary,"推論・RLでメモリ帯域/容量と電力を消費する供給網。テーマ3・4へ接続。",partial_primary
+aird-payer,ai-rd-automation,需要側（AI導入企業・遅れるモデル提供者・利用者）,payer,"AIを導入する企業、遅れるモデル提供者、計算・電力を買う利用者が支払う。企業導入の収益化・$/kWhは未確認。",inference
+aird-commoditized,ai-rd-automation,人的R&D労働・静的IP・旧世代モデル,commoditized,"人的R&D労働、静的ソフトウェアIP、アクセラレータ設計・移植の互換優位、旧世代モデルが代替・コモディティ化する。",external_claim
+aird-substitute,ai-rd-automation,代替技術（オープンウェイト・代替チップ）,substitute,"オープンウェイトがモデル価格を押し下げ、AnthropicのTPU追加調達・SpaceX計算力確保のように代替チップ採用とNVIDIA需要増が同時に起こり得る。",partial_primary
+mem-memory-beneficiary,memory-and-inference-compute,メモリメーカー,beneficiary,"価格転嫁できるメモリメーカー。SK hynix Q3 2026 営業利益83.3338兆ウォン、2027〜2028年生産能力の過半の長期契約、合意価格範囲内で市況を反映する仕組み。価格上限付き契約の割合は未開示。",partial_primary
+mem-spot-beneficiary,memory-and-inference-compute,可変価格の計算能力,beneficiary,"短期・変動価格で計算を売る事業者。Letter 5 IIcの主張であり具体的な$/kWh・粗利率の一次証拠はない。",external_claim
+mem-substitute,memory-and-inference-compute,代替（NAND/HBF・光接続）,substitute,"一次ボトルネックが詰まったときに供給曲線上で採算圏に入る代替。採用・認定の一次証拠は未確認。",external_claim
+mem-accelerator-payer,memory-and-inference-compute,アクセラレータベンダー,payer,"NVIDIAはHBMの支払側であり同時にアクセラレータ設計IPの受益側。全社売上・粗利率・営業CFは確認済みだがGPU単体・メモリ原単位の直接証拠ではない。",partial_primary
+mem-fixed-buyer-payer,memory-and-inference-compute,固定価格・長期契約の買い手／AI利用者,payer,"長期固定で容量を押さえた計算の買い手は上振れを手放し、需要急減時は保護される。個別契約の一次証拠は未確認。",inference
+mem-commoditized,memory-and-inference-compute,価格上限・固定契約・旧世代品,commoditized,"価格上限付き・固定価格契約の上振れ、旧世代メモリ、長期固定計算枠の超過収益が代替・コモディティ化する。",inference
+power-transformer-beneficiary,power-and-substitution,変圧器・送配電設備,beneficiary,"高圧変圧器・送配電網設備の製造・増産。受注残・価格・リードタイムの一次証拠は未確認。契約が固定価格なら上振れは顧客へ流れる。",external_claim
+power-turbine-beneficiary,power-and-substitution,ガスタービン（量は取れるが上振れは制限）,beneficiary,"受注残3年以上のガスタービン事業者。長期固定価格で売り切ると上振れ露出が消え、数量は受益でも価格上振れの取り込みは契約次第。",external_claim
+power-fuelcell-substitute,power-and-substitution,代替電源（燃料電池など）,substitute,"半導体型に増産でき供給曲線上で採算圏に入る代替。コスト・効率・稼働率・燃料調達の一次証拠は未確認。",external_claim
+power-firm-power-beneficiary,power-and-substitution,firmな電力・系統接続,beneficiary,"系統接続済み電力、変動価格販売の事業者。規制料金・契約形態で取り分が変わる。本リポジトリの推論。",inference
+power-dc-payer,power-and-substitution,データセンター開発者・クラウド・大口買い手,payer,"電力・変圧器・タービン・計算容量を購入する側。固定長期契約と変動価格の整理、entity_constraintsの支払側。",inference
+power-commoditized,power-and-substitution,固定長期価格のガスタービン枠・納期遅れの従来電源,commoditized,"固定長期価格で売り切られたガスタービン枠の上振れ、納期遅れの従来電源が代替・コモディティ化する。",external_claim

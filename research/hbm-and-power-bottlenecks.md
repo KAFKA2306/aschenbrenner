@@ -40,9 +40,9 @@ sources:
 
 # HBM・電力・スポット計算量の供給制約整理
 
-個別銘柄の比較判断（`type: Research`）に入る前段階として、AIスケーリングレジームごとに物理需要がどこで詰まり、どのリードタイム・供給曲線上の代替・契約条件が価値捕捉と優位寿命を決めるかを記録する。
+テーマのスタック別利益移動と、確認後の個別企業比較（`type: Research`）を支える制約整理として、AIスケーリングレジームごとに物理需要がどこで詰まり、どのリードタイム・供給曲線上の代替・契約条件が価値捕捉と優位寿命を決めるかを記録する。
 
-**テーマ別の位置づけ**：[Big Theme Radar](big-themes.md)、[メモリ・推論計算の詰まり](themes/memory-and-inference-compute.md)、[電力・供給曲線の代替](themes/power-and-substitution.md)。
+**テーマ別の位置づけ**：[Big Theme Radar](big-themes.md)、[メモリ・推論計算の詰まり](themes/memory-and-inference-compute.md)（[構造化](../../generated/theme-memory-and-inference-compute.md)）、[電力・供給曲線の代替](themes/power-and-substitution.md)（[構造化](../../generated/theme-power-and-substitution.md)）。
 
 ## ボトルネック間の接続
 

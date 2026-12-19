@@ -26,3 +26,7 @@ x-aschenbrenner-evidence-kind: "externalClaim"
 フロンティア先行主体の優位縮小により$/kWhと粗利率が崩れる、または知的・人的資本の陳腐化が想定より遅く長期DCFが維持される
 
 [構造化入力](../seeds/causal_hypotheses.csv)
+
+## 関連テーマ（主層）
+
+* [AI研究開発の自動化（Loop 1 RSI）](theme-ai-rd-automation.md)

@@ -24,3 +24,7 @@ indeterminate_reason: {"confirmed_and_missing": "10-Kで導入中システム数
 * 判定が動く条件: 追加拠点の導入工数が減り、同等範囲の稼働後キャッシュが保守費と投資を差し引いても改善すると分かる。
 
 [構造化入力](../seeds/hypothesis_applications.csv) · [判定の定義](../models/marts/hypothesis_readiness.sql)
+
+## 関連テーマ（主層）
+
+* [ロボットのかしこさ（Physical AI）](theme-robot-intelligence.md)
