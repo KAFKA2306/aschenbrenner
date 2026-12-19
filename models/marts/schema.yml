@@ -94,6 +94,40 @@ seeds:
           - accepted_values:
               arguments:
                 values: ['active', 'closed']
+  - name: upstream_data_gaps
+    columns:
+      - name: gap_id
+        data_tests: [unique, not_null]
+      - name: upstream_repo
+        data_tests: [not_null]
+      - name: theme_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('themes')
+                field: theme_id
+      - name: observable_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('theme_observables')
+                field: observable_id
+      - name: title
+        data_tests: [not_null]
+      - name: missing_observation
+        data_tests: [not_null]
+      - name: why_needed
+        data_tests: [not_null]
+      - name: requested_output
+        data_tests: [not_null]
+      - name: acceptance_criteria
+        data_tests: [not_null]
+      - name: evidence_url
+        data_tests: [not_null]
+      - name: observed_at
+        data_tests: [not_null]
 models:
   - name: comparison_readiness
     columns:

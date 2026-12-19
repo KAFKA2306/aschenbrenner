@@ -140,3 +140,18 @@ seeds:
         theme_id: varchar
         bet_id: varchar
         claim_id: varchar
+    upstream_data_gaps:
+      +column_types:
+        gap_id: varchar
+        upstream_repo: varchar
+        theme_id: varchar
+        observable_id: varchar
+        title: varchar
+        missing_observation: varchar
+        why_needed: varchar
+        current_observation: varchar
+        requested_output: varchar
+        acceptance_criteria: varchar
+        evidence_url: varchar
+        related_issues: varchar
+        observed_at: date

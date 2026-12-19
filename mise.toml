@@ -8,6 +8,7 @@ run = [
   "lean Causal.lean",
   "uv run tools/lint_research.py",
   "python tools/render_knowledge.py --check",
+  "python tools/test_upstream_issues.py",
   "uvx --python 3.12 --from dbt-core==1.10.15 --with dbt-duckdb==1.10.0 dbt build --profiles-dir .",
 ]
 
@@ -22,3 +23,7 @@ run = "python tools/render_knowledge.py"
 [tasks.semiconductor-check]
 description = "Check memory equipment commitments against the upstream Gold API"
 run = "uv run --no-project tools/check_semiconductor.py"
+
+[tasks.upstream-issues]
+description = "Render and file structured upstream data-gap issues (dry-run by default)"
+run = "uv run --no-project tools/upstream_issues.py"

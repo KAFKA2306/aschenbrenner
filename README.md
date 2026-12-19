@@ -85,3 +85,19 @@ mise run semiconductor-check --as-of 2026-11-15
 semiconductor-earnings-model の公開 Gold API を直接読み、dbt で Micron と SK hynix の連結有形固定資産取得契約残高を会社内で前四半期と比較する。JSON に情報締切、API スキーマ版、入力 SHA-256、両四半期の事実 ID・公表日・出典箇所を返す。保存済みの同じ Gold API 応答を `--snapshot /path/to/gold.json` で指定すると、ネットワークなしでその入力を再計算できる。通常実行は CLI と SQL のみで、モデル呼び出しはない。
 
 締切当日までに公表された観測だけを使う。欠測、競合、定義や単位の差は比較ステータスに残す。取得契約はメモリ供給を検証するための先行指標で、HBM 能力、稼働済み設備、現金投資や利益は別途観測する。旗艦のロボット仮説には、同じ API にない拠点別導入工数・介入時間・受入後現金が必要となる。
+
+## 上流の欠測データをIssueとして起票する
+
+```sh
+mise run upstream-issues
+```
+
+`seeds/upstream_data_gaps.csv` に、気になるが上流の公開データにない観測（テーマID・観測ID・欠けている観測・なぜ要るか・いま観測できていること・期待する出力・完了条件・欠測確認日・根拠URL）を1行1件で登録する。通常実行はドライランで、`templates/upstream-data-gap.md` からIssue本文を決定的にレンダリングし、`gh` もネットワークも呼ばない。LLM呼び出しもない。本文は `--gap <gap_id>` で確認でき、`--json` で全件を機械可読に出力する。
+
+```sh
+mise run upstream-issues -- --apply
+```
+
+`--apply` で `upstream_repo` のIssueを `gh issue create` で起票する。各本文の先頭には `<!-- aschenbrenner-upstream-gap: <gap_id> -->` の隠しマーカーを置き、既存のopen/closed Issueに同じマーカーがあれば重複起票せずスキップする。`--sync-existing` を付けた場合だけ、既存open Issueの本文がテンプレート出力と違うときに更新する（closedは触らない）。`mise run check` は、CSVのテーマ・観測参照をdbtテストで、レンダリング・重複判定・作成引数をオフラインのユニットテストで検証する。
+
+上流で解くべきデータ取得・実装はここでは行わない。欠測を上流のデータ契約に沿った依頼として渡し、`missing` と `not_disclosed`、一次開示の範囲、既存取得経路の利用を完了条件に含めることがこの仕組みの役割である。
