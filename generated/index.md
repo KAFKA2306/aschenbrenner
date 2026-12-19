@@ -8,12 +8,13 @@
 
 ## テーマ（主層）
 
-* [ビッグテーマ・レーダー（構造化）](theme-radar.md) - 5テーマの比較・順位・証拠状態
+* [ビッグテーマ・レーダー（構造化）](theme-radar.md) - 6テーマの比較・順位・証拠状態
 * [ロボットのかしこさ（Physical AI）](theme-robot-intelligence.md) - テーマ 1位 / 本命
 * [AI研究開発の自動化（Loop 1 RSI）](theme-ai-rd-automation.md) - テーマ 2位 / 有力
 * [メモリ・推論計算の詰まり](theme-memory-and-inference-compute.md) - テーマ 3位 / 有力
 * [電力・供給曲線の代替](theme-power-and-substitution.md) - テーマ 4位 / 有力
 * [ASIによる陳腐化と新しい希少性](theme-asi-obsolescence-and-new-scarcity.md) - テーマ 5位 / 探索
+* [AI購買の入口と取引手数料](theme-agent-commerce-gateways.md) - テーマ 6位 / 探索
 
 ## 原典の外の次テーマ（受け入れ口）
 
@@ -24,6 +25,7 @@
 
 ## 補助層：因果仮説
 
+* [AI購買面への需要配分と仲介収益](agent-gateway-demand-routing.md) - 因果仮説
 * [追加拠点での導入学習と回収](deployment-learning-curve.md) - 因果仮説
 * [フロンティア更新による価値捕捉と技術・資産陳腐化](frontier-shift-obsolescence.md) - 因果仮説
 * [増産の遅れと価格決定力](lead-time-bottleneck.md) - 因果仮説

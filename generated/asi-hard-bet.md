@@ -87,7 +87,7 @@ x-aschenbrenner-research-note: "research/asi-hard-bet.md"
 * **反証条件**: 供給制約が早期に緩和して単価と粗利率が崩れ、利益が顧客・代替に流れる。新しい希少性に超過現金が残らない。AI投資が一巡する。
 * **次の一次資料**: NVIDIA・SK hynix・Micron・Samsung・クラウドのセグメント開示、契約単価・価格上限・投資後現金、代替採用の一次資料
 * **確認時期**: 次回以降の四半期・通期開示
-* **紐づくテーマ**: [メモリ・推論計算の詰まり](theme-memory-and-inference-compute.md)（3位: 新しい希少性（メモリ・推論計算のボトルネック）） / [電力・供給曲線の代替](theme-power-and-substitution.md)（4位: 新しい希少性（電力・供給曲線の代替）） / [ASIによる陳腐化と新しい希少性](theme-asi-obsolescence-and-new-scarcity.md)（5位: 新しい希少性の探索）
+* **紐づくテーマ**: [メモリ・推論計算の詰まり](theme-memory-and-inference-compute.md)（3位: 新しい希少性（メモリ・推論計算のボトルネック）） / [電力・供給曲線の代替](theme-power-and-substitution.md)（4位: 新しい希少性（電力・供給曲線の代替）） / [ASIによる陳腐化と新しい希少性](theme-asi-obsolescence-and-new-scarcity.md)（5位: 新しい希少性の探索） / [AI購買の入口と取引手数料](theme-agent-commerce-gateways.md)（6位: 注文接続が汎用化した後に需要の入口が新たな希少性になるかを検証する。）
 * **反証条件の状態**:
   * **未発動**（`asi-f5-new-scarcity-commoditizes`）: 供給制約が早期に緩和し、代替・増産・オープン化で新しい希少性の単価と粗利率が崩れる。利益が顧客・代替に流れる。（本リポジトリの推論）
 
@@ -126,6 +126,7 @@ x-aschenbrenner-research-note: "research/asi-hard-bet.md"
 * テーマ 4位 [電力・供給曲線の代替](theme-power-and-substitution.md) — `new-scarcity-migration`（新しい希少性・制約への利益移動 / 本リポジトリの推論）: 新しい希少性（電力・供給曲線の代替）
 * テーマ 5位 [ASIによる陳腐化と新しい希少性](theme-asi-obsolescence-and-new-scarcity.md) — `new-scarcity-migration`（新しい希少性・制約への利益移動 / 本リポジトリの推論）: 新しい希少性の探索
 * テーマ 5位 [ASIによる陳腐化と新しい希少性](theme-asi-obsolescence-and-new-scarcity.md) — `obsolescence-four-pillars`（ASIによる陳腐化4柱と実質割引率上昇 / 原典の主張）: 陳腐化4柱と実質割引率上昇の直接テーマ
+* テーマ 6位 [AI購買の入口と取引手数料](theme-agent-commerce-gateways.md) — `new-scarcity-migration`（新しい希少性・制約への利益移動 / 本リポジトリの推論）: 注文接続が汎用化した後に需要の入口が新たな希少性になるかを検証する。
 
 ## 反証条件一覧
 

@@ -47,11 +47,13 @@ MISSION の中心地平（ASIへのハードベット）は、散文だけでな
 
 MISSION の狩るテーマは Letter 5 の外へ開かれている。第六の候補を根拠なく捏造して件数を増やさず、新しい変化が一次資料から立ち上がったときに、コード変更なしで同じスキーマへ追加できる受け入れ口を [templates/theme-brief.md](templates/theme-brief.md) に置く。
 
+候補の探索は、既存テーマと異なる顧客・産業で、技術仕様の変更と実運用が交差する箇所から始める。仕様書や提供開始の発表で可能になった取引を特定し、導入側の開示で、次の1単位が既存取引の移動を除いて採算を改善したかを問う。既存テーマとの調査順位は、影響の大きさ、一次証拠、次に判断を変え得る観測を並べて決める。[AI購買の適用例](research/themes/agent-commerce-gateways.md) では、取引ができることと利益が移ることを純増注文・獲得費用・乗り換え可能性で切り分ける。
+
 1. `templates/theme-brief.md` を `research/themes/<theme_id>.md` に複製し、OKF frontmatter（type: ThesisReview、id、x-aschenbrenner-cutoff-date、HTTPS の sources と evidence の公表日）と本文（大きな変化 → 因果 → スタック別利益移動 → 観測・反証 → 既知・織り込み・未確認 → 次の一次資料 → ASIへのハードベットとの接続）を埋める。証拠の公表日は判断時点より前にする。
 2. `seeds/themes.csv` に一意な theme_id と連続した rank・正直な status・判断時点（研究ノートの cutoff と一致）・research_note を追加する。
 3. `seeds/theme_stack_roles.csv` に beneficiary / payer / substitute / commoditized の4役割、`theme_observables.csv` に確認条件・反証条件・次の一次資料と時期、`theme_falsifiers.csv` に未発動の反証条件（同一テーマの観測にリンク）、`theme_knowledge_links.csv` に実在する補助層の仮説・制約ノード・適用例へのリンク、`theme_distribution.csv` に次の1単位を利益が出る状態で動かす機能・顧客が払う成果指標・無料配布の担い手と経路・残る堀・証拠状態・次の一次資料を1行追加する。実在する接続がなければ、出典のある補助層の行を先に追加し、存在しない ID を捏造しない。
 4. `seeds/theme_bet_links.csv` で既存の ASI bet クレームに接続する。新しいクレームが必要なら `asi_bet_claims.csv` と `asi_bet_falsifiers.csv` に同じ契約で追加する。
-5. `mise run check` を実行する。lint・render --check・dbt が件数や特定テーマを固定せず検証し、`generated/theme-<theme_id>.md`、`generated/theme-radar.md`、`generated/index.md` が生成される。コードやテストの書き換えは不要。確認できた範囲で、別の人・別の産業が同じ手順を使えるかも確かめる。
+5. `mise run render` でレーダーと各ページを生成してから `mise run check` を実行する。lint・render --check・dbt が件数や特定テーマを固定せず検証し、`generated/theme-<theme_id>.md`、`generated/theme-radar.md`、`generated/index.md` が生成される。コードやテストの書き換えは不要。確認できた範囲で、別の人・別の産業が同じ手順を使えるかも確かめる。
 
 ## 9軸の入力・出力契約（企業検証の補助層）
 

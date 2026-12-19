@@ -7,7 +7,7 @@
 - [ASIへのハードベット（構造化）｜AGIは通過点にすぎない：クレーム・証拠状態・反証条件・テーマ接続](generated/asi-hard-bet.md)
 - [ASIへのハードベット研究ノート｜方向仮説の読み方と検証条件](research/asi-hard-bet.md)
 - [研究の入口｜ビッグテーマと読み方](index.md)
-- [Big Theme Radar｜いま追う5候補テーマの比較・順位・観測条件](research/big-themes.md)
+- [ビッグテーマ・レーダー｜最新の順位と観測条件](generated/theme-radar.md)
 - [MISSION｜ASIへの賭けと次の大テーマを定義する目的・不変条件・完成基準](MISSION.md)
 
 ## いま追っている大きな変化
@@ -20,17 +20,9 @@
 4. **フロンティア更新と陳腐化**：直近6か月のモデルが売上の8割超を生むラボ層は「航空会社ではなくジェットエンジン」。ASIは知的財産・人的資本・経営能力・物理資本の4柱を陳腐化させ、実質割引率を押し上げる。
 5. **ペーシングと全面停止の非対称性**：安全ペーシング約2倍減速、全面停止テール約10%。市場は「0.3x–0.6x年」の弱気を織り込むと Letter 5 は述べる。
 
-## いまの有力候補（2026-11-24 時点）
+## 最新の調査順位
 
-| 順位 | テーマ | 一行の見立て | 次の確認観測 | 読む |
-| --- | --- | --- | --- | --- |
-| 1 | ロボットのかしこさ（Physical AI） | 賭けるのは、AIが賢くなるほど足りなくなる「次の1台を利益が出る状態で動かす機能」。「データ」より先に、昨日までと違う現場・棚配置・機体・新人オペレーターで止まったとき、人を呼ばずに仕事へ戻せるかを見る。見る数字はベンチマーク点数ではなく稼働1,000時間あたりの人の介入時間。解けても標準機能・OEM同梱・オープン化が無料で配れば売り手に残らない。現時点の一次証拠は Symbotic の導入量・契約条件まで。 | 異なる現場・機体・新人での稼働1,000時間あたりの介入時間、同一モデルの複数顧客・複数ハードへの転移、無料配布・抱き合わせ耐性、拠点別工数と受入後現金 | [旗艦ブリーフ](research/themes/robot-intelligence.md) |
-| 2 | AI研究開発の自動化（Loop 1 RSI） | フロンティア層は6か月先行の課金を取る「ジェットエンジン」だが陳腐化も速い。上場市場での発現は推論計算・メモリ・電力の供給網に寄り、テーマ3・4と重なる。 | モデル世代別売上、ラボ内利用比率、RL/推論シェア、`$/kWh`、独立ベンチマーク | [テーマブリーフ](research/themes/ai-rd-automation.md) |
-| 3 | メモリ・推論計算の詰まり | RL・長時間推論がメモリ帯域・容量を押し上げ、認定済み能力の増産が追いつくまで単価と現金がメモリ側に残るかが焦点。固定価格・上限付き契約は上振れを顧客に返す。既存比較は入力欠損のため次の一次資料で判定する。 | 契約単価と価格上限の割合、認定能力・増産、投資後セグメント現金、スポット `$/kWh`、代替（NAND/HBF・光）採用 | [テーマブリーフ](research/themes/memory-and-inference-compute.md) |
-| 4 | 電力・供給曲線の代替 | 10GW〜100GW級クラスターの電力需要が変圧器・ガスタービンの納期を詰まらせ、長期固定価格で売り切ったタービンの上振れを、増産可能な燃料電池などへ移す。 | タービン受注残と契約価格条件、燃料電池の受注MW・単価・稼働率、変圧器リードタイム、データセンターの電力契約 | [テーマブリーフ](research/themes/power-and-substitution.md) |
-| 5 | ASIによる陳腐化と新しい希少性（探索） | ASIが知的財産・人的資本・経営能力・物理資本を陳腐化させ、利益は計算・メモリ・電力の制約と、検証済み/実世界データ・設計IP・制度・信頼など新しい希少性へ移る。直接の一次証拠は未確認。 | 陳腐化4柱の直接証拠（減損・優位期間短縮・実質割引率上昇）、新しい希少性への単価・粗利率・契約・投資後現金 | [テーマブリーフ](research/themes/asi-obsolescence-and-new-scarcity.md) |
-
-順位は「テーマの大きさ × 波及経路の太さ × いまの一次証拠の強さ × まだ市場の織り込みが確定していないか」による**調査優先度**であり、投資確信度ではない。状態はテーマ1が「本命」、テーマ2〜4が「有力」、テーマ5が「探索」であり、**ここに示すのはテーマの順位と本命候補であって買いリストではない。個別企業はテーマ確認後に9軸で検証する。** 5テーマは ASI への賭けに照らした現在の候補であり、天井ではない。新しいテーマは同じ手順で追加・再順位する（順位・件数はコードやlintに固定しない）。テーマ5は原典の主張と推論が中心で直接の一次証拠がないため状態を「探索」とし、確認済み・支持・買いとして扱わない。原典の外の次テーマの受け入れ口は [テーマブリーフのテンプレート](templates/theme-brief.md) と [テーマ契約](contract.md#原典の外の次テーマの受け入れ) にある。順位・証拠状態・未確認の観測を構造化したビューは [構造化テーマレーダー](generated/theme-radar.md) にある。
+[構造化テーマレーダー](generated/theme-radar.md) で、各テーマの順位・判断時点・証拠状態・次の観測を比較する。[2026-11-24 の判断と比較根拠](research/big-themes.md) も参照できる。
 
 ## このリポジトリが示す投資仮説の形と止まる場所
 
@@ -61,7 +53,7 @@
 | [research/hbm-and-power-bottlenecks.md](research/hbm-and-power-bottlenecks.md) | HBM・電力・スポット計算量の制約整理 |
 | [generated/asi-hard-bet.md](generated/asi-hard-bet.md) | ASIへのハードベットの構造化ページ：クレーム・証拠状態・反証条件・テーマ接続（`seeds/asi_bet*.csv` と `theme_bet_links.csv` から生成） |
 | [generated/index.md](generated/index.md) | ASIへのハードベット → テーマ（主層） → 原典外の次テーマ受け入れ口 → 仮説・制約ノード・適用例（補助層）の入口（`seeds/` から生成） |
-| [generated/theme-radar.md](generated/theme-radar.md) | 構造化テーマレーダー：5テーマの順位・状態・証拠状態・未確認観測・ギャップ（`seeds/themes.csv` 他から生成） |
+| [generated/theme-radar.md](generated/theme-radar.md) | 構造化テーマレーダー：テーマの順位・状態・証拠状態・未確認観測・ギャップ（`seeds/themes.csv` 他から生成） |
 | `generated/theme-<theme_id>.md` | 各テーマの構造化ページ（無料配布・価値捕捉、スタック別利益移動、観測条件、反証条件、ASIへのハードベット接続、補助層へのリンク、例：[ロボット](generated/theme-robot-intelligence.md)） |
 | `seeds/theme_distribution.csv` | 各テーマの次の1単位を利益が出る状態で動かす機能、顧客が払う成果指標、無料配布の担い手/経路、残る堀、証拠状態、次の一次資料 |
 | [BIBLES.md](BIBLES.md) / [MISSION.md](MISSION.md) / [contract.md](contract.md) | 出発点の原典、ASIへの賭けと次の大テーマを定義する目的・不変条件・完成基準、テーマ契約・ASIハードベット層契約・原典外テーマ受け入れ・9軸補助契約 |
@@ -70,7 +62,7 @@
 
 - 確認は1コマンド：`mise run check`（Lean・出典/テーマlint・生成差分・リポジトリ内CSVを使うdbt/DuckDBビルド）。公開チェックは外部の財務DBやAPIキーを使わない。
 - 構造化知識の正本は `seeds/`。ASIへのハードベット層は `asi_bet.csv` / `asi_bet_claims.csv` / `asi_bet_falsifiers.csv` / `theme_bet_links.csv`、テーマ主層は `themes.csv` / `theme_distribution.csv` / `theme_stack_roles.csv` / `theme_observables.csv` / `theme_falsifiers.csv` / `theme_knowledge_links.csv`、補助層は仮説・制約ノード・適用例・企業valuation。追記・修正は `seeds/` に行い、`mise run render` で [generated/](generated/index.md) を再生成する（生成物は手編集しない）。人が書くテーマ・解釈・反証は `research/` に置き、[OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md) に従う。dbtは `asi_bet_readiness` / `asi_bet_claim_status` で賭けのクレーム証拠状態・反証条件・「直接の一次証拠なしに確認済みへ上げない」「到来日・確率を捏造しない」「賭けからテーマ順位を自動決定しない」を、`theme_radar` / `theme_readiness` / `theme_stack_capture` / `theme_observable_status` でテーマの順位・証拠状態・未確認の明示・参照整合・一次証拠なしの確認済み禁止・`theme_distribution` の全テーマ完全性（次の1単位を動かす機能・顧客が払う成果指標・無料配布の担い手/経路・残る堀）を検証する。
-- 検索・参照は `mise run ctx -- map`、`mise run ctx -- find 'テーマ' --limit 3`、`mise run ctx -- open research/big-themes.md#結論-いま追う5テーマと順位 --budget 8000` など、Gitから再生成するDuckDB索引を使う。過去検索は `--ref` と `--as-of` を併用する。
+- 検索・参照は `mise run ctx -- map`、`mise run ctx -- find 'テーマ' --limit 3`、`mise run ctx -- open research/big-themes.md#2026-11-24-時点の5テーマと順位 --budget 8000` など、Gitから再生成するDuckDB索引を使う。過去検索は `--ref` と `--as-of` を併用する。
 - テーマの定量・検証モデルは [models/marts/theme_radar.sql](models/marts/theme_radar.sql) と [theme_readiness.sql](models/marts/theme_readiness.sql)、ASIハードベット層は [asi_bet_readiness.sql](models/marts/asi_bet_readiness.sql) と [asi_bet_claim_status.sql](models/marts/asi_bet_claim_status.sql)。個別企業の補助モデルは [models/marts/valuation_gap.sql](models/marts/valuation_gap.sql)（評価余裕）と [relative_decision.sql](models/marts/relative_decision.sql) / [regime_robustness.sql](models/marts/regime_robustness.sql)（相対判定）。価格逆算の条件は [procedures/market-implied-cash.md](procedures/market-implied-cash.md)。半導体の共通事実の正本は[既存のデータ基盤](https://github.com/KAFKA2306/semiconductor-earnings-model/blob/main/docs/data-sources.md)のまま。
 - 初版の完成基準は [MISSION](MISSION.md#初版の完成基準)。原典再現・反証・移植の既存トラック：[原典再現 #5](https://github.com/KAFKA2306/aschenbrenner/issues/5) · [反証と異常系 #6](https://github.com/KAFKA2306/aschenbrenner/issues/6) · [未論及企業への移植 #7](https://github.com/KAFKA2306/aschenbrenner/issues/7)。MISSIONの完成基準に沿う追跡：[ASIへのハードベットの観測・反証ループ #8](https://github.com/KAFKA2306/aschenbrenner/issues/8) · [旗艦テーマ「ロボットのかしこさ」の一次資料検証 #9](https://github.com/KAFKA2306/aschenbrenner/issues/9) · [原典外の次テーマの発見・追加 #10](https://github.com/KAFKA2306/aschenbrenner/issues/10)
 

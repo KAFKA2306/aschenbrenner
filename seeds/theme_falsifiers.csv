@@ -32,3 +32,5 @@ asi-f6-pacing-stop,asi-obsolescence-and-new-scarcity,"安全ペーシング約2�
 robot-f7-intervention-requires-specialists,robot-intelligence,介入時間が専任エンジニアや現場別の作り込みでしか減らず、拠点・機体・新人オペレーターを増やすほど人の出動が比例して増える。,robot-t7-intervention-hours,open,inference
 robot-f8-function-given-away-free,robot-intelligence,汎用モデルの標準機能・オープンウェイト・OEM同梱・クラウド抱き合わせが同等の介入時間削減を無料で配り、機能提供者の粗利・更新単価が残らない。,robot-t8-free-distribution,open,inference
 robot-f9-savings-pass-to-buyers,robot-intelligence,節減がコストプラス・競争入札・値引きで導入顧客に渡り、提供者の粗利・更新単価・超過現金に残らない。,robot-t8-free-distribution,open,inference
+"commerce-f1","agent-commerce-gateways","注文の純増がなく、加盟店の採算が改善しない。","commerce-net-orders","open","inference"
+"commerce-f2","agent-commerce-gateways","複数の購買面に同条件で接続でき、推薦面への追加課金が消える。","commerce-gateway-rent","open","inference"

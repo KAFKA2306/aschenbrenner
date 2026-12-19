@@ -22,3 +22,4 @@ asi-link-hbm-capacity,asi-obsolescence-and-new-scarcity,constraint_node,hbm-capa
 asi-link-spot-compute,asi-obsolescence-and-new-scarcity,constraint_node,spot-compute-capacity,固定契約から変動価格・陳腐化前回収へ（制約ノード）
 asi-link-power-generation,asi-obsolescence-and-new-scarcity,constraint_node,power-generation-capacity,新しい希少性の候補（電力・代替電源）
 asi-link-memory-capture,asi-obsolescence-and-new-scarcity,application,memory-capture,既存の適用例（SK hynix / NVIDIA、次の一次資料で判定）
+"commerce-link-routing","agent-commerce-gateways","hypothesis","agent-gateway-demand-routing","純増需要と仲介利益を切り分ける因果仮説"
