@@ -51,6 +51,7 @@
 | [templates/theme-brief.md](templates/theme-brief.md) | 原典の外の次テーマを受け入れるためのOKFブリーフ雛形とseeds追加チェックリスト（コード変更不要） |
 | [research/cash-before-obsolescence.md](research/cash-before-obsolescence.md) | Letter 5の章別判断索引、SK hynix / NVIDIA の比較、Symbotic への適用 |
 | [research/hbm-and-power-bottlenecks.md](research/hbm-and-power-bottlenecks.md) | HBM・電力・スポット計算量の制約整理 |
+| [research/pe1x-stress-test-theme-observations.md](research/pe1x-stress-test-theme-observations.md) | P/E1倍の大胆仮説をテーマ観測へ翻訳するストレステスト：テーマ1・3・4・5、既存テーマ外の探索候補、補助層の逆算（企業ランキング・推奨ではない） |
 | [generated/asi-hard-bet.md](generated/asi-hard-bet.md) | ASIへのハードベットの構造化ページ：クレーム・証拠状態・反証条件・テーマ接続（`seeds/asi_bet*.csv` と `theme_bet_links.csv` から生成） |
 | [generated/index.md](generated/index.md) | ASIへのハードベット → テーマ（主層） → 原典外の次テーマ受け入れ口 → 仮説・制約ノード・適用例（補助層）の入口（`seeds/` から生成） |
 | [generated/theme-radar.md](generated/theme-radar.md) | 構造化テーマレーダー：テーマの順位・状態・証拠状態・未確認観測・ギャップ（`seeds/themes.csv` 他から生成） |

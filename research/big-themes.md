@@ -238,6 +238,7 @@ Letter 5 が描く大きな変化は、単一の「AIブーム」ではなく、
 - [ASIによる陳腐化と新しい希少性](themes/asi-obsolescence-and-new-scarcity.md)
 - [Letter 5の判断構造と原典外への適用](cash-before-obsolescence.md)（[章ごとの索引](cash-before-obsolescence.md#letter-5の判断を章ごとにたどる)）
 - [HBM・電力・スポット計算量の供給制約整理](hbm-and-power-bottlenecks.md)
+- [P/E1倍の大胆仮説をテーマ観測へ翻訳する](pe1x-stress-test-theme-observations.md)
 
 [^source-1]: https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf
 [^source-2]: https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf
