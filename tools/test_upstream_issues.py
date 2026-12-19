@@ -76,6 +76,7 @@ class RegistryTests(unittest.TestCase):
             set(gaps),
             {
                 "robot-physical-ai-observations",
+                "robot-component-capacity-tooling",
                 "frontier-lab-model-generation-economics",
                 "memory-product-invested-cash",
                 "power-equipment-contract-economics",
@@ -217,7 +218,7 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(fake.creates, count)
         body = fake.issues["KAFKA2306/semiconductor-earnings-model"][0]["body"]
         self.assertIn("## 欠けている観測", body)
-        self.assertIn("Physical AI", body)
+        self.assertIn("ロボット", body)
 
     def test_closed_existing_issue_is_skipped_not_reopened(self):
         gap = tool.load_gaps()["memory-product-invested-cash"]

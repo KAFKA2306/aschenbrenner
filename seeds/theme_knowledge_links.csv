@@ -23,3 +23,5 @@ asi-link-spot-compute,asi-obsolescence-and-new-scarcity,constraint_node,spot-com
 asi-link-power-generation,asi-obsolescence-and-new-scarcity,constraint_node,power-generation-capacity,新しい希少性の候補（電力・代替電源）
 asi-link-memory-capture,asi-obsolescence-and-new-scarcity,application,memory-capture,既存の適用例（SK hynix / NVIDIA、次の一次資料で判定）
 "commerce-link-routing","agent-commerce-gateways","hypothesis","agent-gateway-demand-routing","純増需要と仲介利益を切り分ける因果仮説"
+"robot-link-lead-time","robot-intelligence","hypothesis","lead-time-bottleneck","因果メカニズム（増産の遅れと価格決定力・設備ボトルネック）"
+"robot-link-supply-substitution","robot-intelligence","hypothesis","supply-curve-substitution","因果メカニズム（工程置換・内製化による供給曲線の代替）"

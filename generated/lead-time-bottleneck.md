@@ -29,5 +29,6 @@ x-aschenbrenner-evidence-kind: "inference"
 
 ## 関連テーマ（主層）
 
+* [ロボットのかしこさ（Physical AI）](theme-robot-intelligence.md)
 * [メモリ・推論計算の詰まり](theme-memory-and-inference-compute.md)
 * [電力・供給曲線の代替](theme-power-and-substitution.md)

@@ -34,3 +34,7 @@ robot-f8-function-given-away-free,robot-intelligence,汎用モデルの標準機
 robot-f9-savings-pass-to-buyers,robot-intelligence,節減がコストプラス・競争入札・値引きで導入顧客に渡り、提供者の粗利・更新単価・超過現金に残らない。,robot-t8-free-distribution,open,inference
 "commerce-f1","agent-commerce-gateways","注文の純増がなく、加盟店の採算が改善しない。","commerce-net-orders","open","inference"
 "commerce-f2","agent-commerce-gateways","複数の購買面に同条件で接続でき、推薦面への追加課金が消える。","commerce-gateway-rent","open","inference"
+"robot-f10-capacity-cannot-scale","robot-intelligence","部品・モジュールの生産能力が24〜36か月で必要量の数倍〜10倍以上へ増えず、工作機械・熱処理・素材・PPAP・歩留まりで出荷が伸びない。","robot-t11-capacity-scaling","open","inference"
+"robot-f11-tooling-constraint-clears","robot-intelligence","専用工作機械・巻線・組立検査設備の増産でリードタイムが短縮し、設備側の超過現金が残らない。または部品メーカーの設備投資が延期・中止される。","robot-t12-tooling-orders","open","inference"
+"robot-f12-cost-down-eats-revenue","robot-intelligence","数量が100倍化しても部品単価・粗利率の下落が数量増を上回り、売上・利益が100倍にならない。工程置換がPPAP・歩留まりで量産に至らない。","robot-t13-cost-curve","open","inference"
+"robot-f13-oem-rate-caps-component-value","robot-intelligence","OEMの内製化・垂直統合が進み、部品・モジュール企業の売上成長がOEMの生産能力拡大より速くならず、利益がOEM側に取り込まれる。","robot-t14-oem-production-rate","open","inference"
