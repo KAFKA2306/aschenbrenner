@@ -94,6 +94,8 @@ sources:
 
 **販売増とメモリ優先は両立し得る。ただし、SK hynixがNVIDIAや見送りより有利だったかは判定保留。** 2026年11月24日付のレターを、前日までに公表された資料で再構成する。レター執筆時の厳密な判断時刻は不明のため、価格は11月23日各市場の通常取引終値を比較基準とし、同時刻の価格とはみなさない。
 
+**テーマ別の位置づけ**：[Big Theme Radar](big-themes.md) のうち、倉庫ロボットの節は [ロボットのかしこさ](themes/robot-intelligence.md)、SK hynix と NVIDIA の比較は [メモリ・推論計算の詰まり](themes/memory-and-inference-compute.md) に対応する。
+
 ### 著者の見立て
 
 - [Letter 5 pp. 110–119](https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=113)[^source-1]：ASIは知的財産・人的資本・経営能力を先に陳腐化し、ロボティクス建屋が進めば物理資本の再調達原価も崩すうえ、高リターン投資が実質割引率を押し上げる。NVIDIAの短期販売は市場予想を上回っても高利益率の持続年数は市場のDCF想定より短く、短期の大幅値上げができれば株主リターンが成立し得る一方、他社比で割高な倍率を払う必要はないと論じる。

@@ -1,38 +1,58 @@
-# Aschenbrenner | アッシェンブレナー投資研究
+# Aschenbrenner | 次の大きな投資テーマを探す研究デスク
 
-市場価格が織り込む期待と一次開示が示す現実を比較し、判断の根拠と反証条件を別の企業にも使える形で残す。
+技術の大きな転換から「次に何が足りなくなり、利益が誰から誰へ移るか」を先に見つける研究リポジトリ。個別銘柄の細かな評価より一歩手前で、**どのテーマを、どの因果で追い、何を観測したら見立てを変えるか**を残す。
 
-[MISSION｜研究の目的・不変条件・完了基準](MISSION.md)  
-[研究の入口｜原典再現・転用・研究の追加](index.md)
+- [研究の入口｜ビッグテーマと読み方](index.md)
+- [Big Theme Radar｜4つの候補テーマの比較・順位・観測条件](research/big-themes.md)
+- [MISSION｜研究の目的・不変条件・完了基準](MISSION.md)
 
-定量結果は [valuation_gap](models/marts/valuation_gap.sql)、相対判定は [relative_decision](models/marts/relative_decision.sql) と [regime_robustness](models/marts/regime_robustness.sql) を参照する。評価余裕は評価基準（`equity_fcfe` の時価総額または `ev_fcff` の事業価値）で正規化する。期間別キャッシュフロー計画（`entity_cashflow_schedule`）と需給動学（`int_constraint_supply_dynamics`）および反証グラフの枠組みは実装済みだが、実在企業の価格比較に必要な事業基準価値・撤退費用・物理原単位の一次開示が未揃いのため、現行案件の判定は `hold` としている。
+## いま追っている大きな変化
 
-## 知識を必要な分だけ引く
+土台は Situational Awareness LP Letter 5（2026-11-24）の5つの転換（照合済みの要約は [BIBLES](BIBLES.md)）。
 
-```sh
-mise run ctx -- map
-mise run ctx -- find '増産' --limit 3 --budget 1500
-mise run ctx -- open generated/lead-time-bottleneck.md
-mise run ctx -- related generated/lead-time-bottleneck.md --hops 2
-mise run ctx -- evidence source-3 --doc research/cash-before-obsolescence.md
-```
+1. **AIがAI研究開発を自動化する Loop 1 RSI**：2027年にアルゴリズム進歩が約1.5 OOM/年、合計約2.0 OOM/年（「1年で3年分」、範囲2〜6年）へ加速し、計算量は事後学習・RL・推論へ移る（4Q26でラボ計算量の約87%）。
+2. **物理RSIと「ロボットはソフトウェア問題」**：2028年以降、チップ設計・ロボット建屋へ波及する。ロボティクスはハードではなく汎用物理知能の問題であり、任意のハードへモデルを載せられれば数億〜数十億台のロボット建屋が始まる。
+3. **ボトルネック連鎖と供給曲線上の代替**：HBM/DRAM不足→NAND/HBF・光スケールアップ接続、ガスタービン3年超の固定価格受注→燃料電池、固定長期契約→変動価格スポット計算量 `$/kWh`。
+4. **フロンティア更新と陳腐化**：直近6か月のモデルが売上の8割超を生むラボ層は「航空会社ではなくジェットエンジン」。ASIは知的財産・人的資本・経営能力・物理資本の4柱を陳腐化させ、実質割引率を押し上げる。
+5. **ペーシングと全面停止の非対称性**：安全ペーシング約2倍減速、全面停止テール約10%。市場は「0.3x–0.6x年」の弱気を織り込むと Letter 5 は述べる。
 
-まず本文なしで候補を絞り、`open <path>#<slug>` で見出し1つだけ読みます。出力上限はUTF-8バイト数。留保や出典を切り落とす代わりに、収まらない項目は丸ごと省きます。過去検索には `--ref` と `--as-of` を併用し、判断日より前のコミットと日時が確認できる出典に絞ります。索引はGitから再生成できるDuckDBファイル。定常時にノートを読み直さず、検索や索引でモデルを使いません。本文の語句は索引せず、ID・別名・見出しの手前で使うタイトルや要約から探します。
+## いまの有力候補（2026-11-24 時点）
 
-## 構造化知識の再生成
+| 順位 | テーマ | 一行の見立て | 次の確認観測 | 読む |
+| --- | --- | --- | --- | --- |
+| 1 | ロボットのかしこさ（Physical AI） | 汎用ロボット頭脳がハードを選ばず載ると、価値は統合・現地導入からモデル／推論チップ／センサー・アクチュエータ／データ・電力へ移る。既存インテグレータは顧客チャネルか陳腐化資産になる。現時点の一次証拠は Symbotic の導入量・契約条件まで。 | 同一モデルの複数顧客・複数ハードへの転移、拠点別工数と受入後現金、モデル／チップの実現価格 | [旗艦ブリーフ](research/themes/robot-intelligence.md) |
+| 2 | AI研究開発の自動化（Loop 1 RSI） | フロンティア層は6か月先行の課金を取る「ジェットエンジン」だが陳腐化も速い。上場市場での発現は推論計算・メモリ・電力の供給網に寄り、テーマ3・4と重なる。 | モデル世代別売上、ラボ内利用比率、RL/推論シェア、`$/kWh`、独立ベンチマーク | [テーマブリーフ](research/themes/ai-rd-automation.md) |
+| 3 | メモリ・推論計算の詰まり | RL・長時間推論がメモリ帯域・容量を押し上げ、認定済み能力の増産が追いつくまで単価と現金がメモリ側に残るかが焦点。固定価格・上限付き契約は上振れを顧客に返す。既存比較はデータ欠損で保留。 | 契約単価と価格上限の割合、認定能力・増産、投資後セグメント現金、スポット `$/kWh`、代替（NAND/HBF・光）採用 | [テーマブリーフ](research/themes/memory-and-inference-compute.md) |
+| 4 | 電力・供給曲線の代替 | 10GW〜100GW級クラスターの電力需要が変圧器・ガスタービンの納期を詰まらせ、長期固定価格で売り切ったタービンの上振れを、増産可能な燃料電池などへ移す。 | タービン受注残と契約価格条件、燃料電池の受注MW・単価・稼働率、変圧器リードタイム、データセンターの電力契約 | [テーマブリーフ](research/themes/power-and-substitution.md) |
 
-[生成された知識索引](generated/index.md) から仮説・制約・比較ケースを読めます。追記・修正は `seeds/` に行い、`mise run render` で生成します。人が書く解釈は `research/` に残し、構造化された判断・数値は転記せず正本を参照します。変更履歴はGitに残します。CIと `mise run render -- --check` は入力の不備と生成物の手編集を検出します。生成物に実行時刻は入らず、同じ出力は書き直しません。
+順位は「テーマの大きさ × 波及経路の太さ × いまの一次証拠の強さ × まだ市場の織り込みが確定していないか」による**調査優先度**であり、投資確信度ではない。**4テーマとも個別企業の投資判断は保留（`hold`）**。買いリストではない。
 
-## 研究Vault
+## このリポジトリの使い方
 
-Obsidianの「フォルダを保管庫として開く」で、このリポジトリを開きます。[研究の入口](index.md) から同じノートをGitHubでも読めます。Obsidianでは[比較一覧](research/comparisons.base)も使えます。研究ノートは `research/` に置き、 [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md) を使います。Vault用の複製やプラグインは不要です。
+1. [index.md](index.md) か [research/big-themes.md](research/big-themes.md) で、追っている大きな変化と候補テーマの順位を見る。
+2. 気になるテーマのブリーフを読む：**大きな変化 → 因果メカニズム → 利益の移動（誰が受け取り、誰が払い、何が代替・コモディティ化するか）→ 確認／反証の観測条件 → 既知・織り込み済み・未確認 → 次の一次資料**。
+3. 個別企業の証拠と反証条件は [Letter 5の判断構造と原典外への適用](research/cash-before-obsolescence.md)（[章ごとの索引](research/cash-before-obsolescence.md#letter-5の判断を章ごとにたどる)、SK hynix / NVIDIA、Symbotic 転用）、[HBM・電力・スポット計算量の供給制約整理](research/hbm-and-power-bottlenecks.md)、[構造化知識](generated/index.md) に降りる。判断を更新するときは情報カットオフ（排他的）より前の証拠だけを使い、確認済み・欠損・次の資料・判定が動く条件をセットで残す。
 
-```sh
-mise run check
-```
+## ファイル地図
 
-mise と elan があれば、Lean・出典lint・生成差分・リポジトリ内のCSVを使うdbt/DuckDBのビルドをこの1コマンドで確認できます。公開チェックは外部の財務DBやAPIキーを使いません。Leanは日付境界、優位期間の上限、独立した支持がない場合の非反転など一部の規則を扱い、出典や価格の正しさを証明するものではありません。OKFノートとdbt入力を問いIDで結び、判断日（排他的）と採用可能な最終日（包含）のずれをlintで止めます。[dbtモデル](models/marts/comparison_readiness.sql) は価格欠測を `hold` にします。半導体の共通事実の正本は[既存のデータ基盤](https://github.com/KAFKA2306/semiconductor-earnings-model/blob/main/docs/data-sources.md)のままです。
+| 場所 | 内容 |
+| --- | --- |
+| [research/big-themes.md](research/big-themes.md) | Big Theme Radar。4テーマの比較・順位・再順位条件・観測カレンダー |
+| [research/themes/robot-intelligence.md](research/themes/robot-intelligence.md) | 旗艦テーマブリーフ：ロボットのかしこさ（Physical AI） |
+| [research/themes/ai-rd-automation.md](research/themes/ai-rd-automation.md) | AI研究開発の自動化（Loop 1 RSI） |
+| [research/themes/memory-and-inference-compute.md](research/themes/memory-and-inference-compute.md) | メモリ・推論計算の詰まり |
+| [research/themes/power-and-substitution.md](research/themes/power-and-substitution.md) | 電力・供給曲線の代替 |
+| [research/cash-before-obsolescence.md](research/cash-before-obsolescence.md) | Letter 5の章別判断索引、SK hynix / NVIDIA の比較、Symbotic への適用 |
+| [research/hbm-and-power-bottlenecks.md](research/hbm-and-power-bottlenecks.md) | HBM・電力・スポット計算量の制約整理 |
+| [generated/index.md](generated/index.md) | 仮説・制約ノード・適用例（`seeds/` から生成） |
+| [BIBLES.md](BIBLES.md) / [MISSION.md](MISSION.md) / [contract.md](contract.md) | 原典、目的・不変条件、9軸の入出力契約 |
 
-初版の進捗：[原典再現 #5](https://github.com/KAFKA2306/aschenbrenner/issues/5) · [反証と異常系 #6](https://github.com/KAFKA2306/aschenbrenner/issues/6) · [未論及企業への移植 #7](https://github.com/KAFKA2306/aschenbrenner/issues/7)
+## 仕組み・再現（詳細）
 
-公開資料を使う非公式の独立研究です。レオポルド・アッシェンブレナー本人およびSituational Awareness LPとの関係はありません。
+- 確認は1コマンド：`mise run check`（Lean・出典lint・生成差分・リポジトリ内CSVを使うdbt/DuckDBビルド）。公開チェックは外部の財務DBやAPIキーを使わない。
+- 構造化知識の正本は `seeds/`。追記・修正は `seeds/` に行い、`mise run render` で [generated/](generated/index.md) を再生成する（生成物は手編集しない）。人が書くテーマ・解釈・反証は `research/` に置き、[OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md) に従う。
+- 検索・参照は `mise run ctx -- map`、`mise run ctx -- find 'テーマ' --limit 3`、`mise run ctx -- open research/big-themes.md#結論-いま追う4テーマと順位` など、Gitから再生成するDuckDB索引を使う。過去検索は `--ref` と `--as-of` を併用する。
+- 定量モデルは [models/marts/valuation_gap.sql](models/marts/valuation_gap.sql)（評価余裕）と [relative_decision.sql](models/marts/relative_decision.sql) / [regime_robustness.sql](models/marts/regime_robustness.sql)（相対判定）。価格逆算の条件は [procedures/market-implied-cash.md](procedures/market-implied-cash.md)。半導体の共通事実の正本は[既存のデータ基盤](https://github.com/KAFKA2306/semiconductor-earnings-model/blob/main/docs/data-sources.md)のまま。
+- 初版の進捗：[原典再現 #5](https://github.com/KAFKA2306/aschenbrenner/issues/5) · [反証と異常系 #6](https://github.com/KAFKA2306/aschenbrenner/issues/6) · [未論及企業への移植 #7](https://github.com/KAFKA2306/aschenbrenner/issues/7)
+
+公開資料を使う非公式の独立研究です。レオポルド・アッシェンブレナー本人および Situational Awareness LP との関係はありません。

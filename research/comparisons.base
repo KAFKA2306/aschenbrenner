@@ -2,12 +2,11 @@ filters:
   and:
     - 'file.inFolder("research")'
     - 'file.ext == "md"'
-    - 'type == "Research"'
 views:
   - type: table
-    name: 比較判断
+    name: 研究ノート
     order:
       - file.name
+      - note.type
       - note.status
-      - note.x-aschenbrenner-question-id
       - note.x-aschenbrenner-cutoff-date
