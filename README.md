@@ -51,7 +51,7 @@
 
 - 確認は1コマンド：`mise run check`（Lean・出典lint・生成差分・リポジトリ内CSVを使うdbt/DuckDBビルド）。公開チェックは外部の財務DBやAPIキーを使わない。
 - 構造化知識の正本は `seeds/`。追記・修正は `seeds/` に行い、`mise run render` で [generated/](generated/index.md) を再生成する（生成物は手編集しない）。人が書くテーマ・解釈・反証は `research/` に置き、[OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md) に従う。
-- 検索・参照は `mise run ctx -- map`、`mise run ctx -- find 'テーマ' --limit 3`、`mise run ctx -- open research/big-themes.md#結論-いま追う4テーマと順位` など、Gitから再生成するDuckDB索引を使う。過去検索は `--ref` と `--as-of` を併用する。
+- 検索・参照は `mise run ctx -- map`、`mise run ctx -- find 'テーマ' --limit 3`、`mise run ctx -- open research/big-themes.md#結論-いま追う4テーマと順位 --budget 8000` など、Gitから再生成するDuckDB索引を使う。過去検索は `--ref` と `--as-of` を併用する。
 - 定量モデルは [models/marts/valuation_gap.sql](models/marts/valuation_gap.sql)（評価余裕）と [relative_decision.sql](models/marts/relative_decision.sql) / [regime_robustness.sql](models/marts/regime_robustness.sql)（相対判定）。価格逆算の条件は [procedures/market-implied-cash.md](procedures/market-implied-cash.md)。半導体の共通事実の正本は[既存のデータ基盤](https://github.com/KAFKA2306/semiconductor-earnings-model/blob/main/docs/data-sources.md)のまま。
 - 初版の進捗：[原典再現 #5](https://github.com/KAFKA2306/aschenbrenner/issues/5) · [反証と異常系 #6](https://github.com/KAFKA2306/aschenbrenner/issues/6) · [未論及企業への移植 #7](https://github.com/KAFKA2306/aschenbrenner/issues/7)
 
