@@ -77,6 +77,7 @@ class RegistryTests(unittest.TestCase):
             {
                 "robot-physical-ai-observations",
                 "robot-component-capacity-tooling",
+                "robot-joint-part-number-qualified-capacity",
                 "frontier-lab-model-generation-economics",
                 "memory-product-invested-cash",
                 "power-equipment-contract-economics",

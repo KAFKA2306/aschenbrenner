@@ -38,3 +38,5 @@ robot-f9-savings-pass-to-buyers,robot-intelligence,節減がコストプラス�
 "robot-f11-tooling-constraint-clears","robot-intelligence","専用工作機械・巻線・組立検査設備の増産でリードタイムが短縮し、設備側の超過現金が残らない。または部品メーカーの設備投資が延期・中止される。","robot-t12-tooling-orders","open","inference"
 "robot-f12-cost-down-eats-revenue","robot-intelligence","数量が100倍化しても部品単価・粗利率の下落が数量増を上回り、売上・利益が100倍にならない。工程置換がPPAP・歩留まりで量産に至らない。","robot-t13-cost-curve","open","inference"
 "robot-f13-oem-rate-caps-component-value","robot-intelligence","OEMの内製化・垂直統合が進み、部品・モジュール企業の売上成長がOEMの生産能力拡大より速くならず、利益がOEM側に取り込まれる。","robot-t14-oem-production-rate","open","inference"
+"robot-f14-joint-capacity-not-binding","robot-intelligence","高荷重関節の採用型番別の合格品能力が完成機の出荷上限を決めておらず、別部品・社内組立/検査・人手・設備・需要側が律速である。または型番別の合格能力が需要を上回り、リードタイム・価格に緊張がない。","robot-t15-bom-shipment-stop-order","open","inference"
+"robot-f15-insourcing-hides-no-bottleneck","robot-intelligence","関節モジュールを内製するOEMでは、歯車・軸受・モーター部品・エンコーダ・ドライバー等のサブ部品が複数調達先と十分な能力を持ち、内製組立・検査能力も需要を満たす。律速が外注標準部品（カメラ・LiDAR・電池セル・SoC）または需要側にあり、関節サブ部品の供給制約が観測されない。","robot-t16-joint-insourcing-boundary","open","inference"
