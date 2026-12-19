@@ -5,7 +5,7 @@
 - [Leopold Aschenbrenner — Situational Awareness LP Letter 5 (Q3 2026, 2026-11-24, 167 pp.)](https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf)
 - [Leopold Aschenbrenner — Situational Awareness: The Decade Ahead (2024-06-06, 165 pp.)](https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf)（公開サイト: [situational-awareness.ai](https://situational-awareness.ai/)）
 
-上記2点の原典本文を直接取得・照合し、出発点のレンズと訓練教材とする。因果鎖と比較方法を抽出し、原典の外の技術変化や独自仮説も同じ手順で扱う。個別予測や銘柄判断は独立に反証する。なお LP Letters 1–4 は独立した公開アーカイブが確認できず、Letter 5 本文中の引用・要約の範囲でのみ参照可能である。
+上記2点の原典本文を直接取得・照合し、ASI へのハードベットを読み解く出発点のレンズと訓練教材とする。因果鎖と比較方法を抽出し、原典の予測（自己加速する進歩、物理 RSI、ASI による陳腐化・ボトルネック）は確認済み事実ではなく検証対象の主張として扱う。原典の外の技術変化や独自仮説も同じ手順で扱い、個別予測や銘柄判断は独立に反証する。なお LP Letters 1–4 は独立した公開アーカイブが確認できず、Letter 5 本文中の引用・要約の範囲でのみ参照可能である。
 
 ### 原典から抽出した中核因果鎖と限界
 
