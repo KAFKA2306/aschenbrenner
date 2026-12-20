@@ -61,6 +61,10 @@
 | `seeds/theme_distribution.csv` | 各テーマの次の1単位を利益が出る状態で動かす機能、顧客が払う成果指標、無料配布の担い手/経路、残る堀、証拠状態、次の一次資料 |
 | [BIBLES.md](BIBLES.md) / [MISSION.md](MISSION.md) / [contract.md](contract.md) | 出発点の原典、ASIへの賭けと次の大テーマを定義する目的・不変条件・完成基準、テーマ契約・ASIハードベット層契約・原典外テーマ受け入れ・9軸補助契約 |
 
+## 次の作業
+
+[実行アクションプラン](docs/action-plan.md)
+
 ## 仕組み・再現（詳細）
 
 - 確認は1コマンド：`mise run check`（Lean・出典/テーマlint・生成差分・リポジトリ内CSVを使うdbt/DuckDBビルド）。公開チェックは外部の財務DBやAPIキーを使わない。

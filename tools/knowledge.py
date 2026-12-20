@@ -183,7 +183,7 @@ def emit(head, rows, budget, total):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("action", choices=("map", "find", "open", "evidence", "related"))
+    ap.add_argument("action", choices=("map", "find", "open", "evidence", "related", "pack", "actions"))
     ap.add_argument("target", nargs="?")
     ap.add_argument("--doc")
     ap.add_argument("--hops", type=int, choices=(1,2), default=1)
@@ -192,12 +192,15 @@ def main():
     ap.add_argument("--type")
     ap.add_argument("--status", choices=("draft", "stable"))
     ap.add_argument("--budget", type=int, default=3072, metavar="UTF8_BYTES")
+    ap.add_argument("--max-chars", type=int, default=3000)
     ap.add_argument("--limit", type=int, default=5, choices=range(1, 21))
     args = ap.parse_args()
     if not 256 <= args.budget <= 12288:
         ap.error("budget must be 256–12288 UTF-8 bytes")
-    if args.action != "map" and not args.target:
-        ap.error("find, open and evidence require a target")
+    if args.action not in ("map", "actions") and not args.target:
+        ap.error("find, open, evidence and pack require a target")
+    if args.max_chars < 128:
+        ap.error("max-chars must be at least 128")
     if args.action == "evidence" and not args.doc:
         ap.error("evidence requires --doc")
     if args.as_of and not args.ref:
@@ -233,9 +236,12 @@ def main():
             changed = prepare(db, head)
             db.execute("COMMIT")
         print(f"index: {changed} changed file(s)", file=sys.stderr)
-        if args.action == "map":
+        if args.action in ("map", "actions"):
             rows = [{"type": kind, "count": count} for kind, count in
                     db.execute(f"SELECT type, count(*) FROM docs WHERE {eligible} GROUP BY type ORDER BY type", params).fetchall()]
+            if args.action == "actions":
+                rows = db.execute(f"SELECT metadata FROM docs WHERE {eligible} ORDER BY CASE WHEN status='draft' THEN 0 ELSE 1 END, path LIMIT ?", params + [args.limit]).fetchall()
+                rows = [{"next_lookup": json.loads(payload).get("title"), "path": json.loads(payload).get("path"), "status": json.loads(payload).get("status"), "summary": json.loads(payload).get("summary")} for (payload,) in rows]
             emit(head, rows, args.budget, len(rows))
         elif args.action == "find":
             query = args.target.strip()
@@ -247,6 +253,15 @@ def main():
             emit(head, [json.loads(payload) for payload, _ in rows], args.budget, rows[0][1] if rows else 0)
         else:
             path, _, slug = (args.doc if args.action == "evidence" else args.target).partition("#")
+            if args.action == "pack":
+                try:
+                    raw = raw_note(head, path)
+                except subprocess.CalledProcessError:
+                    ap.error("pack target must be a file path present in the selected Git snapshot")
+                body = raw[:args.max_chars]
+                emit(head, [{"path": path, "as_of": args.as_of.isoformat() if args.as_of else None,
+                             "content": body, "truncated": len(raw) > args.max_chars}], args.budget, 1)
+                return
             row = db.execute(f"SELECT metadata FROM docs WHERE {eligible} AND (id=? OR path=?)",
                              params + [path, path]).fetchall()
             if len(row) != 1:
