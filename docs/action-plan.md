@@ -30,3 +30,9 @@
 ## 上流欠測境界
 
 欠測は `seeds/upstream_data_gaps.csv` に記録し、`mise run upstream-issues` で本文を確認のうえ `semiconductor-earnings-model` のデータ契約へ返す。明示指示なしに `--apply` で外部 Issue を起票しない。
+
+## 外部シグナル選別ルール（低トークン運用）
+
+- **採用**: 一次開示（IR/公式発表/SEC）、四半期FCF、確定計算契約、検証済みトークン単価・GPU賃料系列のみ `seeds/` に追記する。
+- **除外**: 週末24/7パープの薄い価格ティック（例: `liquid.trade` の `OAI`/`ANT` 合成価格）や本文のないXティザー（例: 一次開示の裏付けがない `$ANT $ORCL` 煽り）は記録しない。
+- **区別**: セルサイドの代理指標（例: Citadel Securities *Leaning Bull-ai-sh*）は `external_claim` 扱いとし、Forward P/E倍率圧縮（39.6x→18.3x）と株価下落、Rampカード支出代理と監査済み売上を混同しない。

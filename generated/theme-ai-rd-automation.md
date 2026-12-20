@@ -107,6 +107,16 @@ x-aschenbrenner-research-note: "research/themes/ai-rd-automation.md"
 * **次の一次資料**: 政策・事故報告・規制
 * **確認時期**: 継続観測
 
+### 研究制限と内外差（`aird-o7-research-safeguard-gap`）
+
+* **観測**: Anthropic（Nasdaq: ANT, 2026-11-19上場/$83）の2026-12-18発表「Expanding our safeguards on AI research」: 次期OpusでLLM事前学習研究（データ・トークナイザ・構造・最適化・スケーリング）を遮断し可視フォールバック、Fable 5.2から外部向け研究能力をOpus 5.5相当付近に抑制。一般コード/非LLM ML/RL/カーネルは対象外。
+* **なぜ重要か**: 外部制限と社内無制限（計算倍率優位）の非対称性、およびオープンウェイト陣営への開発者流出・反発（No Claude等）がフロンティア課金力と進歩速度を左右する。
+* **確認条件**: 次期Opus以降のAPI/開発者定着・価格維持と、社内vs外部の能力差が技術報告や決算で裏付けられる。
+* **反証条件**: 制限によるAPI/開発者離脱やオープンウェイト移行が顕在化し、または制限が撤回・無効化されて外部向け進歩差が消える。
+* **証拠状態**: 一部確認済み（一次）
+* **次の一次資料**: https://www.anthropic.com/news/expanding-safeguards-ai-research / https://www.anthropic.com/news/anthropic-prices-initial-public-offering / 四半期開示
+* **確認時期**: 次期Opus公開・次回決算
+
 ## テーマ反証条件
 
 * **未発動**（`aird-f1-progress-slows`）: 独立ベンチマークで進歩が従来ペース以下に鈍化する、または安全ペーシング・停止が入る。 — 観測: アルゴリズム進歩の加速（本リポジトリの推論）
@@ -115,6 +125,7 @@ x-aschenbrenner-research-note: "research/themes/ai-rd-automation.md"
 * **未発動**（`aird-f4-inference-efficiency`）: 推論効率化で計算量当たりコストが急減し、需要が一巡する。 — 観測: 計算量シフト（本リポジトリの推論）
 * **未発動**（`aird-f5-supply-chain-margin-erodes`）: 供給網の粗利率が代替・過剰能力で崩れる、または設計・互換の堀が想定より長く維持される。 — 観測: 設計・移植優位の侵食（本リポジトリの推論）
 * **未発動**（`aird-f6-pacing-stop`）: 安全ペーシング（約2倍減速）・全面停止（テール約10%）・規制・重大事故で進歩・導入・投資が止まる。 — 観測: ペーシング・停止（原典の主張）
+* **未発動**（`aird-f7-safeguard-shift-or-backlash`）: 事前学習研究制限で開発者・API需要が競合/オープンウェイトへ流出し、かつ社内モデルと公開モデルの進歩差が一次開示で確認されない／縮小する。 — 観測: 研究制限と内外差（本リポジトリの推論）
 
 ## ASIへのハードベットとの接続
 

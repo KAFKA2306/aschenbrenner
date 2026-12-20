@@ -117,6 +117,16 @@ x-aschenbrenner-research-note: "research/themes/memory-and-inference-compute.md"
 * **次の一次資料**: データセンター・ネオクラウド各社の四半期決算・8-K/10-Q/6-K、契約変更の8-K、ERCOT/PJM/FERCの系統文書
 * **確認時期**: 2027年1〜2月の四半期決算と随時の契約開示
 
+### マクロ代理指標と倍率圧縮（`mem-o7-macro-proxy-divergence`）
+
+* **観測**: Citadel Securities（Frank Flight, 2026-12-17）「Leaning Bull-ai-sh」（直接取得HTTP 403・二次確認済み）: AIインフラのForward P/E倍率圧縮（2026-06高値39.6x→12月18.3x、過去平均21.2x未満。株価-50%超ではない）。Ramp法人カード代理支出の12月MoM+12%予想、トークン価格11月安値比+60%、B200スポット賃料$7.50/hr（YTD+75%）。
+* **なぜ重要か**: セルサイドの代理指標（カード支出・スポット賃料）とバリュエーション倍率圧縮を、監査済み一次売上・株価下落・長期契約価格と混同せず切り分けるため。
+* **確認条件**: Ramp支出・トークン価格・B200賃料の反発が、各社決算の確定AI売上・FCF・長期GPU契約価格の一次開示で追認される。
+* **反証条件**: 代理指標の反発が確定売上・FCF・長期契約価格に波及せず、スポット賃料やトークン単価が再下落する。
+* **証拠状態**: 原典の主張
+* **次の一次資料**: https://www.citadelsecurities.com/news-and-insights/global-macro-strategy/leaning-bull-ai-sh/ / クラウド・GPU各社決算
+* **確認時期**: 次回四半期決算
+
 ### 顧客前払い・capex負担者・投資後現金（`mem-o8-prepay-and-capex-burden`）
 
 * **観測**: 契約の顧客前払い比率、繰延収益残高、capexの顧客負担割合、D\&A・支払利息・SBC控除後の営業CFと投資後現金が開示される。
@@ -145,6 +155,7 @@ x-aschenbrenner-research-note: "research/themes/memory-and-inference-compute.md"
 * **未発動**（`mem-f4-spot-kwh-falls`）: AI投資が一巡し、需要急減時に変動価格計算が最初に削られて$/kWhが下落する。 — 観測: スポット$/kWh（本リポジトリの推論）
 * **未発動**（`mem-f5-substitute-eases-memory`）: 代替・ソフトウェア効率化でメモリ原単位が下がり、DRAM/HBMの詰まりが解ける。 — 観測: 代替の認定・採用（本リポジトリの推論）
 * **未発動**（`mem-f6-nvidia-margin-persists`）: NVIDIAがASIC/TPU採用進展後も高実現価格・高粗利率を維持し、メモリへの価格移転が残らない。 — 観測: 投資後セグメント現金（本リポジトリの推論）
+* **未発動**（`mem-f7-proxy-not-audited-cash`）: Rampカード支出・トークン価格・B200スポット賃料の反発（external\_claim）が、各社決算の確定クラウド売上・FCF・長期GPU契約価格で追認されない。 — 観測: マクロ代理指標と倍率圧縮（本リポジトリの推論）
 
 ## ASIへのハードベットとの接続
 

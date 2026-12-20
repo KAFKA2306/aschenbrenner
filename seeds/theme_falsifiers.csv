@@ -40,3 +40,5 @@ robot-f9-savings-pass-to-buyers,robot-intelligence,節減がコストプラス�
 "robot-f13-oem-rate-caps-component-value","robot-intelligence","OEMの内製化・垂直統合が進み、部品・モジュール企業の売上成長がOEMの生産能力拡大より速くならず、利益がOEM側に取り込まれる。","robot-t14-oem-production-rate","open","inference"
 "robot-f14-joint-capacity-not-binding","robot-intelligence","高荷重関節の採用型番別の合格品能力が完成機の出荷上限を決めておらず、別部品・社内組立/検査・人手・設備・需要側が律速である。または型番別の合格能力が需要を上回り、リードタイム・価格に緊張がない。","robot-t15-bom-shipment-stop-order","open","inference"
 "robot-f15-insourcing-hides-no-bottleneck","robot-intelligence","関節モジュールを内製するOEMでは、歯車・軸受・モーター部品・エンコーダ・ドライバー等のサブ部品が複数調達先と十分な能力を持ち、内製組立・検査能力も需要を満たす。律速が外注標準部品（カメラ・LiDAR・電池セル・SoC）または需要側にあり、関節サブ部品の供給制約が観測されない。","robot-t16-joint-insourcing-boundary","open","inference"
+aird-f7-safeguard-shift-or-backlash,ai-rd-automation,"事前学習研究制限で開発者・API需要が競合/オープンウェイトへ流出し、かつ社内モデルと公開モデルの進歩差が一次開示で確認されない／縮小する。",aird-o7-research-safeguard-gap,open,inference
+mem-f7-proxy-not-audited-cash,memory-and-inference-compute,"Rampカード支出・トークン価格・B200スポット賃料の反発（external_claim）が、各社決算の確定クラウド売上・FCF・長期GPU契約価格で追認されない。",mem-o7-macro-proxy-divergence,open,inference
