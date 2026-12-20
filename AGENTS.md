@@ -1,23 +1,20 @@
 # AGENTS.md
 
-目的・不変条件・完了基準は [MISSION](MISSION.md)（AGI の先の ASI へのハードベット、テーマ発見・定義・反証・更新を主層、企業と9軸を確認後の補助層）、テーマと9軸の入出力は [contract](contract.md)、設計根拠は [BIBLES](BIBLES.md)、共通規約は [Kafstyler](https://github.com/KAFKA2306/kafstyler/blob/main/AGENTS.md) に従う。実行方法は [README](README.md) を参照する。
+目的・9軸・完成基準は [MISSION](MISSION.md)（AGI の先の ASI へのハードベット、テーマ層が主層、企業・9軸は確認後の補助層）、入出力契約は [contract](contract.md)、原典は [BIBLES](BIBLES.md)、共通規約は [Kafstyler](https://github.com/KAFKA2306/kafstyler/blob/main/AGENTS.md)。
 
-## 自律運用
-
-調査・実装・検証・修正・反映まで自律的に行う。永続ブランチは main のみ。新規ブランチ・PRを作らず、最新mainで検証して直接反映する。競合時は再取得し、他者の変更を上書きせず保護規則を迂回しない。既存ブランチは固有成果の統合または不要の根拠を確認して廃止する。仕事は既存の Issue #5〜#7（原典再現・反証・移植）と、MISSION の完成基準に沿う Issue #8〜#10（ASIへのハードベットの観測・反証ループ、旗艦テーマの一次資料検証、原典外の次テーマ発見・受け入れ）と新たに起票する Issue で管理する。
+## 運用
+- 永続ブランチは `main` のみ。新規ブランチ・PR・worktree・force push・履歴書き換えは禁止。開始/終了時に `git fetch origin main` と clean 確認。
+- 仕事は Issue #5〜#10（原典再現・反証・移植・ASIハードベット・旗艦テーマ・原典外テーマ）と新規 Issue で管理。一次開示未完のまま #5〜#10 を閉じない。
 
 ## 正本と境界
+- 半導体共通事実は [上流 Gold API](https://github.com/KAFKA2306/semiconductor-earnings-model/blob/main/docs/data-sources.md) を読み取り専用参照。複製・自動書き込み禁止。欠測は `seeds/upstream_data_gaps.csv` に記録し上流へ返す（`--apply` で外部 Issue を勝手に作らない）。
+- 所有範囲: テーマ（順位・状態・見直しトリガー）・スタック別利益移動・観測/反証条件・仮説・推定・判断履歴。件数・特定テーマの順位をコードやテストに固定しない。
+- 事実・外部主張・推定・代理指標・未確認を区別し、数値を捏造しない。訂正・取消は対象IDを明示し二重計上しない。予測の基準・期限・情報締切は判明前に固定。株価から複数未知変数を一意に逆算しない。
 
-- 半導体の共通事実は [上流契約](https://github.com/KAFKA2306/semiconductor-earnings-model/blob/main/docs/data-sources.md) の Gold を読み取り専用で参照し、事実ID・版・公表時点・一次資料箇所を結ぶ。欠測は上流へ戻し、次の一次資料で埋める。複製・取得処理の移植・自動書き込みは禁止。
-- 所有するのはテーマ（大きな変化・順位・状態・見直しトリガー）・スタック別の利益移動・観測/反証条件・補助層へのリンク・問い・仮説・反証・案件固有の推定・判断手順と履歴。テーマは Letter 5 の外の技術変化・独自仮説からも立て、順位・件数をコードやテストに固定せず証拠で追加・再順位する。テーマは受益・支払う側・代替・コモディティ化の役割、観測は確認条件・反証条件・次の一次資料と時期、証拠は出典箇所・公表時点・対象期間・単位・種類、推定は入力・規則版・単位・適用範囲、判断は問い・締切・版・入力・根拠・次の観測条件を持つ。
-- 訂正・取消は対象イベントを明示し、同一IDを二重計上しない。予測の基準・観測期限・情報締切は実績判明前に固定する。株価から複数の未知変数を一意に逆算しない。固定前提と割引率を明記する。ASI への賭けは方向仮説として明示し、確認済み事実・原典の主張・推論・未確認を混同せず、賭けを理由に未確認を確認済みへ昇格させない。
-
-## 実装
-
-- 定量はdbt、根拠と因果はOKF、通常の制約やテストで不足する形式的不変条件はLean、入力境界はlint。実行入口はmise。実案件に必要な型だけを実装する。
-- 構造化知識の主層は ASIへのハードベット層（`seeds/asi_bet.csv`、`asi_bet_claims.csv`、`asi_bet_falsifiers.csv`、`theme_bet_links.csv` と `models/marts/asi_bet_*.sql`）とテーマ（`seeds/themes.csv`、`theme_distribution.csv`、`theme_stack_roles.csv`、`theme_observables.csv`、`theme_falsifiers.csv`、`theme_knowledge_links.csv` と `models/marts/theme_*.sql`）。ASIへのハードベットは検証前の方向仮説として扱い、到来時期・確率を確認済み事実と混同せず、テーマの順位・状態を賭けから自動決定しない。因果仮説・制約ノード・適用例・企業/9軸のvaluationはテーマ確認後の補助層として維持する。テーマを飛ばして企業中心の表示・順位を主層に戻さない。
-- 原典の外の次テーマは [templates/theme-brief.md](templates/theme-brief.md) と [contract.md](contract.md) の受け入れ手順で、同じ seeds スキーマへコード変更なしに追加する。第6候補を捏造せず、テーマ件数・特定テーマの順位を固定しない。
-- 構造化知識はseedsとdbtを正本とし、生成Markdownは手編集しない。固定順序・テンプレートで生成し、時刻・乱数・LLMを混ぜず無差分なら書き換えない。人間の解釈と新規仮説はresearchに残す。ASIハードベットページは `generated/asi-hard-bet.md`、テーマページとレーダーは `generated/theme-*.md`、入口は `generated/index.md` に ASIへのハードベット → テーマ → 原典外テーマの受け入れ口 → 補助層の順に置く。
-- テーマとASIハードベット層の不変条件（一意ID・1から連続するテーマ順位・有効な状態/役割/証拠状態・参照整合・未確認の明示・一次証拠なしの確認済み/支持/買い禁止・全クレームの反証条件と観測・到来日/確率の捏造禁止・賭けからテーマ順位を自動決定しない・`theme_distribution.csv` の全テーマ完全性）をdbtテストとlintで守る。テーマの件数や特定テーマの順位は固定しない。新しい証拠がない再実行で順位・状態・生成物を変えない。
-- DuckDB索引はGitから再生成する派生物。Git差分で更新し、過去検索は指定コミットに限定する。メタデータから絞り、必要な見出しと出典だけ取得する。検索・生成にLLMや埋め込みAPIを使わない。別DB・常駐サービス・本文索引は実測で必要性が示されるまで追加しない。
-- NVIDIA・メモリ比較の価格欠測時に `needs_evidence` を明示する挙動と反証・訂正・取消・無差分再実行を検証し、Symboticへ移植する。物理制約を同一視せず、企業別特例を作らない。
+## 実装と不変条件
+- 定量は dbt、根拠/因果は OKF、形式的不変条件は Lean、入力境界は lint、入口は `mise`。LLM・埋め込みAPI・常駐サービスは使わない。
+- 主層: `seeds/asi_bet*.csv`, `theme_bet_links.csv`, `themes.csv`, `theme_*.csv` と `models/marts/asi_bet_*.sql`, `theme_*.sql`。補助層: 因果仮説・制約ノード・適用例・企業/9軸 valuation。賭けからテーマ順位を自動決定しない。
+- 原典外テーマは [templates/theme-brief.md](templates/theme-brief.md) と [contract.md](contract.md) でコード変更なしに追加。
+- `generated/` は `seeds/` と dbt から決定論生成（手編集禁止・無差分なら書込ゼロ）。入口順は ASIハードベット → テーマ → 原典外受け入れ口 → 補助層。
+- `mise run check`（Lean・lint・render `--check`・Python test・dbt build）で不変条件を守る。新証拠なしの再実行で順位・状態・生成物を変えない。
+- 0トークン参照は `mise run ctx map` / `pack <id> --as-of YYYY-MM-DD` / `actions`。

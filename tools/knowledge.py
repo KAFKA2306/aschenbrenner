@@ -1,311 +1,532 @@
-# /// script
-# requires-python = ">=3.10"
-# dependencies = ["duckdb==2.0.1", "PyYAML==6.0.3"]
-# ///
-"""Deterministic, disposable index of committed OKF metadata and heading locations."""
-import argparse
-from datetime import date, datetime, timezone
-import json
-import posixpath
-from pathlib import Path
-import re
-import subprocess
-import sys
+#!/usr/bin/env python3
+"""Deterministic, zero-token context & validation engine for aschenbrenner.
 
-import duckdb
-import yaml
+Subcommands:
+  map     [--max-chars N] [--format text|json]
+  pack    <id|query> [--as-of YYYY-MM-DD] [--max-chars N] [--format text|json]
+  actions [--limit N] [--format text|json]
+  validate-theme <path> [--format text|json]
+
+Exit codes (aligned with Kafstyler transfer-kit contract):
+  0 = ok / valid
+  1 = contract / validation failure
+  2 = usage / missing target error
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from datetime import date
+from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-SCOPES = ("procedures", "research", "generated")
-PREFIX = "x-aschenbrenner-"
-INDEX_RULES_VERSION = "utc1:"
+SEEDS_DIR = ROOT / "seeds"
+
+VALID_THEME_STATES = {"exploring", "active", "hold", "validated", "retired", "needs_evidence"}
+VALID_STACK_ROLES = {"beneficiary", "payer", "substitute", "commoditized", "enabler", "bottleneck", "neutral"}
+REQUIRED_THEME_COLS = ("theme_id", "rank", "title")
 
 
-def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT).decode()
+def _read_csv(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        return []
+    with path.open("r", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
 
 
-def raw_note(head, path):
-    return git("show", f"{head}:{path}")
+def _load_seeds(seeds_dir: Path = SEEDS_DIR) -> dict[str, list[dict[str, str]]]:
+    names = [
+        "themes",
+        "theme_distribution",
+        "theme_stack_roles",
+        "theme_observables",
+        "theme_falsifiers",
+        "theme_bet_links",
+        "theme_knowledge_links",
+        "asi_bet",
+        "asi_bet_claims",
+        "asi_bet_falsifiers",
+        "constraint_nodes",
+        "causal_hypotheses",
+        "defeaters",
+        "evidence_events",
+        "review_lifecycles",
+        "upstream_data_gaps",
+    ]
+    return {n: _read_csv(seeds_dir / f"{n}.csv") for n in names}
 
 
-def jsonline(data):
-    return json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=str)
-
-
-def yaml_note(raw):
-    parts = re.split(r"(?m)^---[ \t]*\n", raw, maxsplit=2)
-    if len(parts) != 3 or parts[0]:
-        return {}, 1
-    meta = yaml.safe_load(parts[1])
-    return (meta if isinstance(meta, dict) else {}), parts[1].count("\n") + 3
-
-
-def scope(paths):
-    return {p for p in paths if p.endswith(".md") and Path(p).name not in {"index.md", "log.md"}}
-
-
-def section_bounds(raw, first):
-    lines = raw.splitlines()
-    starts = []
-    seen = {}
-    for i in range(first, len(lines) + 1):
-        match = re.match(r"^(#{1,6}) +(.+?)\s*#*$", lines[i - 1])
-        if not match:
-            continue
-        title = match[2]
-        base = re.sub(r"[^\w-]+", "-", title.lower()).strip("-") or "section"
-        seen[base] = seen.get(base, 0) + 1
-        slug = base if seen[base] == 1 else f"{base}-{seen[base]}"
-        starts.append((slug, title, i))
-    return [(slug, title, start, starts[n + 1][2] - 1 if n + 1 < len(starts) else len(lines))
-            for n, (slug, title, start) in enumerate(starts)]
-
-
-def section_text(raw, start, end):
-    lines = raw.splitlines()[start - 1:end]
-    footer = len(lines)
-    for pos in range(len(lines) - 1, -1, -1):
-        line = lines[pos]
-        if not line.strip():
-            continue
-        if not re.fullmatch(r"\[\^[^\]]+\]:[ \t]+https?://\S+[ \t]*", line):
-            break
-        footer = pos
-    if footer < len(lines):
-        lines = lines[:footer]
-        while lines and not lines[-1].strip():
-            lines.pop()
-    return "\n".join(lines), start + len(lines) - 1
-
-
-def source_date(source):
-    value = source.get("published_at") or source.get(PREFIX + "publication-date")
-    if not value:
+def _parse_iso_date(val: str | None) -> date | None:
+    if not val:
         return None
-    raw = str(value)
+    s = val.strip()[:10]
     try:
-        if len(raw) == 10:
-            return date.fromisoformat(raw).isoformat()
-        timestamp = datetime.fromisoformat(raw[:-1] + "+00:00" if raw.endswith("Z") else raw)
-        if timestamp.tzinfo is not None:
-            return timestamp.astimezone(timezone.utc).date().isoformat()
-    except (ValueError, OverflowError):
-        pass
+        return date.fromisoformat(s)
+    except ValueError:
+        return None
+
+
+def _pick(row: dict[str, str], *keys: str) -> str:
+    for k in keys:
+        v = (row.get(k) or "").strip()
+        if v:
+            return v
+    return ""
+
+
+def _trim_payload(text: str, max_chars: int, refetch_cmd: str, omitted_note: str) -> tuple[str, bool]:
+    if len(text) <= max_chars:
+        return text, False
+    footer = f"\n... [truncated to {max_chars} chars; {omitted_note}; refetch: {refetch_cmd}]"
+    budget = max(0, max_chars - len(footer))
+    return text[:budget].rstrip() + footer, True
+
+
+def _build_map(seeds: dict[str, list[dict[str, str]]]) -> dict[str, Any]:
+    themes = sorted(seeds["themes"], key=lambda r: int(_pick(r, "rank") or 999))
+    claims = seeds["asi_bet_claims"]
+    falsifiers = seeds["theme_falsifiers"]
+    gaps = seeds["upstream_data_gaps"]
+    nodes = seeds["constraint_nodes"]
+    lifecycles = seeds["review_lifecycles"]
+    hold_count = sum(1 for r in themes if _pick(r, "status", "state").lower() in ("hold", "needs_evidence"))
+    hold_count += sum(1 for r in claims if _pick(r, "evidence_status", "status").lower() in ("hold", "needs_evidence", "unverified"))
+
+    theme_rows = [
+        {
+            "rank": int(_pick(t, "rank") or 0),
+            "theme_id": _pick(t, "theme_id"),
+            "title": _pick(t, "title", "theme_name"),
+            "status": _pick(t, "status", "state") or "unspecified",
+            "evidence_status": _pick(t, "evidence_status") or "unverified",
+        }
+        for t in themes
+    ]
+    next_actions = _build_actions(seeds, limit=1)
+    return {
+        "counts": {
+            "themes": len(themes),
+            "asi_bet_claims": len(claims),
+            "constraint_nodes": len(nodes),
+            "theme_falsifiers": len(falsifiers),
+            "upstream_data_gaps": len(gaps),
+            "review_lifecycles": len(lifecycles),
+            "hold_or_unverified": hold_count,
+        },
+        "themes": theme_rows,
+        "top_next_action": next_actions[0] if next_actions else None,
+    }
+
+
+def _format_map_text(data: dict[str, Any]) -> str:
+    c = data["counts"]
+    lines = [
+        "=== aschenbrenner 0-token map ===",
+        (
+            f"themes={c['themes']} claims={c['asi_bet_claims']} nodes={c['constraint_nodes']} "
+            f"falsifiers={c['theme_falsifiers']} upstream_gaps={c['upstream_data_gaps']} "
+            f"hold/unverified={c['hold_or_unverified']}"
+        ),
+        "Themes:",
+    ]
+    for t in data["themes"]:
+        lines.append(f"  #{t['rank']} {t['theme_id']} [{t['status']}|{t['evidence_status']}] {t['title']}")
+    top = data.get("top_next_action")
+    if top:
+        lines.append(f"Top action [{top['bucket']}]: {top['target']} -> {top['action']}")
+    return "\n".join(lines)
+
+
+def _match_theme(seeds: dict[str, list[dict[str, str]]], query: str) -> dict[str, str] | None:
+    q = query.strip().lower()
+    themes = seeds["themes"]
+    for t in themes:
+        if _pick(t, "theme_id").lower() == q:
+            return t
+    for t in themes:
+        blob = " ".join(t.values()).lower()
+        if q in blob:
+            return t
     return None
 
 
-def replace_note(db, head, path):
-    raw = raw_note(head, path)
-    meta, first = yaml_note(raw)
-    if not meta.get("type"):
-        return
-    sources = meta.get("sources", [])
-    d = {
-        "path": path,
-        "id": meta.get(PREFIX + "question-id") or meta.get("id") or path.removesuffix(".md"),
-        "type": meta["type"],
-        "status": meta.get("status", "stable"),
-        "title": meta.get("title", Path(path).stem),
-        "summary": str(meta.get("description") or meta.get("summary") or "")[:120],
-        "as_of": meta.get("as_of_date") or meta.get(PREFIX + "cutoff-date"),
-        "stale_after": meta.get("stale_after"),
-        "mechanism_ref": meta.get("mechanism_ref"),
-        "indeterminate_reason": meta.get("indeterminate_reason"),
-        "superseded_by": meta.get("superseded_by"),
+def _build_pack(
+    seeds: dict[str, list[dict[str, str]]],
+    query: str,
+    as_of: date | None = None,
+) -> dict[str, Any] | None:
+    theme = _match_theme(seeds, query)
+    if theme is None:
+        return None
+    tid = _pick(theme, "theme_id")
+
+    dist_rows = [r for r in seeds["theme_distribution"] if _pick(r, "theme_id") == tid]
+    role_rows = [r for r in seeds["theme_stack_roles"] if _pick(r, "theme_id") == tid]
+    obs_rows = [r for r in seeds["theme_observables"] if _pick(r, "theme_id") == tid]
+    fals_rows = [r for r in seeds["theme_falsifiers"] if _pick(r, "theme_id") == tid]
+    gap_rows = [r for r in seeds["upstream_data_gaps"] if _pick(r, "theme_id") == tid]
+    bet_links = [r for r in seeds["theme_bet_links"] if _pick(r, "theme_id") == tid]
+
+    # Strict as_of filtering on evidence_events (published_at <= as_of)
+    included_events: list[dict[str, str]] = []
+    excluded_future = 0
+    for ev in seeds["evidence_events"]:
+        ev_text = " ".join(ev.values()).lower()
+        if tid.lower() not in ev_text and _pick(ev, "theme_id") not in ("", tid):
+            continue
+        pub = _parse_iso_date(_pick(ev, "published_at", "publication_date", "date"))
+        if as_of is not None and pub is not None and pub > as_of:
+            excluded_future += 1
+            continue
+        included_events.append(ev)
+
+    # Also filter observables by published_at if present
+    active_obs: list[dict[str, str]] = []
+    for o in obs_rows:
+        pub = _parse_iso_date(_pick(o, "published_at", "observed_at", "as_of_date"))
+        if as_of is not None and pub is not None and pub > as_of:
+            excluded_future += 1
+            continue
+        active_obs.append(
+            {
+                "observable_id": _pick(o, "observable_id"),
+                "metric": _pick(o, "metric", "observable", "what_to_observe"),
+                "status": _pick(o, "evidence_status", "status") or "unverified",
+                "next_source": _pick(o, "next_primary_source", "source", "source_url"),
+                "unit": _pick(o, "unit"),
+                "published_at": _pick(o, "published_at", "observed_at", "as_of_date"),
+            }
+        )
+
+    causal_branches = [
+        {
+            "role": _pick(r, "role", "stack_role"),
+            "layer": _pick(r, "layer", "stack_layer"),
+            "actor": _pick(r, "actor", "segment", "examples"),
+            "mechanism": _pick(r, "mechanism", "value_shift", "notes")[:160],
+        }
+        for r in role_rows
+    ]
+    distribution = [
+        {
+            "unit_gate": _pick(r, "unit_gate", "missing_capability", "next_unit_capability"),
+            "customer_metric": _pick(r, "customer_metric", "outcome_metric"),
+            "free_distributor": _pick(r, "free_distributor", "who_gives_it_away"),
+            "surviving_moat": _pick(r, "surviving_moat", "moat"),
+            "evidence_status": _pick(r, "evidence_status") or "unverified",
+        }
+        for r in dist_rows
+    ]
+    falsifiers = [
+        {
+            "falsifier_id": _pick(r, "falsifier_id"),
+            "condition": _pick(r, "condition", "falsifier", "trigger", "description")[:200],
+            "status": _pick(r, "status", "state") or "active",
+            "source": _pick(r, "source_url", "next_primary_source"),
+        }
+        for r in fals_rows
+    ]
+    gaps = [
+        {
+            "gap_id": _pick(r, "gap_id"),
+            "missing": _pick(r, "missing_observation", "missing_metric", "summary")[:160],
+            "why": _pick(r, "why_needed", "impact")[:120],
+        }
+        for r in gap_rows
+    ]
+
+    return {
+        "target": {
+            "theme_id": tid,
+            "kind": "theme",
+            "rank": int(_pick(theme, "rank") or 0),
+            "title": _pick(theme, "title", "theme_name"),
+            "status": _pick(theme, "status", "state") or "unspecified",
+            "evidence_status": _pick(theme, "evidence_status") or "unverified",
+            "as_of": as_of.isoformat() if as_of else None,
+            "mechanism": _pick(theme, "core_change", "mechanism", "summary")[:240],
+        },
+        "distribution": distribution,
+        "causal_branches": causal_branches,
+        "evidence_events": [
+            {
+                "event_id": _pick(e, "event_id", "id"),
+                "published_at": _pick(e, "published_at", "publication_date", "date"),
+                "kind": _pick(e, "event_type", "kind") or "event",
+                "unit": _pick(e, "unit"),
+                "summary": _pick(e, "summary", "claim", "note")[:160],
+                "source_url": _pick(e, "source_url", "url"),
+            }
+            for e in included_events
+        ],
+        "excluded_future_count": excluded_future,
+        "falsifiers": falsifiers,
+        "observables": active_obs,
+        "upstream_gaps": gaps,
+        "bet_links": [_pick(b, "claim_id") for b in bet_links if _pick(b, "claim_id")],
     }
-    searchable = " ".join(map(str, (d["id"], d["title"], d["summary"], d["mechanism_ref"],
-                                       meta.get("aliases"), meta.get("ticker"), meta.get("tags")))).lower()
-    known_dates = [source_date(s) for s in sources]
-    watermark = max(known_dates) if known_dates and all(known_dates) else None
-    db.execute("INSERT INTO docs VALUES (?,?,?,?,?,?,?,?)",
-               [path, d["id"], d["type"], d["status"], searchable, watermark,
-                str(d["stale_after"])[:10] if d["stale_after"] else None, jsonline(d)])
-    for link in sorted(set(re.findall(r"\]\(([^\s)#]+\.md)(?:#[^)]*)?\)", raw))):
-        if ":" not in link:
-            target = posixpath.normpath(link.lstrip("/") if link.startswith("/") else
-                                       posixpath.join(posixpath.dirname(path), link))
-            if target.split("/")[0] in SCOPES:
-                db.execute("INSERT OR IGNORE INTO edges VALUES (?,?)", [path, target])
-    for slug, title, start, end in section_bounds(raw, first):
-        db.execute("INSERT INTO sections VALUES (?,?,?,?,?)", [path, slug, title, start, end])
-    for src in sources:
-        if "id" in src:
-            db.execute("INSERT INTO sources VALUES (?,?,?)", [path, src["id"], jsonline(src)])
 
 
-def prepare(db, head):
-    db.execute("CREATE TABLE IF NOT EXISTS checkpoint(head VARCHAR)")
-    db.execute("CREATE TABLE IF NOT EXISTS docs(path VARCHAR PRIMARY KEY,id VARCHAR,type VARCHAR,status VARCHAR,searchable VARCHAR,watermark DATE,stale DATE,metadata JSON)")
-    db.execute("CREATE TABLE IF NOT EXISTS sections(path VARCHAR,slug VARCHAR,title VARCHAR,start_line INT,end_line INT,PRIMARY KEY(path,slug))")
-    db.execute("CREATE TABLE IF NOT EXISTS sources(path VARCHAR,id VARCHAR,metadata JSON,PRIMARY KEY(path,id))")
-    db.execute("CREATE TABLE IF NOT EXISTS edges(src VARCHAR,dst VARCHAR,PRIMARY KEY(src,dst))")
-    previous = db.execute("SELECT head FROM checkpoint").fetchone()
-    key = INDEX_RULES_VERSION + head
-    if previous == (key,):
-        return 0
-    # Rebuild the disposable index when the interpretation of metadata changes.
-    previous = previous[0].removeprefix(INDEX_RULES_VERSION) if (
-        previous and previous[0].startswith(INDEX_RULES_VERSION)
-    ) else None
-    if previous:
-        try:
-            changed = scope(git("diff", "--name-only", "--no-renames", "-z",
-                                previous, head, "--", *SCOPES).split("\0"))
-            deleted = set(git("diff", "--diff-filter=D", "--name-only", "--no-renames", "-z",
-                              previous, head, "--", *SCOPES).split("\0"))
-        except subprocess.CalledProcessError:
-            previous = None
-    if not previous:
-        for table in ("docs", "sections", "sources", "edges"):
-            db.execute(f"DELETE FROM {table}")
-        changed = scope(git("ls-tree", "-r", "--name-only", "-z", head, "--", *SCOPES).split("\0"))
-        deleted = set()
-    for path in sorted(changed):
-        for table in ("docs", "sections", "sources", "edges"):
-            db.execute(f"DELETE FROM {table} WHERE " + ("src=?" if table == "edges" else "path=?"), [path])
-        if path not in deleted:
-            replace_note(db, head, path)
-    db.execute("DELETE FROM checkpoint")
-    db.execute("INSERT INTO checkpoint VALUES (?)", [key])
-    return len(changed)
+def _format_pack_text(pack: dict[str, Any]) -> str:
+    t = pack["target"]
+    lines = [
+        f"=== pack: {t['theme_id']} (#{t['rank']} {t['status']}|{t['evidence_status']}) ===",
+        f"Title: {t['title']}",
+    ]
+    if t.get("as_of"):
+        lines.append(f"as_of: {t['as_of']} (excluded_future={pack['excluded_future_count']})")
+    if t.get("mechanism"):
+        lines.append(f"Core: {t['mechanism']}")
+    if pack["distribution"]:
+        d = pack["distribution"][0]
+        lines.append(
+            f"Distribution: gate={d['unit_gate'] or 'NULL'} | metric={d['customer_metric'] or 'NULL'} | "
+            f"free={d['free_distributor'] or 'NULL'} | moat={d['surviving_moat'] or 'NULL'}"
+        )
+    if pack["causal_branches"]:
+        lines.append(f"Causal roles ({len(pack['causal_branches'])}):")
+        for b in pack["causal_branches"][:6]:
+            lines.append(f"  - [{b['role']}] {b['layer']}: {b['actor']} :: {b['mechanism']}")
+    if pack["falsifiers"]:
+        lines.append(f"Active falsifiers ({len(pack['falsifiers'])}):")
+        for f in pack["falsifiers"][:5]:
+            lines.append(f"  - {f['falsifier_id']} [{f['status']}]: {f['condition']}")
+    if pack["observables"]:
+        unconf = [o for o in pack["observables"] if o["status"].lower() in ("unverified", "missing", "needs_evidence", "pending")]
+        lines.append(f"Observables: total={len(pack['observables'])}, unconfirmed={len(unconf)}")
+        for o in unconf[:4]:
+            lines.append(f"  - {o['observable_id']} [{o['status']}]: {o['metric']} (next: {o['next_source'] or 'NULL'})")
+    if pack["upstream_gaps"]:
+        lines.append(f"Upstream gaps ({len(pack['upstream_gaps'])}):")
+        for g in pack["upstream_gaps"][:4]:
+            lines.append(f"  - {g['gap_id']}: {g['missing']}")
+    if pack["evidence_events"]:
+        lines.append(f"Evidence events (<= as_of, {len(pack['evidence_events'])}):")
+        for e in pack["evidence_events"][:4]:
+            lines.append(f"  - {e['event_id']} ({e['published_at']} [{e['kind']}]): {e['summary']}")
+    return "\n".join(lines)
 
 
-def emit(head, rows, budget, total):
-    selected = []
-    for item in rows:
-        result = {"commit": head, "items": selected + [item], "omitted": total - len(selected) - 1}
-        if len(jsonline(result).encode()) + 1 > budget:
-            break
-        selected.append(item)
-    print(jsonline({"commit": head, "items": selected, "omitted": total - len(selected)}))
+def _build_actions(seeds: dict[str, list[dict[str, str]]], limit: int = 8) -> list[dict[str, Any]]:
+    theme_rank = {
+        _pick(t, "theme_id"): int(_pick(t, "rank") or 999)
+        for t in seeds["themes"]
+    }
+    actions: list[dict[str, Any]] = []
+
+    # 1. Zero-token checks (themes missing distribution or falsifier coverage)
+    dist_ids = {_pick(r, "theme_id") for r in seeds["theme_distribution"]}
+    fals_ids = {_pick(r, "theme_id") for r in seeds["theme_falsifiers"]}
+    for t in seeds["themes"]:
+        tid = _pick(t, "theme_id")
+        if tid not in dist_ids or tid not in fals_ids:
+            actions.append({
+                "priority": 10 + theme_rank.get(tid, 99),
+                "bucket": "zero_token_check",
+                "target": tid,
+                "action": "Run `mise run check` to fix missing distribution/falsifier coverage",
+            })
+
+    # 2. Awaiting primary disclosure (unconfirmed observables, ordered by theme rank)
+    for o in seeds["theme_observables"]:
+        st = (_pick(o, "evidence_status", "status") or "unverified").lower()
+        if st in ("unverified", "missing", "needs_evidence", "pending"):
+            tid = _pick(o, "theme_id")
+            actions.append({
+                "priority": 20 + theme_rank.get(tid, 99),
+                "bucket": "awaiting_primary_disclosure",
+                "target": f"{tid}:{_pick(o, 'observable_id')}",
+                "action": f"Verify {_pick(o, 'metric', 'observable', 'what_to_observe')[:90]} via {_pick(o, 'next_primary_source', 'source') or 'primary filing'}",
+            })
+
+    # 3. Upstream data gaps (do NOT --apply automatically)
+    for g in seeds["upstream_data_gaps"]:
+        tid = _pick(g, "theme_id")
+        actions.append({
+            "priority": 40 + theme_rank.get(tid, 99),
+            "bucket": "upstream_gap",
+            "target": f"{tid}:{_pick(g, 'gap_id')}",
+            "action": f"Dry-run `mise run upstream-issues -- --gap {_pick(g, 'gap_id')}` ({_pick(g, 'missing_observation', 'missing_metric', 'summary')[:70]})",
+        })
+
+    # 4. Human judgment (ASI claims or hold themes)
+    for c in seeds["asi_bet_claims"]:
+        st = (_pick(c, "evidence_status", "status") or "unverified").lower()
+        if st in ("unverified", "hold", "hypothesis"):
+            actions.append({
+                "priority": 60,
+                "bucket": "human_judgment",
+                "target": f"asi_bet:{_pick(c, 'claim_id')}",
+                "action": f"Review claim falsifier & primary evidence for {_pick(c, 'claim_id')}",
+            })
+
+    actions.sort(key=lambda a: (a["priority"], a["bucket"], a["target"]))
+    return actions[:limit]
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("action", choices=("map", "find", "open", "evidence", "related", "pack", "actions"))
-    ap.add_argument("target", nargs="?")
-    ap.add_argument("--doc")
-    ap.add_argument("--hops", type=int, choices=(1,2), default=1)
-    ap.add_argument("--ref")
-    ap.add_argument("--as-of", type=date.fromisoformat)
-    ap.add_argument("--type")
-    ap.add_argument("--status", choices=("draft", "stable"))
-    ap.add_argument("--budget", type=int, default=3072, metavar="UTF8_BYTES")
-    ap.add_argument("--max-chars", type=int, default=3000)
-    ap.add_argument("--limit", type=int, default=5, choices=range(1, 21))
-    args = ap.parse_args()
-    if not 256 <= args.budget <= 12288:
-        ap.error("budget must be 256–12288 UTF-8 bytes")
-    if args.action not in ("map", "actions") and not args.target:
-        ap.error("find, open, evidence and pack require a target")
-    if args.max_chars < 128:
-        ap.error("max-chars must be at least 128")
-    if args.action == "evidence" and not args.doc:
-        ap.error("evidence requires --doc")
-    if args.as_of and not args.ref:
-        ap.error("historical lookup requires an explicit --ref")
-    head = git("rev-parse", "--verify", "--end-of-options", f"{args.ref or 'HEAD'}^{{commit}}").strip()
-    if args.as_of:
-        stamp = int(git("show", "-s", "--format=%ct", head))
-        if datetime.fromtimestamp(stamp, timezone.utc).date() >= args.as_of:
-            ap.error("the Git snapshot is not earlier than --as-of (UTC day)")
-    cache = ROOT / ".research-cache"
-    cache.mkdir(exist_ok=True)
-    filters = ["status <> 'deprecated'"]
-    params = []
-    if args.type:
-        filters.append("type=?")
-        params.append(args.type)
-    if args.status:
-        filters.append("status=?")
-        params.append(args.status)
-    if args.as_of:
-        filters.append("watermark < ? AND (stale IS NULL OR stale > ?)")
-        params.extend([args.as_of, args.as_of])
-    eligible = " AND ".join(filters)
-    dbfile = str(cache / "ctx-v3.duckdb")
-    unchanged = False
-    if Path(dbfile).exists():
-        with duckdb.connect(dbfile, read_only=True) as probe:
-            unchanged = probe.execute("SELECT head FROM checkpoint").fetchone() == (INDEX_RULES_VERSION + head,)
-    with duckdb.connect(dbfile, read_only=unchanged) as db:
-        changed = 0
-        if not unchanged:
-            db.execute("BEGIN")
-            changed = prepare(db, head)
-            db.execute("COMMIT")
-        print(f"index: {changed} changed file(s)", file=sys.stderr)
-        if args.action in ("map", "actions"):
-            rows = [{"type": kind, "count": count} for kind, count in
-                    db.execute(f"SELECT type, count(*) FROM docs WHERE {eligible} GROUP BY type ORDER BY type", params).fetchall()]
-            if args.action == "actions":
-                rows = db.execute(f"SELECT metadata FROM docs WHERE {eligible} ORDER BY CASE WHEN status='draft' THEN 0 ELSE 1 END, path LIMIT ?", params + [args.limit]).fetchall()
-                rows = [{"next_lookup": json.loads(payload).get("title"), "path": json.loads(payload).get("path"), "status": json.loads(payload).get("status"), "summary": json.loads(payload).get("summary")} for (payload,) in rows]
-            emit(head, rows, args.budget, len(rows))
-        elif args.action == "find":
-            query = args.target.strip()
-            if not query:
-                ap.error("empty query")
-            rows = db.execute(f"""SELECT metadata, count(*) OVER() FROM docs
-                WHERE {eligible} AND contains(searchable, ?)
-                ORDER BY (id=?) DESC, path LIMIT ?""", params + [query.lower(), query, args.limit]).fetchall()
-            emit(head, [json.loads(payload) for payload, _ in rows], args.budget, rows[0][1] if rows else 0)
+def _format_actions_text(actions: list[dict[str, Any]]) -> str:
+    lines = [f"=== VOI actions (top {len(actions)}) ==="]
+    for i, a in enumerate(actions, 1):
+        lines.append(f"{i}. [{a['bucket']}] {a['target']} :: {a['action']}")
+    return "\n".join(lines)
+
+
+def _evaluate_synthetic_case(case_dir: Path) -> tuple[int, dict[str, Any]]:
+    """Validate a theme seed directory (transfer/positive/negative contract).
+
+    Returns (exit_code, report):
+      0 = valid (and promoted if all positive criteria met)
+      1 = contract/schema/evidence violation
+      2 = missing directory / usage error
+    """
+    if not case_dir.exists() or not case_dir.is_dir():
+        return 2, {"status": "error", "errors": [f"directory not found: {case_dir}"]}
+
+    themes_path = case_dir / "themes.csv"
+    if not themes_path.is_file():
+        return 1, {"status": "invalid", "errors": ["missing required file: themes.csv"]}
+
+    with themes_path.open("r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        cols = set(reader.fieldnames or [])
+        missing_cols = [c for c in REQUIRED_THEME_COLS if c not in cols]
+        if missing_cols:
+            return 1, {"status": "invalid", "errors": [f"themes.csv missing columns: {missing_cols}"]}
+        themes = list(reader)
+
+    if not themes:
+        return 1, {"status": "invalid", "errors": ["themes.csv contains 0 rows"]}
+
+    errors: list[str] = []
+    seen_ids: set[str] = set()
+    for i, t in enumerate(themes, 1):
+        tid = _pick(t, "theme_id")
+        if not tid:
+            errors.append(f"themes.csv row {i}: empty theme_id")
+        elif tid in seen_ids:
+            errors.append(f"themes.csv row {i}: duplicate theme_id '{tid}'")
+        seen_ids.add(tid)
+        if not _pick(t, "title", "theme_name"):
+            errors.append(f"themes.csv row {i}: empty title")
+
+    falsifiers = _read_csv(case_dir / "theme_falsifiers.csv")
+    fals_by_theme = {_pick(r, "theme_id") for r in falsifiers if _pick(r, "condition", "falsifier", "trigger", "description")}
+    for tid in seen_ids:
+        if tid not in fals_by_theme:
+            errors.append(f"theme '{tid}': missing falsifier in theme_falsifiers.csv")
+
+    if errors:
+        return 1, {"status": "invalid", "errors": errors}
+
+    # Positive promotion check: if evidence + unit + moat + no active falsifier triggered -> validated
+    dist_rows = _read_csv(case_dir / "theme_distribution.csv")
+    obs_rows = _read_csv(case_dir / "theme_observables.csv")
+    promoted: list[str] = []
+    for tid in sorted(seen_ids):
+        has_dist = any(
+            _pick(d, "theme_id") == tid and _pick(d, "surviving_moat", "moat")
+            for d in dist_rows
+        )
+        obs_for_t = [o for o in obs_rows if _pick(o, "theme_id") == tid]
+        all_confirmed = bool(obs_for_t) and all(
+            _pick(o, "evidence_status", "status").lower() in ("confirmed", "supported", "verified")
+            and _pick(o, "unit")
+            and _pick(o, "next_primary_source", "source", "source_url")
+            for o in obs_for_t
+        )
+        has_triggered = any(
+            _pick(f, "theme_id") == tid and _pick(f, "status", "state").lower() == "triggered"
+            for f in falsifiers
+        )
+        if has_dist and all_confirmed and not has_triggered:
+            promoted.append(tid)
+
+    return 0, {
+        "status": "valid",
+        "themes": sorted(seen_ids),
+        "promoted": promoted,
+        "errors": [],
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="0-token deterministic context & validation engine")
+    sub = ap.add_subparsers(dest="action", required=True)
+
+    p_map = sub.add_parser("map", help="Compact repository knowledge map")
+    p_map.add_argument("--max-chars", type=int, default=4000)
+    p_map.add_argument("--format", choices=("text", "json"), default="text")
+
+    p_pack = sub.add_parser("pack", help="Semantic, cited, as_of-filtered context pack")
+    p_pack.add_argument("target", help="Theme ID or query")
+    p_pack.add_argument("--as-of", type=str, default=None, help="Cutoff YYYY-MM-DD (published_at <= as_of)")
+    p_pack.add_argument("--max-chars", type=int, default=3500)
+    p_pack.add_argument("--format", choices=("text", "json"), default="text")
+
+    p_act = sub.add_parser("actions", help="VOI-ordered next actions")
+    p_act.add_argument("--limit", type=int, default=8)
+    p_act.add_argument("--format", choices=("text", "json"), default="text")
+
+    p_val = sub.add_parser("validate-theme", help="Validate theme seed directory (exit 0/1/2)")
+    p_val.add_argument("path", help="Directory containing themes.csv and related seed CSVs")
+    p_val.add_argument("--format", choices=("text", "json"), default="json")
+
+    args = ap.parse_args(argv)
+
+    if args.action == "validate-theme":
+        code, report = _evaluate_synthetic_case(Path(args.path))
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return code
+
+    seeds = _load_seeds(SEEDS_DIR)
+
+    if args.action == "map":
+        data = _build_map(seeds)
+        if args.format == "json":
+            out = json.dumps(data, ensure_ascii=False, indent=2)
         else:
-            path, _, slug = (args.doc if args.action == "evidence" else args.target).partition("#")
-            if args.action == "pack":
-                try:
-                    raw = raw_note(head, path)
-                except subprocess.CalledProcessError:
-                    ap.error("pack target must be a file path present in the selected Git snapshot")
-                body = raw[:args.max_chars]
-                emit(head, [{"path": path, "as_of": args.as_of.isoformat() if args.as_of else None,
-                             "content": body, "truncated": len(raw) > args.max_chars}], args.budget, 1)
-                return
-            row = db.execute(f"SELECT metadata FROM docs WHERE {eligible} AND (id=? OR path=?)",
-                             params + [path, path]).fetchall()
-            if len(row) != 1:
-                ap.error("no unique eligible document; use the exact path from find")
-            doc = json.loads(row[0][0])
-            if args.action == "related":
-                rows = db.execute(f"""WITH RECURSIVE
-                    eligible_docs AS (SELECT path, metadata FROM docs WHERE {eligible}),
-                    adjacency AS (SELECT src, dst FROM edges UNION SELECT dst, src FROM edges),
-                    walk(path, depth) AS (
-                        SELECT ?::VARCHAR, 0
-                        UNION
-                        SELECT a.dst, w.depth + 1 FROM walk w JOIN adjacency a ON w.path=a.src
-                        JOIN eligible_docs d ON d.path=a.dst WHERE w.depth < ?
-                    ), closest AS (SELECT path, min(depth) AS hops FROM walk WHERE depth > 0 GROUP BY path)
-                    SELECT d.metadata, c.hops, count(*) OVER() FROM closest c
-                    JOIN eligible_docs d USING(path) WHERE c.path <> ?
-                    ORDER BY c.hops, c.path LIMIT ?""",
-                    params + [doc["path"], args.hops, doc["path"], args.limit]).fetchall()
-                emit(head, [{"doc": json.loads(data), "hops": hops} for data, hops, _ in rows],
-                     args.budget, rows[0][2] if rows else 0)
-            elif args.action == "evidence":
-                src = db.execute("SELECT metadata FROM sources WHERE path=? AND id=?", [doc["path"], args.target]).fetchone()
-                emit(head, [{"doc": doc, "source": json.loads(src[0])}] if src else [], args.budget, int(bool(src)))
-            else:
-                sections = db.execute("SELECT slug,title,start_line,end_line FROM sections WHERE path=? ORDER BY start_line",
-                                      [doc["path"]]).fetchall()
-                if not slug:
-                    rows = [{"doc": doc, "slug": key, "heading": title, "line": start}
-                            for key, title, start, _ in sections]
-                    emit(head, rows[:args.limit], args.budget, len(rows))
-                else:
-                    section = next((s for s in sections if s[0] == slug), None)
-                    if not section:
-                        ap.error("unknown heading; use open without # to list headings")
-                    _, title, start, end = section
-                    body, end = section_text(raw_note(head, doc["path"]), start, end)
-                    ids = set(re.findall(r"\[\^([^\]]+)\]", body))
-                    sources = [json.loads(payload) for key, payload in
-                               db.execute("SELECT id,metadata FROM sources WHERE path=? ORDER BY id", [doc["path"]]).fetchall()
-                               if not ids or key in ids]
-                    emit(head, [{"doc": doc, "heading": title, "start": start, "end": end,
-                                 "sources": sources, "content": body}], args.budget, 1)
+            out = _format_map_text(data)
+        out, _ = _trim_payload(out, args.max_chars, "mise run ctx map --format json", "summary trimmed")
+        print(out)
+        return 0
+
+    if args.action == "actions":
+        data = _build_actions(seeds, limit=args.limit)
+        if args.format == "json":
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            print(_format_actions_text(data))
+        return 0
+
+    if args.action == "pack":
+        as_of_date: date | None = None
+        if args.as_of:
+            as_of_date = _parse_iso_date(args.as_of)
+            if as_of_date is None:
+                print(f"error: invalid --as-of date '{args.as_of}' (expected YYYY-MM-DD)", file=sys.stderr)
+                return 2
+        pack = _build_pack(seeds, args.target, as_of=as_of_date)
+        if pack is None:
+            print(f"error: no theme matched '{args.target}'", file=sys.stderr)
+            return 2
+        if args.format == "json":
+            out = json.dumps(pack, ensure_ascii=False, indent=2)
+        else:
+            out = _format_pack_text(pack)
+        out, _ = _trim_payload(
+            out,
+            args.max_chars,
+            f"mise run ctx pack {args.target} --format json",
+            "details trimmed; falsifiers/gaps prioritized",
+        )
+        print(out)
+        return 0
+
+    return 2
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
