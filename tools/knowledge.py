@@ -25,8 +25,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS_DIR = ROOT / "seeds"
-UNCONFIRMED_OBS_STATUSES = ("unconfirmed", "unverified", "missing", "needs_evidence")
-UNVERIFIED_CLAIM_STATUSES = ("unconfirmed", "unverified", "inference", "hold")
+UNCONFIRMED_OBS_STATUSES = ("unconfirmed",)
+UNVERIFIED_CLAIM_STATUSES = ("unconfirmed", "inference")
 
 REQUIRED_SCHEMAS: dict[str, tuple[str, ...]] = {
     "themes": ("theme_id", "name", "rank", "status", "big_shift", "decision_cutoff", "next_review_trigger"),

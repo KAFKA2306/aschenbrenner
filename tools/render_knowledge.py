@@ -292,19 +292,33 @@ def load_bet_layer(root, themes):
     return bets, claims, falsifiers, links
 
 
+def _evidence_grade(confirmed, partial_indirect, external):
+    if confirmed > 0:
+        return "primary_present"
+    if partial_indirect > 0:
+        return "partial_or_indirect_primary_only"
+    if external > 0:
+        return "external_claim_only"
+    return "unconfirmed_only"
+
+
+def _group_by(items, key_field, keys):
+    grouped = {key: [] for key in keys}
+    for row in items:
+        grouped[row[key_field]].append(row)
+    return grouped
+
+
 def bet_summary(bet, claims, falsifiers):
     counts = {status: 0 for status in EVIDENCE_STATUSES}
     for row in claims:
         counts[row["evidence_status"]] += 1
     confirmed = counts["confirmed_primary"]
-    if confirmed > 0:
-        grade = "primary_present"
-    elif counts["partial_primary"] + counts["indirect_primary"] > 0:
-        grade = "partial_or_indirect_primary_only"
-    elif counts["external_claim"] > 0:
-        grade = "external_claim_only"
-    else:
-        grade = "unconfirmed_only"
+    grade = _evidence_grade(
+        confirmed,
+        counts["partial_primary"] + counts["indirect_primary"],
+        counts["external_claim"],
+    )
     ready = confirmed >= 1 and len(falsifiers) >= 1
     if bet["status"] == "確認済み" and not ready:
         raise ValueError(f'{bet["bet_id"]}: confirmed status lacks direct primary evidence')
@@ -339,15 +353,12 @@ def theme_summary(theme, roles, observables):
     confirmed_obs = observable_counts["confirmed_primary"]
     confirmed_stack = role_counts["confirmed_primary"]
     evidence_ready = confirmed_obs >= 1 and confirmed_stack + role_counts["partial_primary"] >= 1
-    if confirmed_obs > 0 or confirmed_stack > 0:
-        grade = "primary_present"
-    elif (observable_counts["partial_primary"] + observable_counts["indirect_primary"]
-          + role_counts["partial_primary"] + role_counts["indirect_primary"]) > 0:
-        grade = "partial_or_indirect_primary_only"
-    elif observable_counts["external_claim"] + role_counts["external_claim"] > 0:
-        grade = "external_claim_only"
-    else:
-        grade = "unconfirmed_only"
+    grade = _evidence_grade(
+        confirmed_obs + confirmed_stack,
+        observable_counts["partial_primary"] + observable_counts["indirect_primary"]
+        + role_counts["partial_primary"] + role_counts["indirect_primary"],
+        observable_counts["external_claim"] + role_counts["external_claim"],
+    )
     if theme["status"] == "確認済み" and not evidence_ready:
         raise ValueError(f"{theme['theme_id']}: confirmed status lacks direct evidence")
     if theme["status"] == "反証":
@@ -386,9 +397,7 @@ def render(root):
     theme_keys = {theme_id: f"theme-{theme_id}" for theme_id in themes}
     all_ids = [*bets, *themes, *hypotheses, *nodes, *cases,
                *theme_keys.values(), "theme-radar"]
-    if len(all_ids) != len(set(all_ids)):
-        raise ValueError("Generated view IDs overlap")
-    if "index" in all_ids or "theme-radar" in {*bets, *themes, *hypotheses, *nodes, *cases}:
+    if len(all_ids) != len(set(all_ids)) or "index" in all_ids:
         raise ValueError("Generated view IDs overlap")
 
     theme_order = sorted(themes.items(), key=lambda item: int(item[1]["rank"]))
@@ -477,27 +486,13 @@ def render(root):
             "[判定の定義](../models/marts/hypothesis_readiness.sql)"
             + backlink_section("application", key), **metadata)
 
-    roles_by_theme = {theme_id: [] for theme_id in themes}
-    for row in roles.values():
-        roles_by_theme[row["theme_id"]].append(row)
-    observables_by_theme = {theme_id: [] for theme_id in themes}
-    for row in observables.values():
-        observables_by_theme[row["theme_id"]].append(row)
-    falsifiers_by_theme = {theme_id: [] for theme_id in themes}
-    for row in falsifiers.values():
-        falsifiers_by_theme[row["theme_id"]].append(row)
-    links_by_theme = {theme_id: [] for theme_id in themes}
-    for row in links.values():
-        links_by_theme[row["theme_id"]].append(row)
-    bet_claims_by_bet = {bet_id: [] for bet_id in bets}
-    for row in bet_claims.values():
-        bet_claims_by_bet[row["bet_id"]].append(row)
-    bet_falsifiers_by_bet = {bet_id: [] for bet_id in bets}
-    for row in bet_falsifiers.values():
-        bet_falsifiers_by_bet[row["bet_id"]].append(row)
-    bet_links_by_theme = {theme_id: [] for theme_id in themes}
-    for row in bet_theme_links.values():
-        bet_links_by_theme[row["theme_id"]].append(row)
+    roles_by_theme = _group_by(roles.values(), "theme_id", themes)
+    observables_by_theme = _group_by(observables.values(), "theme_id", themes)
+    falsifiers_by_theme = _group_by(falsifiers.values(), "theme_id", themes)
+    links_by_theme = _group_by(links.values(), "theme_id", themes)
+    bet_claims_by_bet = _group_by(bet_claims.values(), "bet_id", bets)
+    bet_falsifiers_by_bet = _group_by(bet_falsifiers.values(), "bet_id", bets)
+    bet_links_by_theme = _group_by(bet_theme_links.values(), "theme_id", themes)
     distribution_by_theme = {row["theme_id"]: row for row in distributions.values()}
 
     role_rank = {role: index for index, role in enumerate(ROLE_ORDER)}
@@ -825,28 +820,16 @@ def render(root):
     ])
     index.extend(["", "## 補助層：因果仮説", ""])
     for key, row in hypotheses.items():
-        kind, status = row["evidence_kind"], row["status"]
-        if kind not in {"inference", "externalClaim"} or status not in {"draft", "stable", "deprecated"}:
-            raise ValueError(f"{key}: invalid evidence_kind or status")
-        title = row["mechanism"]
-        if status != "deprecated":
-            index.append(f"* [{escape(title)}]({key}.md) - 因果仮説")
+        if row["status"] != "deprecated":
+            index.append(f"* [{escape(titles[('hypothesis', key)])}]({key}.md) - 因果仮説")
     index.extend(["", "## 補助層：制約ノード", ""])
     for key, row in nodes.items():
-        parent = row["hypothesis_id"]
-        if parent not in hypotheses:
-            raise ValueError(f"{key}: unknown hypothesis {parent}")
-        title = row["description"]
-        if hypotheses[parent]["status"] != "deprecated":
-            index.append(f"* [{escape(title)}]({key}.md) - 制約ノード")
+        if hypotheses[row["hypothesis_id"]]["status"] != "deprecated":
+            index.append(f"* [{escape(titles[('constraint_node', key)])}]({key}.md) - 制約ノード")
     index.extend(["", "## 補助層：適用例", ""])
     for key, row in cases.items():
-        parent = row["hypothesis_id"]
-        if parent not in hypotheses:
-            raise ValueError(f"{key}: unknown hypothesis {parent}")
-        title = f'{row["subject"]} / {row["alternative"]}'
-        if hypotheses[parent]["status"] != "deprecated":
-            index.append(f"* [{escape(title)}]({key}.md) - 適用例")
+        if hypotheses[row["hypothesis_id"]]["status"] != "deprecated":
+            index.append(f"* [{escape(titles[('application', key)])}]({key}.md) - 適用例")
     output["index.md"] = "\n".join(index) + "\n"
     return {name: content.encode("utf-8") for name, content in output.items()}
 

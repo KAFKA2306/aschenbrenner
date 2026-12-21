@@ -308,26 +308,21 @@ def _write_temp_body(body: str) -> str:
         return handle.name
 
 
-def _create_issue(repo: str, title: str, body: str, runner) -> str:
+def _run_gh_with_body(body: str, build_args, action: str, runner):
     path = _write_temp_body(body)
     try:
-        result = _checked(
-            runner,
-            [
-                "gh",
-                "issue",
-                "create",
-                "--repo",
-                repo,
-                "--title",
-                title,
-                "--body-file",
-                path,
-            ],
-            "issue create",
-        )
+        return _checked(runner, build_args(path), action)
     finally:
         Path(path).unlink(missing_ok=True)
+
+
+def _create_issue(repo: str, title: str, body: str, runner) -> str:
+    result = _run_gh_with_body(
+        body,
+        lambda path: ["gh", "issue", "create", "--repo", repo, "--title", title, "--body-file", path],
+        "issue create",
+        runner,
+    )
     lines = [line.strip() for line in (result.stdout or "").splitlines() if line.strip()]
     url = lines[-1] if lines else ""
     match = ISSUE_URL_PATTERN.search(url)
@@ -337,24 +332,12 @@ def _create_issue(repo: str, title: str, body: str, runner) -> str:
 
 
 def _edit_issue(repo: str, number: object, body: str, runner) -> None:
-    path = _write_temp_body(body)
-    try:
-        _checked(
-            runner,
-            [
-                "gh",
-                "issue",
-                "edit",
-                "--repo",
-                repo,
-                str(number),
-                "--body-file",
-                path,
-            ],
-            "issue edit",
-        )
-    finally:
-        Path(path).unlink(missing_ok=True)
+    _run_gh_with_body(
+        body,
+        lambda path: ["gh", "issue", "edit", "--repo", repo, str(number), "--body-file", path],
+        "issue edit",
+        runner,
+    )
 
 
 def apply_gaps(

@@ -169,6 +169,15 @@ def seed_ids(name, field):
         return {row[field] for row in csv.DictReader(source)}
 
 
+def _require_in(table, ident, field, value, allowed):
+    if value not in allowed:
+        sys.exit(f"{table}:{ident}: invalid {field}")
+
+
+def _has_source_provenance(text):
+    return any(tok in text for tok in ("Letter 5", "原典", "一次開示"))
+
+
 def lint_themes(study_cutoffs):
     themes = seed_rows("themes.csv")
     ranks = []
@@ -203,12 +212,9 @@ def lint_themes(study_cutoffs):
     roles = seed_rows("theme_stack_roles.csv")
     roles_by_theme = {theme_id: set() for theme_id in theme_set}
     for row in roles:
-        if row["theme_id"] not in theme_set:
-            sys.exit(f"theme_stack_roles.csv:{row['role_id']}: unknown theme_id")
-        if row["role"] not in ALLOWED_ROLES:
-            sys.exit(f"theme_stack_roles.csv:{row['role_id']}: invalid role")
-        if row["evidence_status"] not in ALLOWED_EVIDENCE_STATUSES:
-            sys.exit(f"theme_stack_roles.csv:{row['role_id']}: invalid evidence_status")
+        _require_in("theme_stack_roles.csv", row["role_id"], "theme_id", row["theme_id"], theme_set)
+        _require_in("theme_stack_roles.csv", row["role_id"], "role", row["role"], ALLOWED_ROLES)
+        _require_in("theme_stack_roles.csv", row["role_id"], "evidence_status", row["evidence_status"], ALLOWED_EVIDENCE_STATUSES)
         roles_by_theme[row["theme_id"]].add(row["role"])
 
     observables = seed_rows("theme_observables.csv")
@@ -218,10 +224,8 @@ def lint_themes(study_cutoffs):
         observable_id = row["observable_id"]
         if observable_id in observable_theme:
             sys.exit(f"theme_observables.csv: duplicate observable_id {observable_id}")
-        if row["theme_id"] not in theme_set:
-            sys.exit(f"theme_observables.csv:{observable_id}: unknown theme_id")
-        if row["evidence_status"] not in ALLOWED_EVIDENCE_STATUSES:
-            sys.exit(f"theme_observables.csv:{observable_id}: invalid evidence_status")
+        _require_in("theme_observables.csv", observable_id, "theme_id", row["theme_id"], theme_set)
+        _require_in("theme_observables.csv", observable_id, "evidence_status", row["evidence_status"], ALLOWED_EVIDENCE_STATUSES)
         observable_theme[observable_id] = row["theme_id"]
         observable_counts[row["theme_id"]] += 1
 
@@ -230,14 +234,11 @@ def lint_themes(study_cutoffs):
     has_open_falsifier = {theme_id: False for theme_id in theme_set}
     for row in falsifiers:
         falsifier_id = row["falsifier_id"]
-        if row["theme_id"] not in theme_set:
-            sys.exit(f"theme_falsifiers.csv:{falsifier_id}: unknown theme_id")
+        _require_in("theme_falsifiers.csv", falsifier_id, "theme_id", row["theme_id"], theme_set)
         if observable_theme.get(row["linked_observable_id"]) != row["theme_id"]:
             sys.exit(f"theme_falsifiers.csv:{falsifier_id}: linked observable must belong to same theme")
-        if row["falsifier_status"] not in ALLOWED_FALSIFIER_STATUSES:
-            sys.exit(f"theme_falsifiers.csv:{falsifier_id}: invalid falsifier_status")
-        if row["evidence_status"] not in ALLOWED_EVIDENCE_STATUSES:
-            sys.exit(f"theme_falsifiers.csv:{falsifier_id}: invalid evidence_status")
+        _require_in("theme_falsifiers.csv", falsifier_id, "falsifier_status", row["falsifier_status"], ALLOWED_FALSIFIER_STATUSES)
+        _require_in("theme_falsifiers.csv", falsifier_id, "evidence_status", row["evidence_status"], ALLOWED_EVIDENCE_STATUSES)
         falsifier_counts[row["theme_id"]] += 1
         if row["falsifier_status"] == "open":
             has_open_falsifier[row["theme_id"]] = True
@@ -338,7 +339,7 @@ def lint_asi_bet(study_cutoffs_by_path, theme_set):
             "next_primary_source", "next_check"))
         if "%" in text or "確率" in text:
             provenance = row["supporting_observations"] + " " + row["falsify_condition"]
-            if "Letter 5" not in provenance and "原典" not in provenance and "一次開示" not in provenance:
+            if not _has_source_provenance(provenance):
                 sys.exit(f"asi_bet_claims.csv:{claim_id}: probability/percentage lacks source provenance")
         claim_map[claim_id] = row
 
@@ -360,9 +361,7 @@ def lint_asi_bet(study_cutoffs_by_path, theme_set):
             sys.exit(f"asi_bet_falsifiers.csv:{falsifier_id}: invalid falsifier_status")
         if row["evidence_status"] not in ALLOWED_EVIDENCE_STATUSES:
             sys.exit(f"asi_bet_falsifiers.csv:{falsifier_id}: invalid evidence_status")
-        if ("%" in row["falsifier"] or "確率" in row["falsifier"]) and not (
-                "Letter 5" in row["falsifier"] or "原典" in row["falsifier"]
-                or "一次開示" in row["falsifier"]):
+        if ("%" in row["falsifier"] or "確率" in row["falsifier"]) and not _has_source_provenance(row["falsifier"]):
             sys.exit(f"asi_bet_falsifiers.csv:{falsifier_id}: probability/percentage lacks source provenance")
         claims_with_falsifier.add(row["linked_claim_id"])
         if row["falsifier_status"] == "open":
