@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Offline tests for the deterministic upstream gap issue tool."""
 
-from __future__ import annotations
-
 import contextlib
 import io
 import json

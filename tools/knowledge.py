@@ -15,8 +15,6 @@ Exit codes (aligned with Kafstyler transfer-kit contract):
   1 = contract / schema / validation failure
   2 = usage / missing target error
 """
-from __future__ import annotations
-
 import argparse
 import csv
 import json
@@ -27,6 +25,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS_DIR = ROOT / "seeds"
+UNCONFIRMED_OBS_STATUSES = ("unconfirmed", "unverified", "missing", "needs_evidence")
+UNVERIFIED_CLAIM_STATUSES = ("unconfirmed", "unverified", "inference", "hold")
 
 REQUIRED_SCHEMAS: dict[str, tuple[str, ...]] = {
     "themes": ("theme_id", "name", "rank", "status", "big_shift", "decision_cutoff", "next_review_trigger"),
@@ -143,12 +143,12 @@ def _build_map(seeds: dict[str, list[dict[str, str]]]) -> dict[str, Any]:
 
     unconf_obs_by_theme: dict[str, int] = {}
     for o in observables:
-        if o["evidence_status"].strip().lower() in ("unconfirmed", "unverified", "missing", "needs_evidence"):
+        if o["evidence_status"].strip().lower() in UNCONFIRMED_OBS_STATUSES:
             tid = o["theme_id"]
             unconf_obs_by_theme[tid] = unconf_obs_by_theme.get(tid, 0) + 1
 
     unverified_claims = sum(
-        1 for c in claims if c["evidence_status"].strip().lower() in ("unconfirmed", "unverified", "inference", "hold")
+        1 for c in claims if c["evidence_status"].strip().lower() in UNVERIFIED_CLAIM_STATUSES
     )
     unconfirmed_observables = sum(unconf_obs_by_theme.values())
     hold_or_unverified = unverified_claims + unconfirmed_observables
@@ -245,7 +245,7 @@ def _build_pack(
     active_events, excluded_future, superseded_count = _filter_evidence_as_of(candidate_events, as_of)
 
     # Linked defeaters
-    defeaters = [d for d in seeds["defeaters"] if not linked_hyp_ids or d["hypothesis_id"] in linked_hyp_ids] if linked_hyp_ids else []
+    defeaters = [d for d in seeds["defeaters"] if d["hypothesis_id"] in linked_hyp_ids]
 
     unconfirmed_obs = [
         {
@@ -257,7 +257,7 @@ def _build_pack(
             "next_check": o["next_check"],
         }
         for o in obs_rows
-        if o["evidence_status"].strip().lower() in ("unconfirmed", "unverified", "missing", "needs_evidence")
+        if o["evidence_status"].strip().lower() in UNCONFIRMED_OBS_STATUSES
     ]
 
     return {
@@ -408,7 +408,7 @@ def _build_actions(seeds: dict[str, list[dict[str, str]]], limit: int = 8) -> li
             })
 
     for o in seeds["theme_observables"]:
-        if o["evidence_status"].strip().lower() in ("unconfirmed", "unverified", "missing", "needs_evidence"):
+        if o["evidence_status"].strip().lower() in UNCONFIRMED_OBS_STATUSES:
             tid = o["theme_id"]
             actions.append({
                 "priority": 20 + rank_of.get(tid, 99),
@@ -427,7 +427,7 @@ def _build_actions(seeds: dict[str, list[dict[str, str]]], limit: int = 8) -> li
         })
 
     for c in seeds["asi_bet_claims"]:
-        if c["evidence_status"].strip().lower() in ("unconfirmed", "unverified", "inference", "hold"):
+        if c["evidence_status"].strip().lower() in UNVERIFIED_CLAIM_STATUSES:
             actions.append({
                 "priority": 60,
                 "bucket": "human_judgment",
@@ -568,8 +568,6 @@ def main(argv: list[str] | None = None) -> int:
         out, _ = _trim(out, args.max_chars, f"mise run ctx pack {args.target} --format json", "details trimmed")
         print(out)
         return 0
-
-    return 2
 
 
 if __name__ == "__main__":

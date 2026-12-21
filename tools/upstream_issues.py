@@ -7,8 +7,6 @@ the network. --apply creates one issue per gap only when no existing issue
 (open or closed) carries the gap's hidden marker.
 """
 
-from __future__ import annotations
-
 import argparse
 import csv
 import json

@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 """Live-schema and synthetic tests for tools/knowledge.py."""
-from __future__ import annotations
-
 import csv
 import sys
 import tempfile
