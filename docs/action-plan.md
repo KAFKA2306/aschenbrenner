@@ -4,8 +4,8 @@
 
 ## 初見読者の3ステップ導線
 
-1. **Letter 5 再現・反証**: `mise run ctx pack memory-and-inference-compute --as-of 2026-11-24`（`generated/theme-memory-and-inference-compute.md` / `research/cash-before-obsolescence.md`）。
-2. **ロボット・原典外テーマ検証**: `mise run ctx pack robot-intelligence` → `mise run ctx pack agent-commerce-gateways`（コード変更ゼロの受け入れ手順は `templates/theme-brief.md`）。
+1. **Letter 5 再現・反証**: 原文を直接読み、当時の根拠と市場価格を [BIBLES](../BIBLES.md) および `research/cash-before-obsolescence.md` から追う。
+2. **ロボット・原典外テーマ検証**: [ロボットBOM判断](../research/robot-bom-shipment-stop-order.md) で型番別出荷律速と次の一次開示を確認し、原典外候補は `templates/theme-brief.md` で受け入れる。
 3. **正負・反証・不変条件確認**: `mise run check`（Lean 2本・lint・render差分・Python unittest・dbt 全件）。
 
 ## 0トークン確認コマンド
