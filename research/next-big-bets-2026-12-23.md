@@ -61,6 +61,41 @@ sources:
     x-aschenbrenner-publication-date: "2026-12-10"
     resource: "https://www.anthropic.com/dec-2026-aird-risk-update"
     title: "Anthropic: December 2026 AI R&D Risk Update"
+  - id: src-mu-q1-fy27-10q
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2026-12-17"
+    resource: "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm"
+    title: "Micron FY2027 Q1 Form 10-Q, quarter ended 2026-12-03"
+  - id: src-mu-fy23-10k
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2023-10-06"
+    resource: "https://www.sec.gov/Archives/edgar/data/723125/000072312523000054/mu-20230831.htm"
+    title: "Micron FY2023 Form 10-K"
+  - id: src-mu-fy23-release
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2023-09-27"
+    resource: "https://www.sec.gov/Archives/edgar/data/723125/000072312523000051/a2023q4ex991-pressrelease.htm"
+    title: "Micron FY2023 Q4 and full-year earnings release"
+  - id: src-market-mu
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2026-12-22"
+    resource: "https://www.stocktitan.net/overview/MU/"
+    title: "Micron market snapshot (2026-12-22 close); secondary market data"
+  - id: src-kioxia-buyback
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2026-12-04"
+    resource: "https://www2.jpx.co.jp/disc/285A0/140120261204592015.pdf"
+    title: "Kioxia: treasury share acquisition limit and use for ADS offering"
+  - id: src-skhy-buyback
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2026-10-28"
+    resource: "https://www.sec.gov/Archives/edgar/data/2120882/000119312526435019/d165312d6k.htm"
+    title: "SK hynix: Form 6-K treasury share acquisition decision"
+  - id: src-skhy-returns
+    x-aschenbrenner-role: evidence
+    x-aschenbrenner-publication-date: "2026-10-28"
+    resource: "https://www.sec.gov/Archives/edgar/data/2120882/000119312526435008/d236990d6k.htm"
+    title: "SK hynix: Form 6-K FY2026 shareholder return plan"
 ---
 # ロボットBOMの外に置く4つの大テーマ仮説
 
@@ -90,6 +125,22 @@ sources:
 - **変化 / 不足**：NVIDIA Q3 FY2027でData Center売上は$107.6B、前年比110%増。Anthropicは研究者中央値のエージェント利用額が1月比約100倍（API定価で換算）、11月のコード変更行数/貢献者が2021–24平均の約150倍、1人あたり完了作業が1月比約9倍と報告した。利用額は実費・売上ではなく定価換算であり、3指標は期間・母数・定義が異なる。GPU供給の有無に加え、ラック・ネットワーク・電力・稼働率を束ねた計算量が不足する仮説を強める。[NVIDIA][^src-nvda-q3] [Anthropic][^src-anthropic-ai-rd]
 - **無料配布 / 取る側・失う側**：同じ推論機能はモデル蒸留、ASIC、競合クラウドで安く配布できる。現時点の取る側候補はNVIDIAのGPU/システム、BroadcomのカスタムASIC、クラウド各社の計算サービス。Microsoft、Amazon、Google、Oracleは設備購入者でもあり、設備稼働率や顧客のAI現金回収が弱ければGPUメーカーからクラウドへ、さらにエンド顧客へ交渉力が移る。Intel/AMDを一律の敗者とは置かず、代替性能・総保有コストを観測する。
 - **価格が要求する現金**：NVIDIAの時価総額は12/22終値で約$3.25T（第三者集計）[^src-market-snapshots]。会社開示の9か月FCFは$113.7B、単純年率換算は$151.6B。時価総額/年率FCFは約21.4倍、利回り約4.7%。10%の現金利回りなら年$325Bが必要で、現在の単純年率FCFの約2.1倍。時価総額とFCFの比較で、成長・ネットキャッシュは調整していない。[NVIDIA][^src-nvda-q3]
+- **メモリの価値捕捉・反証枝（Micron中心）**：MicronはFY2027 Q1（12/3締め）に営業CF $48.248B、現金設備投資 $13.21Bを計上した。単純差は$35.038B、年率換算$140.15Bで、預り金受領は営業CF外の財務CFなので含まれない。Micronは同四半期に預り金$13.655Bを財務CFで受領し、顧客契約負債残高は$12.91Bから$26.69Bへ増加、ほぼ全額を2028–33年に返済予定とした。顧客が最低購入義務を満たす場合は返金、満たさない場合は一部/全額を収益として保持できる条件付き資金であり、恒久FCFや預り金額と同額の将来返済確定額として扱わない。Q1後の12/9–17に25百万株を$19.12Bで買い戻したことも10-Qが確認するが、預り金とのひも付けは開示されない。現金は代替可能で、買戻し原資の特定はしない。[Micron 10-Q][^src-mu-q1-fy27-10q]
+
+**価格感度（推定、年10%の現金利回り）**：Micronの12/22終値$773.92と10-Qの12/14時点発行済み株数約1.131Bから時価総額を約$875Bと概算し、価格が要求する年FCFを約$87.5Bとする。一次資料にない将来の平均返済額を作らず、26.69B全額を2028–33年の6年へ均等配分する$4.45B/年ケースと、全残高が1年に返る厳しいストレスを並べた。価格低下感度は四半期売上$63.613Bが全て同じ比率で下がり、数量・製品ミックス・単位原価・現金税・運転資本・設備投資を固定し、売上低下1ドルを営業CF低下1ドルとする機械的な近似であり、会社予想ではない。残額は配当・元本返済・M&A等をまだ差し引いていない株主還元前の現金である。
+
+| Q1価格水準からのメモリ売価下落（推定） | 現在Q1の営業CF−現金設備投資を年率換算し、預り金全額を6年均等返済した残額 | 同じ年率換算から預り金残高全額を1年で返したストレス残額 |
+| ---: | ---: | ---: |
+| 0% | $135.7B | $113.5B |
+| 10% | $110.3B | $88.0B |
+| 20% | $84.8B | $62.6B |
+| 30% | $59.4B | $37.1B |
+
+Q1の極端に強い現金創出をそのまま年率化しても、10%価格低下+全額返済ストレスで現金ハードルをほぼ下回り、20%下落では6年均等返済ケースでも約$2.7B下回る。過去の下降局面FY2023は営業CF $1.559B、現金設備投資$7.676Bで単純差−$6.117Bだった。[Micron FY2023 10-K][^src-mu-fy23-10k] Micron定義の調整FCFも−$5.453Bだった。[Micron FY2023 Q4 release][^src-mu-fy23-release] 仮に今回の$26.69B契約負債全額が同じ年に返るなら、追加返金後の株主向け残額は機械的に−$32.8Bまで悪化する。ただしFY2023には今回の戦略顧客預り金残高はなく、これは同じ年の実績ではなく「歴史的な業界循環CFに現残高の返金を足す」保守ストレスである。
+
+**比較対象の一次開示**：Kioxiaの¥2.2Tは2026-12-04に設定した取得枠上限で、12/21–2027/3/31の市場買付期間。取得した自己株の全部または一部をADSオファリングへ使う予定であり、全額を株主消却する通常の買戻しと同一視しない。SK hynixは約₩20.008T・14.92M株の取得を取締役会決議し、約₩10Tを株主価値向上、残り約₩10Tを役員・従業員の株式報酬に充てる予定と開示した。後者は株主還元額から除外され、報酬用額は変更の可能性がある。いずれも枠・方針・会社見通しで、Micronの買戻し原資を説明する証拠ではない。[Kioxia][^src-kioxia-buyback] [SK hynix acquisition][^src-skhy-buyback] [SK hynix return plan][^src-skhy-returns]
+
+- **メモリ枝の見立てと捨てる条件**：HBM/DRAMはAIサーバー当たり搭載量を増やす供給制約候補で、Micron・SK hynix・Samsungが供給側の候補、NVIDIA・AMD・クラウド事業者は支払い側である。需要家は高価格時にシステム利益率を失い、メモリ会社はASP/稼働率低下時に現金を失う。HBMを要さない設計、メモリ圧縮・効率向上、他社供給は代替候補で、メモリ単価低下は最終AI利用者へも便益を移す。ただし現在のMicron価格はピーク四半期CFに依存し、預り金を返す下降局面の自由現金を一次開示でまだ示せていないため、「メモリ単価と稼働率が下がる年も、ネット投資と契約返金後に$87.5B/年以上を持続できる」賭けにはまだ乗らず、AI需要の強さだけでは買戻しの価値捕捉と認定しない。次の一次観測はFY2027 Q2–Q4のDRAM/NAND ASP・出荷bit・粗利、Q1後買戻しの支払実績、契約負債の入金/返金/認識と2028–33年別返済計画、CAPEXの実績・政府補助金・完成設備から得る出荷、運転資本正常化後の営業CF。実現ASPとCFが連続して悪化し、設備投資・預り金返済後の年率現金が価格ハードル未満になる、または戦略契約の最低購入・価格条件が解除/改定されるなら、この枝を否定し、計算資源全体の順位を下げる。
 - **見立て**：総AI計算需要は続き、エージェントは1人あたり利用量を増やす。ただし100倍の定価換算利用が9倍の完了作業にしか対応しない漏斗は、計算不足だけでなくレビュー・検証・実験採否・人の判断が成果の制約であることを示す。Anthropicでは分析タスクの78%がAL4以上でも、意思決定は14%、曖昧な仕事は14%、全自動AL5の研究領域は0/542だった。まず人の判断/検証容量が律速、次に実験計算が律速になるという順序を暫定採用するが、同社自身も利用額・成果を直接因果づけてはいない。NVIDIAの取り分はラック規模の性能/ワット、ネットワーク、ソフトウェア互換で守られると見る一方、トークン価格低下で最終利用者へ便益が移るリスクを残す。
 - **計算需要への反証・価格への含意**：Anthropicは次の大型事前学習をセキュリティとアラインメントのため少なくとも6週間延期した。小規模の研究/実験訓練と既存基盤モデルの後学習は続くと明記しているため、これは当該社の短期大型訓練需要に対する負材料であり、業界全体の訓練や推論需要停止ではない。利用急増がAPI原価・実課金・設備稼働・供給者FCFへ移らず、学習延期/縮小が他社にも広がるなら計算資源を1位から下げる。次は他社の同定義利用/稼働統計、クラウドAI実売上と設備回収、GPU注文の取消・出荷・稼働、NVIDIAのFCF・在庫・売掛金、Anthropicの訓練計画の実行状況を見る。
 
@@ -132,3 +183,10 @@ sources:
 [^src-market-snps]: https://www.stocktitan.net/overview/SNPS/
 [^src-anthropic-ai-rd]: https://www.anthropic.com/research/ai-changing-ai-research
 [^src-anthropic-risk-update]: https://www.anthropic.com/dec-2026-aird-risk-update
+[^src-mu-q1-fy27-10q]: https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm
+[^src-mu-fy23-10k]: https://www.sec.gov/Archives/edgar/data/723125/000072312523000054/mu-20230831.htm
+[^src-mu-fy23-release]: https://www.sec.gov/Archives/edgar/data/723125/000072312523000051/a2023q4ex991-pressrelease.htm
+[^src-market-mu]: https://www.stocktitan.net/overview/MU/
+[^src-kioxia-buyback]: https://www2.jpx.co.jp/disc/285A0/140120261204592015.pdf
+[^src-skhy-buyback]: https://www.sec.gov/Archives/edgar/data/2120882/000119312526435019/d165312d6k.htm
+[^src-skhy-returns]: https://www.sec.gov/Archives/edgar/data/2120882/000119312526435008/d236990d6k.htm
