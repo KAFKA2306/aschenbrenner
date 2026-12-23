@@ -17,6 +17,7 @@ mise run check                                # Lean・lint・render・test・db
 ## 入口
 
 - [実行アクションプラン（Issue #5〜#10・3ステップ導線）](docs/action-plan.md)
+- [ロボットBOMの外の4つの賭け（系統接続・計算・OpenAI上場・AIチップ設計）](research/next-big-bets-2026-12-23.md)
 - [ASIへのハードベット（構造化）](generated/asi-hard-bet.md) / [研究ノート](research/asi-hard-bet.md)
 - [ビッグテーマ・レーダー](generated/theme-radar.md) / [研究インデックス](index.md) / [2026-11-24 判断根拠](research/big-themes.md)
 - [生成知識の入口](generated/index.md)（旗艦: [ロボットのかしこさ](generated/theme-robot-intelligence.md)）
