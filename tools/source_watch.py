@@ -36,4 +36,3 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument("source"); parser.add_argument("--state",required=True); args=parser.parse_args()
     result=check(args.source,args.state); print(json.dumps(result,ensure_ascii=False)); return 1 if result["status"]=="fetch_failed" else 0
 if __name__ == "__main__": sys.exit(main())
-PY
