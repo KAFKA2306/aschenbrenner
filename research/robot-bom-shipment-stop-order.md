@@ -362,3 +362,33 @@ Agilityの一次資料（2026-10-06投資家説明、SEC Form 425）は、Unitre
 [^source-8]: https://pdf.dfcfw.com/pdf/H3_AP202603311820899944_1.pdf
 [^source-9]: https://static.cninfo.com.cn/finalpage/2026-10-29/1225637442.PDF
 [^source-10]: https://www.tetegu.cn/stock/688836/
+
+## 2026-12-29 一次資料アップデート（#585 / #586 / #587 統合）
+
+### 1. 不足・利益移動・逆仮説・判別観測（#585）
+
+- **不足候補（ボトルネック）**: 外部ハーモニック減速機の絶対不足ではなく、**OEM 固有の関節/アクチュエータを設計凍結・認定し、歩留まり込みで組立・検査して出せる能力**（`min(Q_i / n_i)`）。既存 `robot-t15`（採用型番・合格能力・認定社数・納期・価格）および `robot-t16-joint-insourcing-boundary`（内外製境界）に接続する。
+- **一次資料（確認時点: 2026-12-29 19:19 JST）**:
+  - **Unitree**: G1 公式仕様（準直駆遊星関節: https://www.unitree.com/g1/ ）、2026-03-20 IPO 回答（部品個別調達・関節内製組立: https://pdf.dfcfw.com/pdf/H2_AN202603201820669961_1.pdf ）、2026-01-22 訂正開示（2025年人形出荷 5,500超・量産出力 6,500超）、2026-10-29 Q3 報告（1-9月売上 18.173億元・営業CF 1.937億元、前年同期比 -54.69%: https://static.cninfo.com.cn/finalpage/2026-10-29/1225637442.PDF ）。
+  - **Agility Robotics**: 2026-11-16 S-1/A（自社独自サイクロイドアクチュエータ、RoboFab 設計能力年1万台、部品約66%米国内調達、単一/限定供給源・歩留まりリスク、2026 1-9月売上 $361K・売上総損失 $5.422M・営業CF -$131.6M: https://investors.agilityrobotics.com/static-files/5c9ad22c-5e78-4760-946b-1f0bc0273a17 ）、2026-10-09 SEC 425（安全性を業界ゲートと記載: https://www.sec.gov/Archives/edgar/data/2074973/000121390026108179/ea0308197-425_churchill11.htm ）。
+  - **Nabtesco**: 2026-11-13 FY2026 Q3 説明資料（年115万台能力・津85%/常州95%稼働、Q1-Q3 精密減速機売上698億円・営業利益74億円・受注729億円: https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q3e.pdf ）。人型向け絶対不足は未証明。
+  - **Harmonic Drive Systems**: 2026-11-19 説明資料（上期売上361.24億円・営業利益42.05億円・設備投資19.37億円、通期見通し売上780億円/営業利益102億円: https://contents.xj-storage.jp/xcontents/AS06879/72ea9203/5839/4596/a735/21a7aa1f8a6b/140120261118582977.pdf ）。
+  - **Leaderdrive**: 2026-10-30 Q3 報告（売上5.909億元・営業CF -0.713億元: https://static.cninfo.com.cn/finalpage/2026-10-31/1225648782.PDF ）。
+- **利益を取る側（受益候補）**: 設計凍結〜認定・歩留まり・検査まで握る関節モジュール/内製組立能力を持つ主体、および認定済みキー部品メーカー。
+- **利益を失う側（損失候補）**: 代替可能な汎用品のみ供給し OEM 内製化で外される下位部品メーカー、および合格能力・安全認証が遅れる完成機。
+- **最有力の別説明（逆仮説）**: (1) 安全認証・現場稼働率・顧客需要・完成機組立ラインが関節供給より先に律速、(2) 外部減速機能力に余裕があり（Nabtesco 等）、関節調達自体はボトルネックにならない。
+- **判別観測と反証条件**: 同一期間で関節クラス・型番別の合格能力 `Q`（設置能力×歩留まり×認定率）、1台必要数 `n`、認定社数、納期/未充足注文、価格改定を確認。`Q_i / n_i` が計画完成機レートを下回り出荷遅延・条件悪化が同時に出れば仮説強化。合格能力が計画超で納期・単価安定、または安全/需要/組立が主因なら撤回。
+
+### 2. 現金回収判定（#586）
+
+- **判定ステータス**: `needs_evidence`（欠測を `0` で埋めず判定保留）。`tools/valuation_check.py window` により Agility Robotics（優位期間・割引率・人型別単価が未開示）で `discounted_years: null` を確認。
+- **開示済み（実績 vs 会社推定/目標を分離）**:
+  - 実績: Agility 2026 1-9月 売上 `$361K`・売上総損失 `$5.422M`・営業CF `-$131.6M`（同 S-1/A）。HDS / Nabtesco / Leaderdrive は全社・セグメント値であり人型関節別の価格/利益ではない。
+  - 会社推定/将来目標（実績ではない）: Digit v4 BOM 約 `$125K`、RaaS 累計売上約 `$500K`/5年、製品粗利 70% 超（同 S-1/A）。
+- **未開示（判定保留の欠損リスト）**: Unitree / Agility 別の人型 ASP、製品粗利、関節/ロボット別 CAPEX、設備投資回収期間、部品単価と契約条件、在庫/売掛金回収、型番別合格能力・歩留まり・納期・認定サプライヤー数。
+
+### 3. 事前固定判断の採点契約（#587）
+
+- 正本履歴: `data/decision_history.jsonl`（`decision_id=robot-joint-bottleneck-2026q4`, `subject_id=robot-intelligence`, `version=1`, `as_of=2026-12-29`）
+- 採点期限: `2027-06-30`（期限前は `未判定 / pending` として扱う）。期限後に `Q_i / n_i`・出荷遅延・価格改定・回収実績が出揃った段階で v2 として採点結果を追記し、v1 は上書き・削除しない。
+- 復元確認: `python3 tools/decision_history.py replay-decision --store data/decision_history.jsonl --decision-id robot-joint-bottleneck-2026q4`
