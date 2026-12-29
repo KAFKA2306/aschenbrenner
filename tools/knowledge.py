@@ -102,6 +102,54 @@ def _trim(text: str, max_chars: int, refetch_cmd: str, note: str) -> tuple[str, 
     return text[: max(0, max_chars - len(footer))].rstrip() + footer, True
 
 
+def _select_next(seeds: dict[str, list[dict[str, str]]], as_of: date, overlay_path: Path | None = None) -> dict[str, Any]:
+    """Choose a deterministic next research item from observables and lifecycles."""
+    themes = {r["theme_id"].strip(): r for r in seeds["themes"]}
+    observables = list(seeds["theme_observables"])
+    lifecycles = list(seeds["review_lifecycles"])
+    if overlay_path:
+        raw = overlay_path.read_text(encoding="utf-8")
+        if overlay_path.suffix.lower() == ".json":
+            data = json.loads(raw)
+            observables.extend(data.get("theme_observables", []))
+            lifecycles.extend(data.get("review_lifecycles", []))
+        else:
+            raise SchemaError("overlay must be a JSON file")
+    candidates: list[dict[str, Any]] = []
+    for row in observables:
+        tid = row.get("theme_id", "").strip()
+        if tid not in themes:
+            continue
+        due = themes[tid].get("decision_cutoff", "").strip()
+        rank = _parse_rank(themes[tid].get("rank", ""))
+        candidates.append(_candidate(row.get("observable_id", ""), "observable", tid, due, rank, as_of))
+    for row in lifecycles:
+        tid = row.get("theme_id", "").strip()
+        if tid not in themes:
+            continue
+        due = row.get("due_date", "").strip() or themes[tid].get("decision_cutoff", "").strip()
+        rank = _parse_rank(themes[tid].get("rank", ""))
+        candidates.append(_candidate(row.get("question_id", "") or row.get("target", ""), "review_lifecycle", tid, due, rank, as_of))
+    candidates.sort(key=lambda c: c["sort_key"])
+    return {"selected": candidates[0] if candidates else None, "losers": candidates[1:] if candidates else []}
+
+
+def _parse_rank(value: str) -> int:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return 999
+
+
+def _candidate(item_id: str, kind: str, theme_id: str, due: str, rank: int, as_of: date) -> dict[str, Any]:
+    parsed = _parse_date(due)
+    due = parsed.isoformat() if parsed else ""
+    overdue = bool(parsed and parsed <= as_of)
+    due_class = 0 if overdue else 1 if parsed else 2
+    return {"id": item_id, "kind": kind, "theme_id": theme_id, "due_date": due, "rank": rank,
+            "is_overdue": overdue, "sort_key": [rank, due_class, due or "9999-12-31", item_id]}
+
+
 def _filter_evidence_as_of(events: list[dict[str, str]], as_of: date | None) -> tuple[list[dict[str, str]], int, int]:
     """Filter evidence_events by known_time <= as_of and resolve corrections/cancellations.
 
@@ -525,6 +573,11 @@ def main(argv: list[str] | None = None) -> int:
     p_act.add_argument("--limit", type=int, default=8)
     p_act.add_argument("--format", choices=("text", "json"), default="text")
 
+    p_sel = sub.add_parser("select-next", help="Select next research item deterministically")
+    p_sel.add_argument("--as-of", required=True)
+    p_sel.add_argument("--overlay")
+    p_sel.add_argument("--json", action="store_true")
+
     p_val = sub.add_parser("validate-theme", help="Validate theme seed directory (exit 0/1/2)")
     p_val.add_argument("path", help="Directory containing themes.csv and related seed CSVs")
 
@@ -551,6 +604,19 @@ def main(argv: list[str] | None = None) -> int:
     if args.action == "actions":
         data = _build_actions(seeds, limit=args.limit)
         print(json.dumps(data, ensure_ascii=False, indent=2) if args.format == "json" else _format_actions_text(data))
+        return 0
+
+    if args.action == "select-next":
+        as_of_date = _parse_date(args.as_of)
+        if as_of_date is None or len(args.as_of) != 10:
+            print("error: invalid --as-of date (expected YYYY-MM-DD)", file=sys.stderr)
+            return 2
+        try:
+            data = _select_next(seeds, as_of_date, Path(args.overlay) if args.overlay else None)
+        except (SchemaError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        print(json.dumps(data, sort_keys=True, ensure_ascii=False, indent=2))
         return 0
 
     if args.action == "pack":
