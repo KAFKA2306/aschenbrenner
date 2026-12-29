@@ -4,7 +4,10 @@ import json
 import sys
 from pathlib import Path
 
-from source_watch import check
+try:
+    from .source_watch import check
+except ImportError:
+    from source_watch import check
 
 
 def run(state_dir, source, source_id, run_key, as_of, simulate_crash=False):
@@ -25,7 +28,8 @@ def run(state_dir, source, source_id, run_key, as_of, simulate_crash=False):
         return {"status": "unchanged", "decision_count": len(checkpoints), "notification_count": len(notes), "model_calls": 0}
     if watch["status"] == "fetch_failed":
         fail = root / "failures.jsonl"
-        fail.open("a", encoding="utf-8").write(json.dumps({"run_key":run_key,"source_id":source_id,"as_of":as_of,"status":"fetch_failed"})+"\n")
+        with fail.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps({"run_key":run_key,"source_id":source_id,"as_of":as_of,"status":"fetch_failed"})+"\n")
         return {"status":"fetch_failed","decision_count":len(checkpoints),"notification_count":len(notes),"model_calls":0}
     checkpoints[run_key] = {"source_id":source_id,"sha256":watch["sha256"],"as_of":as_of}
     cp_path.write_text(json.dumps(checkpoints, ensure_ascii=False, sort_keys=True, indent=2)+"\n", encoding="utf-8")

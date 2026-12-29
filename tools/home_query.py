@@ -3,7 +3,10 @@ import argparse
 import json
 from pathlib import Path
 from datetime import date
-from decision_history import _read_records
+try:
+    from .decision_history import _read_records
+except ImportError:
+    from decision_history import _read_records
 
 def query(store, decision_id, as_of, watch_state=None):
     records=[r for r in _read_records(Path(store)) if r.get("decision_id")==decision_id and r.get("as_of","")<=as_of]
